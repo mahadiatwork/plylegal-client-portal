@@ -14,6 +14,7 @@ const USER_PROFILE_KEY = "ply_user_profile";
 const DRAFT_KEY = "intake_draft";
 const PREFILL_KEY = "intake_prefill";
 const APPLICATIONS_KEY = "ply:applications";
+const SIMULATED_LATENCY_KEY = "ply:e2e:latencyMs";
 
 const getAppDataKey = (appId, dataType) => `ply:app:${appId}:${dataType}`;
 const getDraftKey = (appId) => (appId ? getAppDataKey(appId, "draft") : DRAFT_KEY);
@@ -164,8 +165,12 @@ export class LocalStorageAdapter extends BaseAdapter {
   
   async loadDraft(applicationId = null) {
     if (!this.isClient) return {};
-    
+
     try {
+      // Test-only: `ply:e2e:latencyMs` makes this adapter behave like a network-backed one so
+      // e2e specs can cover delayed draft loading. Absent in normal use, so it is a no-op.
+      const latencyMs = Number(localStorage.getItem(SIMULATED_LATENCY_KEY)) || 0;
+      if (latencyMs > 0) await new Promise((resolve) => setTimeout(resolve, latencyMs));
       const stored = localStorage.getItem(getDraftKey(applicationId));
       if (!stored && applicationId) {
         const legacyStored = localStorage.getItem(DRAFT_KEY);

@@ -57,6 +57,7 @@ export default function SharedFilesPage() {
   const [sharedFolder, setSharedFolder] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [folderViewKey, setFolderViewKey] = useState(0);
   const application = applicationsSnap.applications.find((app) => app.id === appId);
 
   useEffect(() => {
@@ -101,7 +102,12 @@ export default function SharedFilesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#E6E8FA]">
       <AppHeader />
-      <MatterWorkspaceHeader application={application} appId={appId} slug={slug} />
+      <MatterWorkspaceHeader
+        application={application}
+        appId={appId}
+        slug={slug}
+        onCurrentTabClick={() => setFolderViewKey((key) => key + 1)}
+      />
       <main className="flex-1 px-3 py-3 sm:px-5 sm:py-4 lg:px-6">
         <div className="mx-auto w-full max-w-none">
           {isLoading ? (
@@ -118,7 +124,7 @@ export default function SharedFilesPage() {
               </button>
             </div>
           ) : sharedFolder ? (
-            <ClientSharedFolder folder={sharedFolder} />
+            <ClientSharedFolder key={folderViewKey} folder={sharedFolder} />
           ) : (
             <div className="rounded-xl border border-[#E8E6E2] bg-[#FCFBF8] p-10 text-center shadow-sm">
               <Folder className="mx-auto h-12 w-12 text-[#AAB4B5]" />

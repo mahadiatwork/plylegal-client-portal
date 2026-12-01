@@ -54,6 +54,7 @@ export function MatterWorkspaceHeader({
   backHref = "/applications",
   backLabel = "All matters",
   className,
+  onCurrentTabClick,
 }) {
   const pathname = usePathname();
   const appId = propAppId || application?.id;
@@ -136,6 +137,12 @@ export function MatterWorkspaceHeader({
               <ProgressLink
                 key={tab.id}
                 href={tab.href}
+                onClick={(event) => {
+                  if (pathname !== tab.href || !onCurrentTabClick) return;
+                  event.preventDefault();
+                  onCurrentTabClick();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className={cn(
                   "group relative inline-flex items-center gap-3 rounded-t-xl border-b-[3px] px-4 py-4 text-sm font-medium transition-colors whitespace-nowrap sm:px-5 sm:text-base",
                   tab.isActive
@@ -143,6 +150,7 @@ export function MatterWorkspaceHeader({
                     : "border-transparent bg-transparent text-[#405653] hover:text-[#173F46]"
                 )}
                 data-testid={`tab-${tab.id}`}
+                aria-current={tab.isActive ? "page" : undefined}
               >
                 <Icon
                   className={cn(

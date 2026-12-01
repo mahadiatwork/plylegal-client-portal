@@ -43,9 +43,9 @@ function getNoteExcerpt(value) {
   return { excerpt: `${excerpt}…`, isTruncated: true };
 }
 
-export function ResourceNoteViewer({ sanitizedHtml, fallbackText = "", previewText = "" }) {
+export function ResourceNoteViewer({ sanitizedHtml, fallbackText = "", previewText = "", initiallyExpanded = false }) {
   const content = sanitizedHtml || fallbackText;
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(initiallyExpanded);
 
   if (!content) return null;
 

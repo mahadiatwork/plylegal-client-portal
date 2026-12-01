@@ -19,13 +19,15 @@ export function ProgressLink({ href, onClick, children, ...rest }) {
         return;
       }
 
-      // Only trigger for internal links
-      if (href && typeof href === "string" && !href.startsWith("http")) {
-        startNavigation(href);
-      }
-
       if (onClick) {
         onClick(e);
+      }
+
+      if (e.defaultPrevented) return;
+
+      // Only trigger for internal links that are actually being followed.
+      if (href && typeof href === "string" && !href.startsWith("http")) {
+        startNavigation(href);
       }
     },
     [href, onClick, startNavigation]

@@ -5,9 +5,17 @@ import path from "node:path";
 import { build } from "esbuild";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getResourceViewerUrl } from "../src/lib/resourceAccess.js";
+import { getResourceLinkUrl, getResourceViewerUrl } from "../src/lib/resourceAccess.js";
 
 const viewerUrl = "https://workdrive.zohopublic.com.au/external/restricted-share";
+
+test("resource links open only absolute web destinations", () => {
+  assert.equal(getResourceLinkUrl({ externalUrl: " https://example.test/visa?step=1 " }), "https://example.test/visa?step=1");
+  assert.equal(getResourceLinkUrl({ externalUrl: "http://example.test/guide" }), "http://example.test/guide");
+  for (const externalUrl of ["", "/applications/820/resources", "www.example.test", "javascript:alert(1)", "data:text/html,hello"]) {
+    assert.equal(getResourceLinkUrl({ externalUrl }), "", externalUrl);
+  }
+});
 
 test("view-only files accept supported WorkDrive viewers and require the verified boolean marker", () => {
   for (const domain of ["com", "com.au", "eu", "in", "jp", "ca", "sa", "com.cn"]) {

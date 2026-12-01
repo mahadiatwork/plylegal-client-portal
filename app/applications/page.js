@@ -255,38 +255,6 @@ export default function ApplicationsPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#E5EAFF] overflow-x-hidden">
-      {/* Ambient fluid wave background decoration matching client UI */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <svg
-          className="absolute -top-12 -right-16 h-[850px] w-[850px] sm:h-[1100px] sm:w-[1100px]"
-          viewBox="0 0 1000 1000"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M320 0 C 460 220, 520 480, 950 780 L 1000 780 L 1000 0 Z"
-            fill="url(#swoosh-gradient-1)"
-            opacity="0.8"
-          />
-          <path
-            d="M180 0 C 380 260, 420 540, 850 900 L 1000 900 L 1000 0 Z"
-            fill="url(#swoosh-gradient-2)"
-            opacity="0.45"
-          />
-          <defs>
-            <linearGradient id="swoosh-gradient-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
-              <stop offset="60%" stopColor="#EEF2FF" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#E2E7FE" stopOpacity="0.1" />
-            </linearGradient>
-            <linearGradient id="swoosh-gradient-2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#DEE3FF" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
       <AppHeader />
 
       <main className="relative flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">

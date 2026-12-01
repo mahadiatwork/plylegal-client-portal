@@ -5,9 +5,32 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { isSpuriousEmptySelectChange } from "@/lib/selectValueGuard"
 import { translateQuestionnaireChildren, useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext"
 
-const Select = SelectPrimitive.Root
+/**
+ * Radix Select mirrors its `value` into a hidden native <select> and dispatches a `change`
+ * event whenever the value changes. That native select only has <option>s once the
+ * SelectItems have mounted (one commit after the Select itself). A saved value injected by
+ * `form.reset()` in the first effect after mount - exactly what happens when a questionnaire
+ * page mounts with the draft already loaded (refresh, in-app navigation) - therefore has no
+ * matching <option>, the native select reads "", and Radix calls `onValueChange("")`. The form
+ * value is wiped, the control shows its placeholder, and the next save overwrites the stored
+ * answer with a blank.
+ *
+ * A user can never pick "" (Radix forbids empty item values), so an empty change while a value
+ * is set is always that spurious event. Ignore it. Values that are not in the option list
+ * (legacy formats) are preserved by the same guard.
+ */
+const Select = ({ value, onValueChange, ...props }) => {
+  const handleValueChange = React.useCallback((next) => {
+    if (isSpuriousEmptySelectChange(next, value)) return;
+    onValueChange?.(next);
+  }, [value, onValueChange]);
+
+  return <SelectPrimitive.Root value={value} onValueChange={handleValueChange} {...props} />;
+};
+Select.displayName = "Select";
 
 const SelectGroup = SelectPrimitive.Group
 

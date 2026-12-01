@@ -1,6 +1,18 @@
 const WORKDRIVE_VIEWER_HOST = /^workdrive\.(?:zoho|zohopublic|zohoexternal)\.(?:com|com\.au|eu|in|jp|ca|sa|com\.cn)$/i;
 const WORKDRIVE_VIEWER_PATH = /^\/external\/[A-Za-z0-9_-]+\/?$/;
 
+export function getResourceLinkUrl(resource) {
+  const value = resource?.externalUrl;
+  if (typeof value !== "string" || !value.trim()) return "";
+
+  try {
+    const url = new URL(value.trim());
+    return ["http:", "https:"].includes(url.protocol) ? url.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 // Only admin-verified, download-disabled WorkDrive links may open client files.
 export function getResourceViewerUrl(resource) {
   if (resource?.downloadAllowed !== false) return "";

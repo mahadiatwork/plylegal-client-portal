@@ -10,8 +10,9 @@ import { MatterWorkspaceHeader } from "@/components/MatterWorkspaceHeader";
 import { auth } from "@/lib/firebase";
 import { DEFAULT_TEMPLATE_CATEGORIES, loadResourcePageData } from "@/lib/resourcePageData";
 import { compareResourceItems } from "@/lib/resourceOrdering";
-import { getResourceViewerUrl } from "@/lib/resourceAccess";
+import { getResourceLinkUrl, getResourceViewerUrl } from "@/lib/resourceAccess";
 import { ResourceNoteViewer } from "@/components/ResourceNoteViewer";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   BookOpen,
   Briefcase,
@@ -111,6 +112,7 @@ function ResourceTypePill({ type }) {
 
 function ResourceOverviewItem({ item, categoryName, onSelectCategory }) {
   const viewerUrl = item.kind === "file" ? getResourceViewerUrl(item) : "";
+  const linkUrl = item.kind === "link" ? getResourceLinkUrl(item) : "";
   const className = "group flex h-9 w-full items-center gap-3 text-left";
   const content = (
     <div className="flex min-w-0 items-center gap-6">
@@ -121,8 +123,43 @@ function ResourceOverviewItem({ item, categoryName, onSelectCategory }) {
     </div>
   );
 
-  return viewerUrl ? (
-    <a href={viewerUrl} target="_blank" rel="noopener noreferrer" className={className} aria-label={`View ${item.name}`}>
+  if (item.kind === "note") {
+    return (
+      <Dialog>
+        <DialogTrigger asChild>
+          <button type="button" className={className} aria-label={`Read ${item.name || "note"}`}>
+            {content}
+          </button>
+        </DialogTrigger>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>{item.name || "Note"}</DialogTitle>
+            <DialogDescription className="sr-only">Resource note</DialogDescription>
+          </DialogHeader>
+          {item.description && item.description !== item.noteText && (
+            <p className="text-sm text-slate-600">{item.description}</p>
+          )}
+          {item.noteHtml || item.noteText ? (
+            <ResourceNoteViewer
+              sanitizedHtml={item.noteHtml}
+              fallbackText={item.noteText}
+              previewText={item.notePreviewText}
+              initiallyExpanded
+            />
+          ) : (
+            <p className="text-sm text-slate-600">No note content is available yet.</p>
+          )}
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  if (item.kind === "link" && !linkUrl) {
+    return <div className={className} title="Link is not available yet">{content}</div>;
+  }
+
+  return viewerUrl || linkUrl ? (
+    <a href={viewerUrl || linkUrl} target="_blank" rel="noopener noreferrer" className={className} aria-label={`${viewerUrl ? "View" : "Open"} ${item.name}`}>
       {content}
     </a>
   ) : (
@@ -310,6 +347,11 @@ export default function ResourcesPage() {
         application={application}
         appId={appId}
         slug={slug}
+        onCurrentTabClick={() => {
+          setSelectedCategoryName(null);
+          setSearchQuery("");
+          setTypeFilter("all");
+        }}
       />
 
       <main className="flex-1 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
@@ -355,7 +397,7 @@ export default function ResourcesPage() {
                   const isLink = item.kind === "link";
                   const isFile = item.kind === "file";
                   const viewerUrl = isFile ? getResourceViewerUrl(item) : "";
-                  const actionUrl = isLink ? item.externalUrl : viewerUrl;
+                  const actionUrl = isLink ? getResourceLinkUrl(item) : viewerUrl;
 
                   return (
                     <div
@@ -385,6 +427,10 @@ export default function ResourcesPage() {
                             <p className="mt-2 text-sm text-slate-600">Document preview is not available yet.</p>
                           )}
 
+                          {isLink && !actionUrl && (
+                            <p className="mt-2 text-sm text-slate-600">Link is not available yet.</p>
+                          )}
+
                           {item.kind === "note" && (item.noteHtml || item.noteText) && (
                             <div className="mt-3">
                               <ResourceNoteViewer
@@ -399,7 +445,7 @@ export default function ResourcesPage() {
 
                       {/* Action Button */}
                       <div className="shrink-0 flex justify-end">
-                        {isLink ? (
+                        {isLink && actionUrl ? (
                           <a
                             href={actionUrl}
                             target="_blank"
