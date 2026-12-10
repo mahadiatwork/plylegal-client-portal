@@ -14,6 +14,15 @@ import {
   resetPreviewAnswers as resetPreviewRuntimeAnswers,
 } from "@/lib/questionnairePreview/runtime";
 import { dedupeInFlight } from "@/lib/draftSync";
+import {
+  QUESTIONNAIRE_VERSION_PIN_FIELD,
+  beginVersionPinResolution,
+  createVersionPin,
+  getLastResolvedDefinition,
+  readVersionPin,
+  resetVersionPinState,
+  setActiveVersionPin,
+} from "@/lib/questionnaires/versionPin";
 import { getActiveDefinitionNavigation, getAllRoutes, getIntakeRoutes, setProfilesGetter, setNonMigratingMembersGetter } from "@/lib/routes";
 import { getDefinitionNavigationProgress } from "@/lib/questionnaires/navigation";
 import { validateTemporaryWorkSectionCompletion } from "@/lib/submitCompletion";
@@ -683,6 +692,15 @@ function reconcileProfileDetails(candidateDraft, profileId, details) {
 
 const inflightDraftLoads = new Map();
 
+// Finishes the "waiting for this client's remembered questionnaire version" step (see versionPin.js).
+let finishPinResolution = null;
+function finishVersionPinResolution() {
+  if (finishPinResolution) {
+    finishPinResolution();
+    finishPinResolution = null;
+  }
+}
+
 export const draftStore = proxy({
   draft: {},
   completionStatus: {}, // Track which pages are completed: { "start": true, "main-applicant/details": true, ... }
@@ -710,6 +728,8 @@ export const draftStore = proxy({
   async enterPreviewMode(session) {
     if (!session) return null;
     const seed = activatePreviewSession(session);
+    resetVersionPinState(); // admin previews always show the version being previewed
+    finishVersionPinResolution();
     this.currentApplicationId = PREVIEW_APPLICATION_ID;
     this.activeProfileId = seed?.profiles?.[0]?.id || null;
     this.visaContext = session.visaContext || null;
@@ -1445,6 +1465,13 @@ export const draftStore = proxy({
 
   // Set the current application context
   setApplicationId(appId) {
+    if (String(this.currentApplicationId ?? "") !== String(appId ?? "")) {
+      // A different application: forget the previous one's remembered version and wait for this
+      // one's draft to be read before the questionnaire is chosen.
+      resetVersionPinState();
+      finishVersionPinResolution();
+      finishPinResolution = appId ? beginVersionPinResolution() : null;
+    }
     this.currentApplicationId = appId;
   },
 
@@ -1464,6 +1491,16 @@ export const draftStore = proxy({
         return { success: false, error: 'Application ID required' };
       }
       console.log(`[DEBUG draftStore] App ID: ${appId}`);
+
+      // First time this client starts: remember which published questionnaire version they were
+      // shown, so a version published later does not change it under them.
+      if (data?.started === true && !readVersionPin(this.draft)) {
+        const pin = createVersionPin(getLastResolvedDefinition());
+        if (pin) {
+          data = { ...data, [QUESTIONNAIRE_VERSION_PIN_FIELD]: pin };
+          setActiveVersionPin(pin);
+        }
+      }
 
       // Merge with existing draft
       console.log('[DEBUG draftStore] Merging data with existing draft...');
@@ -1511,6 +1548,7 @@ export const draftStore = proxy({
       if (!appId) {
         console.warn('No application ID set for draft load');
         this.isLoading = false;
+        finishVersionPinResolution();
         return {};
       }
 
@@ -1521,6 +1559,8 @@ export const draftStore = proxy({
         db.getPrefill(),
       ]);
       this.draft = data || {};
+      setActiveVersionPin(readVersionPin(this.draft));
+      finishVersionPinResolution();
 
       // Restore visaContext from persisted draft data
       if (this.draft.visaContext) {
@@ -1545,6 +1585,7 @@ export const draftStore = proxy({
     } catch (error) {
       console.error("Error loading draft:", error);
       this.isLoading = false;
+      finishVersionPinResolution();
       return {};
     }
   },

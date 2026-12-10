@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireClient, verifyFirebaseIdentity } from "@/lib/serverAuth";
 import {
   normalizeQuestionnaireDefinition,
+  questionnaireDefinitionMatches,
   selectActiveQuestionnaireDefinition,
   selectQuestionnaireDefinitionPages,
 } from "@/lib/questionnaires";
@@ -11,6 +12,24 @@ export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store" };
 const visaTypes = new Set(["temporary-work", "partner", "protection"]);
 const safeId = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
+const revisionPattern = /^\d{1,9}$/;
+
+/**
+ * A client who started on an older version asks for it by id and revision. The saved snapshot of
+ * that revision is used, so later edits and newer publishes cannot change it. Only versions that
+ * were published to clients (active, now or earlier) are ever returned.
+ */
+async function readPinnedDefinition(db, args, revision) {
+  const snapshot = await db.collection("questionnaireDefinitionRevisions").doc(`${args.definitionId}__${revision}`).get();
+  let data = snapshot.exists ? snapshot.data() : null;
+  if (!data) {
+    const current = await db.collection("questionnaireDefinitions").doc(args.definitionId).get();
+    data = current.exists ? current.data() : null;
+  }
+  if (!data || !["active", "archived"].includes(data.status)) return null;
+  const candidate = { ...data, id: args.definitionId };
+  return questionnaireDefinitionMatches(candidate, { ...args, status: null }) ? candidate : null;
+}
 
 export async function GET(request) {
   try {
@@ -22,7 +41,9 @@ export async function GET(request) {
 
     const params = new URL(request.url).searchParams;
     const args = Object.fromEntries(["definitionId", "visaType", "visaContext"].map((key) => [key, params.get(key) || undefined]));
+    const revisionParam = params.get("revision");
     if (
+      (revisionParam !== null && (!revisionPattern.test(revisionParam) || !args.definitionId)) ||
       (args.definitionId && !safeId.test(args.definitionId)) ||
       (args.visaType && !visaTypes.has(args.visaType)) ||
       (args.visaContext && !["186", "482"].includes(args.visaContext))
@@ -36,13 +57,18 @@ export async function GET(request) {
     const database = getDb();
     if (!database.ok) throw new Error("Questionnaire database is unavailable");
     const collection = database.db.collection("questionnaireDefinitions");
-    const snapshot = args.definitionId
-      ? await collection.doc(args.definitionId).get().then((doc) => ({ docs: doc.exists ? [doc] : [] }))
-      : await collection.where("status", "==", "active").get();
-    const selected = selectActiveQuestionnaireDefinition(
-      snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id })),
-      args,
-    );
+    let selected;
+    if (revisionParam !== null) {
+      selected = await readPinnedDefinition(database.db, args, Number(revisionParam));
+    } else {
+      const snapshot = args.definitionId
+        ? await collection.doc(args.definitionId).get().then((doc) => ({ docs: doc.exists ? [doc] : [] }))
+        : await collection.where("status", "==", "active").get();
+      selected = selectActiveQuestionnaireDefinition(
+        snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id })),
+        args,
+      );
+    }
     if (!selected) {
       return NextResponse.json({ success: true, definition: null }, { headers });
     }

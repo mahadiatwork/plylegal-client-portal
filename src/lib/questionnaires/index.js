@@ -2,6 +2,7 @@ import { questionnaireDefinitions } from "./temporaryWork482.definition.js";
 import { loadAuthenticatedQuestionnaireDefinition } from "./remoteLoading.js";
 import { findQuestionnaireDefinitionPage } from "./pageRoutes.js";
 import { createTtlCache } from "../ttlCache.js";
+import { applyVersionPin, noteResolvedDefinition, waitForVersionPin } from "./versionPin.js";
 import {
   isSafeQuestionnaireRoute,
   validateQuestionnaireDefinition,
@@ -185,6 +186,8 @@ async function readServerDefinition(args, token) {
   for (const key of ["definitionId", "visaType", "visaContext"]) {
     if (args[key]) params.set(key, args[key]);
   }
+  // A remembered version is requested by its exact revision so a newer publish cannot replace it.
+  if (args.pinned && Number.isInteger(args.revision)) params.set("revision", String(args.revision));
   const response = await fetch(`/api/questionnaires/definition?${params}`, {
     cache: "no-store",
     headers: { Authorization: `Bearer ${token}` },
@@ -196,7 +199,7 @@ async function readServerDefinition(args, token) {
     throw error;
   }
   if (payload.definition === null) return null;
-  if (!questionnaireDefinitionMatches(payload.definition, args)) {
+  if (!questionnaireDefinitionMatches(payload.definition, args.pinned ? { ...args, status: null } : args)) {
     throw new Error("The published questionnaire does not match this application.");
   }
   return normalizeQuestionnaireDefinition(payload.definition);
@@ -211,11 +214,22 @@ export function invalidateQuestionnaireDefinitionCache() {
 }
 
 function definitionCacheKey(args = {}) {
-  return JSON.stringify([args.definitionId || "", args.visaType || "", args.visaContext ?? ""]);
+  return JSON.stringify([args.definitionId || "", args.visaType || "", args.visaContext ?? "", args.pinned ? args.revision : ""]);
 }
 
-function loadFirestoreDefinitionUnchecked(args = {}) {
-  return definitionCache.get(definitionCacheKey(args), () => fetchFirestoreDefinition(args));
+async function loadFirestoreDefinitionUnchecked(args = {}) {
+  // A client who already started keeps the version they started. The remembered version is
+  // read from their draft, so wait (briefly) for that before choosing which version to load.
+  await waitForVersionPin();
+  const pinnedArgs = applyVersionPin(args);
+  if (pinnedArgs.pinned) {
+    const pinned = await definitionCache.get(definitionCacheKey(pinnedArgs), () => fetchFirestoreDefinition(pinnedArgs));
+    if (pinned) return pinned;
+    // The remembered version no longer exists: fall back to the current one rather than a blank page.
+  }
+  const current = await definitionCache.get(definitionCacheKey(args), () => fetchFirestoreDefinition(args));
+  if (!args.definitionId) noteResolvedDefinition(current);
+  return current;
 }
 
 async function fetchFirestoreDefinition(args = {}) {
@@ -227,7 +241,10 @@ async function fetchFirestoreDefinition(args = {}) {
   ]);
   return loadAuthenticatedQuestionnaireDefinition({
     auth: firebase.auth,
-    loadFromFirestore: () => readFirestoreDefinition(firestore, firebase, args),
+    loadFromFirestore: args.pinned
+      // Older versions are no longer readable directly; the server hands them out by exact revision.
+      ? async () => { const error = new Error("Pinned versions load from the server."); error.code = "permission-denied"; throw error; }
+      : () => readFirestoreDefinition(firestore, firebase, args),
     loadFromServer: (token) => readServerDefinition(args, token),
   });
 }
