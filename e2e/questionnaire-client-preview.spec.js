@@ -237,6 +237,33 @@ async function navigatePreview(page, route, profileId = null) {
 
 test.describe.configure({ mode: "default" });
 
+test("Escape closes a questionnaire popup before asking to close the admin preview", async ({ page }) => {
+  await page.goto("/preview/bootstrap");
+  const token = signPreviewToken({
+    route: "/intake/temporary-work/main-applicant/details",
+    profileId: "preview-main-applicant",
+    parentOrigin: new URL(page.url()).origin,
+  });
+  const frame = await openPreview(page, { token, definition: previewDefinition() });
+  await expect(frame.getByTestId("input-family_name")).toBeVisible();
+  await navigatePreview(page, "/intake/temporary-work/all-applicants/health");
+  const addButton = frame.getByTestId("button-add-medications");
+  await addButton.click();
+  await expect(frame.getByTestId("dynamic-row-dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(frame.getByTestId("dynamic-row-dialog")).toHaveCount(0);
+  const closeRequests = () => page.evaluate(() =>
+    window.__previewMessages.filter((message) => message.type === "ply:preview:close").length
+  );
+  expect(await closeRequests()).toBe(0);
+
+  await addButton.focus();
+  await page.keyboard.press("Tab");
+  expect(await closeRequests()).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect.poll(closeRequests).toBe(1);
+});
+
 test("unsaved builder definitions render in the real client renderer, with the real definition sidebar", async ({ page }) => {
   await page.goto("/preview/bootstrap");
   const token = signPreviewToken({

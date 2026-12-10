@@ -182,6 +182,20 @@ export function PreviewSessionProvider({ children }) {
     return () => window.removeEventListener("message", handleMessage);
   }, [pathname, router]);
 
+  // Keyboard events do not cross iframe boundaries. Let the admin close its preview dialog,
+  // while Escape inside a questionnaire popup continues to dismiss only that popup.
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+      const session = sessionRef.current;
+      if (!session || !isPreviewSessionActive()) return;
+      if (document.querySelector('dialog[open], [role="dialog"], [role="alertdialog"]')) return;
+      postToParent({ channel: PREVIEW_CHANNEL, type: PREVIEW_MESSAGE.CLOSE }, session.parentOrigin);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   // Keep the parent in step with the current location.
   useEffect(() => {
     const session = sessionRef.current;
