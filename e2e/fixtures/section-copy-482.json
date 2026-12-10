@@ -1,0 +1,500 @@
+{
+  "id": "questionnaire-section-copy",
+  "visaType": "temporary-work",
+  "visaContexts": [
+    "482"
+  ],
+  "title": "Section copy questionnaire",
+  "version": "1.0.0",
+  "status": "active",
+  "schemaVersion": 1,
+  "revision": 1,
+  "pages": [
+    {
+      "id": "custom-main-applicant-education-2",
+      "route": "/intake/temporary-work/main-applicant/education-2",
+      "sectionKey": "custom_education_2",
+      "scope": "profile",
+      "order": 10,
+      "completionKey": "temporary-work/main-applicant/education-2",
+      "questions": [
+        {
+          "id": "education-heading",
+          "type": "heading",
+          "label": "Education history"
+        },
+        {
+          "id": "has_education",
+          "answerKey": "has_education",
+          "label": "Have you completed secondary education?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "institution",
+          "answerKey": "institution",
+          "label": "Institution name",
+          "type": "text",
+          "required": true,
+          "visibleIf": [
+            {
+              "field": "has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ]
+        },
+        {
+          "id": "education_history",
+          "answerKey": "education_history",
+          "label": "Qualification history",
+          "type": "repeater",
+          "required": false,
+          "visibleIf": [
+            {
+              "field": "has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "collection": "array",
+            "fields": [
+              {
+                "id": "history_institution",
+                "answerKey": "history_institution",
+                "label": "Institution",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "history_qualification",
+                "answerKey": "history_qualification",
+                "label": "Qualification",
+                "type": "select",
+                "required": true,
+                "options": [
+                  {
+                    "value": "Diploma",
+                    "label": "Diploma"
+                  },
+                  {
+                    "value": "Bachelor",
+                    "label": "Bachelor"
+                  }
+                ]
+              },
+              {
+                "id": "history_year",
+                "answerKey": "history_year",
+                "label": "Year completed",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "presentation": {
+              "addLabel": "Add qualification",
+              "emptyMessage": "No qualifications added",
+              "addDialogTitle": "Add qualification",
+              "editDialogTitle": "Edit qualification",
+              "columns": [
+                {
+                  "key": "history_institution",
+                  "label": "Institution"
+                },
+                {
+                  "key": "history_qualification",
+                  "label": "Qualification"
+                },
+                {
+                  "key": "history_year",
+                  "label": "Year"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Education",
+      "introBlocks": [],
+      "metadata": {
+        "renderer": "dynamic",
+        "customSection": true,
+        "profileRole": "main_applicant"
+      }
+    },
+    {
+      "id": "custom-spouse-partner-education-3",
+      "route": "/intake/temporary-work/spouse-partner/education-3",
+      "sectionKey": "custom_education_3",
+      "scope": "profile",
+      "order": 20,
+      "completionKey": "temporary-work/spouse-partner/education-3",
+      "questions": [
+        {
+          "id": "custom-spouse-partner-education-3-education-heading",
+          "type": "heading",
+          "label": "Education history",
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "education-heading"
+            }
+          }
+        },
+        {
+          "id": "custom-spouse-partner-education-3-has_education",
+          "answerKey": "custom_education_3_has_education",
+          "label": "Have you completed secondary education?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "has_education",
+              "answerKey": "has_education"
+            }
+          }
+        },
+        {
+          "id": "custom-spouse-partner-education-3-institution",
+          "answerKey": "custom_education_3_institution",
+          "label": "Institution name",
+          "type": "text",
+          "required": true,
+          "visibleIf": [
+            {
+              "field": "custom_education_3_has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "institution",
+              "answerKey": "institution"
+            }
+          }
+        },
+        {
+          "id": "custom-spouse-partner-education-3-education_history",
+          "answerKey": "custom_education_3_education_history",
+          "label": "Qualification history",
+          "type": "repeater",
+          "required": false,
+          "visibleIf": [
+            {
+              "field": "custom_education_3_has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "collection": "array",
+            "presentation": {
+              "addLabel": "Add qualification",
+              "emptyMessage": "No qualifications added",
+              "addDialogTitle": "Add qualification",
+              "editDialogTitle": "Edit qualification",
+              "columns": [
+                {
+                  "key": "history_institution",
+                  "label": "Institution"
+                },
+                {
+                  "key": "history_qualification",
+                  "label": "Qualification"
+                },
+                {
+                  "key": "history_year",
+                  "label": "Year"
+                }
+              ]
+            },
+            "fields": [
+              {
+                "id": "custom-spouse-partner-education-3-history_institution",
+                "answerKey": "history_institution",
+                "label": "Institution",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_institution",
+                    "answerKey": "history_institution",
+                    "field": true
+                  }
+                }
+              },
+              {
+                "id": "custom-spouse-partner-education-3-history_qualification",
+                "answerKey": "history_qualification",
+                "label": "Qualification",
+                "type": "select",
+                "required": true,
+                "options": [
+                  {
+                    "value": "Diploma",
+                    "label": "Diploma"
+                  },
+                  {
+                    "value": "Bachelor",
+                    "label": "Bachelor"
+                  }
+                ],
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_qualification",
+                    "answerKey": "history_qualification",
+                    "field": true
+                  }
+                }
+              },
+              {
+                "id": "custom-spouse-partner-education-3-history_year",
+                "answerKey": "history_year",
+                "label": "Year completed",
+                "type": "text",
+                "required": false,
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_year",
+                    "answerKey": "history_year",
+                    "field": true
+                  }
+                }
+              }
+            ],
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "education_history",
+              "answerKey": "education_history"
+            }
+          }
+        }
+      ],
+      "title": "Education",
+      "introBlocks": [],
+      "metadata": {
+        "renderer": "dynamic",
+        "profileRole": "spouse",
+        "customSection": true,
+        "copiedFrom": {
+          "pageId": "custom-main-applicant-education-2",
+          "title": "Education",
+          "groupKey": "main-applicant"
+        }
+      }
+    },
+    {
+      "id": "custom-children-education-4",
+      "route": "/intake/temporary-work/children/child-profile/education-4",
+      "sectionKey": "custom_education_4",
+      "scope": "profile",
+      "order": 30,
+      "completionKey": "temporary-work/children/child-profile/education-4",
+      "questions": [
+        {
+          "id": "custom-children-education-4-education-heading",
+          "type": "heading",
+          "label": "Education history",
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "education-heading"
+            }
+          }
+        },
+        {
+          "id": "custom-children-education-4-has_education",
+          "answerKey": "custom_education_4_has_education",
+          "label": "Have you completed secondary education?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "has_education",
+              "answerKey": "has_education"
+            }
+          }
+        },
+        {
+          "id": "custom-children-education-4-institution",
+          "answerKey": "custom_education_4_institution",
+          "label": "Institution name",
+          "type": "text",
+          "required": true,
+          "visibleIf": [
+            {
+              "field": "custom_education_4_has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "institution",
+              "answerKey": "institution"
+            }
+          }
+        },
+        {
+          "id": "custom-children-education-4-education_history",
+          "answerKey": "custom_education_4_education_history",
+          "label": "Qualification history",
+          "type": "repeater",
+          "required": false,
+          "visibleIf": [
+            {
+              "field": "custom_education_4_has_education",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "collection": "array",
+            "presentation": {
+              "addLabel": "Add qualification",
+              "emptyMessage": "No qualifications added",
+              "addDialogTitle": "Add qualification",
+              "editDialogTitle": "Edit qualification",
+              "columns": [
+                {
+                  "key": "history_institution",
+                  "label": "Institution"
+                },
+                {
+                  "key": "history_qualification",
+                  "label": "Qualification"
+                },
+                {
+                  "key": "history_year",
+                  "label": "Year"
+                }
+              ]
+            },
+            "fields": [
+              {
+                "id": "custom-children-education-4-history_institution",
+                "answerKey": "history_institution",
+                "label": "Institution",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_institution",
+                    "answerKey": "history_institution",
+                    "field": true
+                  }
+                }
+              },
+              {
+                "id": "custom-children-education-4-history_qualification",
+                "answerKey": "history_qualification",
+                "label": "Qualification",
+                "type": "select",
+                "required": true,
+                "options": [
+                  {
+                    "value": "Diploma",
+                    "label": "Diploma"
+                  },
+                  {
+                    "value": "Bachelor",
+                    "label": "Bachelor"
+                  }
+                ],
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_qualification",
+                    "answerKey": "history_qualification",
+                    "field": true
+                  }
+                }
+              },
+              {
+                "id": "custom-children-education-4-history_year",
+                "answerKey": "history_year",
+                "label": "Year completed",
+                "type": "text",
+                "required": false,
+                "metadata": {
+                  "copySource": {
+                    "pageId": "custom-main-applicant-education-2",
+                    "questionId": "history_year",
+                    "answerKey": "history_year",
+                    "field": true
+                  }
+                }
+              }
+            ],
+            "copySource": {
+              "pageId": "custom-main-applicant-education-2",
+              "questionId": "education_history",
+              "answerKey": "education_history"
+            }
+          }
+        }
+      ],
+      "title": "Education",
+      "introBlocks": [],
+      "metadata": {
+        "renderer": "dynamic",
+        "profileRole": "child",
+        "customSection": true,
+        "copiedFrom": {
+          "pageId": "custom-main-applicant-education-2",
+          "title": "Education",
+          "groupKey": "main-applicant"
+        }
+      }
+    }
+  ],
+  "navigation": {
+    "mode": "definition",
+    "groups": [
+      "main-applicant",
+      "spouse-partner",
+      "children"
+    ]
+  },
+  "visaContext": "482"
+}

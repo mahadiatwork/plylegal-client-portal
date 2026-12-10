@@ -76,12 +76,15 @@ import { getApplicationSlug, normalizeApplicationSlug } from "@/lib/visaDisplay"
 import { useToast } from "@/hooks/use-toast";
 import { DynamicQuestionnaireOverride } from "@/components/questionnaire/DynamicQuestionnaireOverride";
 import { DefinitionNavigation } from "@/components/questionnaire/DefinitionNavigation";
+import { previewRuntime } from "@/lib/questionnairePreview/runtime";
 
 export default function IntakeLayout({ children }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
   const draftSnap = useSnapshot(draftStore);
+  const previewSnap = useSnapshot(previewRuntime);
+  const previewActive = previewSnap.active;
   const { toast } = useToast();
   const { startNavigation } = useNavigationLoading();
 
@@ -165,11 +168,11 @@ export default function IntakeLayout({ children }) {
     ? appsSnap.applications.find((app) => String(app.id) === String(appIdFromUrl))
     : null;
   const resolvedVisaContext = visaType === "temporary-work"
-    ? urlSubclass || currentApp?.visaContext || draftSnap.visaContext || null
+    ? urlSubclass || currentApp?.visaContext || previewSnap.session?.visaContext || draftSnap.visaContext || null
     : null;
   const remoteQuestionnaireReady =
     mounted &&
-    authSnap.isAuthenticated &&
+    (previewActive || authSnap.isAuthenticated) &&
     !draftSnap.isLoading &&
     (!appIdFromUrl || String(draftSnap.currentApplicationId) === String(appIdFromUrl)) &&
     (visaType !== "temporary-work" || resolvedVisaContext === "186" || resolvedVisaContext === "482");
@@ -334,14 +337,36 @@ export default function IntakeLayout({ children }) {
     <div className="relative min-h-screen flex flex-col bg-[#E5EAFF] text-slate-900 overflow-x-hidden">
       <div className="relative z-10 flex min-h-screen flex-col">
         {/* Universal Top Header */}
-        <AppHeader />
-
-        {/* Matter Workspace Sub-Header with 4 Tabs */}
-        <MatterWorkspaceHeader
-          application={currentApp}
-          appId={appIdFromUrl || draftSnap.currentApplicationId}
-          slug={intakeSlug}
-        />
+        {previewActive ? (
+          <div data-testid="client-preview-banner" className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DDD5] bg-[#F4F8F6] px-4 py-3 sm:px-6">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#4F726B]">Client preview</p>
+              <p className="mt-0.5 text-xs text-slate-600">Unsaved builder changes. Sample answers only — nothing is saved, synced or submitted.</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-[#EEF7F2] px-3 py-1 text-[11px] font-semibold text-[#244D42]">
+                {previewSnap.session?.visaType === "temporary-work" ? `Subclass ${previewSnap.session?.visaContext || "482"}` : previewSnap.session?.visaType || "Preview"}
+              </span>
+              <button
+                type="button"
+                data-testid="button-reset-preview-answers"
+                className="rounded-lg border border-[#d2dfd8] bg-white px-3 py-1.5 text-xs font-medium text-[#45685d] hover:bg-[#eef7f2]"
+                onClick={() => { void draftStore.resetPreviewAnswers(); }}
+              >
+                Reset preview answers
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <AppHeader />
+            <MatterWorkspaceHeader
+              application={currentApp}
+              appId={appIdFromUrl || draftSnap.currentApplicationId}
+              slug={intakeSlug}
+            />
+          </>
+        )}
 
         {/* Mobile Stepper Toggle Bar */}
         <div className="lg:hidden border-b border-[#E2DDD5] bg-[#FAF8F5] px-4 py-3">

@@ -1,4 +1,5 @@
 import { auth } from "@/lib/firebase";
+import { isPreviewSessionActive } from "@/lib/questionnairePreview/runtime";
 
 export async function requestQuestionnaireCrmSync({
   applicationId,
@@ -6,6 +7,10 @@ export async function requestQuestionnaireCrmSync({
   pageId = null,
   profileId = null,
 } = {}) {
+  // The admin client preview is sandboxed: never contact the CRM.
+  if (isPreviewSessionActive()) {
+    return { success: true, skipped: true, state: "idle", reason: "preview" };
+  }
   // Local drafts have no corresponding server-side application to synchronize,
   // even if Firebase credentials happen to be present in the environment.
   if (process.env.NEXT_PUBLIC_DATABASE_TYPE === "localStorage") {

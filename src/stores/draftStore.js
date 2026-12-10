@@ -2,7 +2,17 @@
 
 import { proxy } from "valtio";
 import { getTargetVisaProgress } from "@/lib/targetVisaPages";
-import { getAdapter } from "@/lib/adapters";
+import { createEffectiveAdapterProxy } from "@/lib/adapters/effective";
+import {
+  PREVIEW_APPLICATION_ID,
+  activatePreviewSession,
+  createPreviewSeed,
+  deactivatePreviewSession,
+  getPreviewDefinition,
+  getPreviewSession,
+  isPreviewSessionActive,
+  resetPreviewAnswers as resetPreviewRuntimeAnswers,
+} from "@/lib/questionnairePreview/runtime";
 import { dedupeInFlight } from "@/lib/draftSync";
 import { getActiveDefinitionNavigation, getAllRoutes, getIntakeRoutes, setProfilesGetter, setNonMigratingMembersGetter } from "@/lib/routes";
 import { getDefinitionNavigationProgress } from "@/lib/questionnaires/navigation";
@@ -13,8 +23,10 @@ import { authStore } from "./authStore";
 import { describeCrmSyncResult, requestQuestionnaireCrmSync } from "@/lib/crm/clientCrmSync";
 import { applicationsStore, syncZohoQuestionnaireStatus } from "./applicationsStore";
 
-// Get database adapter (Firebase or localStorage based on env)
-const db = getAdapter();
+// Database adapter (Firebase or localStorage based on env). The proxy resolves to the
+// in-memory preview adapter whenever a questionnaire preview is active, so no preview write
+// can reach the real persistence layer.
+const db = createEffectiveAdapterProxy();
 
 const TEMPORARY_WORK_PROFILE_SECTIONS = {
   main_applicant: ["details", "other", "identity", "contact_details", "employment", "education", "skills", "language"],
@@ -690,6 +702,72 @@ export const draftStore = proxy({
     this.visaContext = context;
   },
 
+  // ─── Admin client preview (isolated, in-memory only) ──────────────────────
+  // A preview never loads, saves, syncs CRM, uploads or submits anything real: the effective
+  // adapter (see lib/adapters/effective.js) is the in-memory preview adapter while active.
+
+  /** Activate preview mode and load the throw-away sample draft into this store. */
+  async enterPreviewMode(session) {
+    if (!session) return null;
+    const seed = activatePreviewSession(session);
+    this.currentApplicationId = PREVIEW_APPLICATION_ID;
+    this.activeProfileId = seed?.profiles?.[0]?.id || null;
+    this.visaContext = session.visaContext || null;
+    const previewApplications = await db.loadApplications("preview-user");
+    applicationsStore.applications = previewApplications || [];
+    applicationsStore.currentAppId = PREVIEW_APPLICATION_ID;
+    this.draft = (await db.loadDraft(PREVIEW_APPLICATION_ID)) || {};
+    this.completionStatus = (await db.loadCompletionStatus(PREVIEW_APPLICATION_ID)) || {};
+    this.lastSaved = null;
+    this.isLoading = false;
+    this.isSaving = false;
+    this.crmSync = { state: "idle", message: null, jobId: null, retryable: false };
+    return this.draft;
+  },
+
+  exitPreviewMode() {
+    deactivatePreviewSession();
+    this.currentApplicationId = null;
+    this.activeProfileId = null;
+    this.draft = {};
+    this.completionStatus = {};
+    this.visaContext = null;
+    this.lastSaved = null;
+  },
+
+  /** Add sample people for newly included groups without discarding existing answers. */
+  refreshPreviewPeople() {
+    if (!isPreviewSessionActive()) return null;
+    const session = getPreviewSession();
+    if (!session) return null;
+    const seed = createPreviewSeed(session, getPreviewDefinition());
+    const existingProfiles = this.draft?.profiles || [];
+    const profiles = [...existingProfiles];
+    (seed?.profiles || []).forEach((profile) => {
+      if (!profiles.some((candidate) => candidate.id === profile.id)) profiles.push(profile);
+    });
+    const existingMembers = this.draft?.non_migrating_members || [];
+    const nonMigratingMembers = [...existingMembers];
+    (seed?.non_migrating_members || []).forEach((member) => {
+      if (!nonMigratingMembers.some((candidate) => candidate.id === member.id)) {
+        nonMigratingMembers.push(member);
+      }
+    });
+    this.draft = { ...this.draft, profiles, non_migrating_members: nonMigratingMembers };
+    void db.saveDraft(this.draft, PREVIEW_APPLICATION_ID);
+    return this.draft;
+  },
+
+  /** Reset every preview answer while keeping the current definition and people. */
+  async resetPreviewAnswers() {
+    resetPreviewRuntimeAnswers();
+    this.draft = (await db.loadDraft(PREVIEW_APPLICATION_ID)) || {};
+    this.completionStatus = {};
+    this.activeProfileId = this.draft?.profiles?.[0]?.id || null;
+    this.lastSaved = null;
+    return this.draft;
+  },
+
   setQuestionnaireCrmSyncContext(context = {}) {
     this._crmSyncContext = {
       pageId: context.pageId || null,
@@ -698,6 +776,9 @@ export const draftStore = proxy({
   },
 
   async queueQuestionnaireCrmSync({ pageId, profileId, immediate = false } = {}) {
+    if (isPreviewSessionActive()) {
+      return { success: true, skipped: true, state: "idle", reason: "preview" };
+    }
     const appId = this.currentApplicationId;
     if (!appId || typeof window === "undefined") return null;
     const context = {
@@ -727,6 +808,9 @@ export const draftStore = proxy({
   },
 
   async flushQuestionnaireCrmSync(context = this._crmSyncContext) {
+    if (isPreviewSessionActive()) {
+      return { success: true, skipped: true, state: "idle", reason: "preview" };
+    }
     const appId = this.currentApplicationId;
     if (!appId || !context?.pageId) return null;
     const result = await requestQuestionnaireCrmSync({
@@ -756,6 +840,9 @@ export const draftStore = proxy({
   },
 
   async reconcileQuestionnaireCrm() {
+    if (isPreviewSessionActive()) {
+      return { success: true, skipped: true, state: "idle", reason: "preview" };
+    }
     const appId = this.currentApplicationId;
     if (!appId || typeof window === "undefined") {
       return { success: false, error: { message: "Application ID required" } };
@@ -781,6 +868,7 @@ export const draftStore = proxy({
 
   async syncQuestionnaireStatus(status, applicationId) {
     try {
+      if (isPreviewSessionActive()) return null;
       if (typeof window === "undefined") return null;
 
       const appId = applicationId || this.currentApplicationId;
@@ -835,6 +923,7 @@ export const draftStore = proxy({
 
   async syncMainApplicantProfileToZoho(profile) {
     try {
+      if (isPreviewSessionActive()) return null;
       if (typeof window === "undefined") return null;
       if (profile?.relationship !== "main_applicant") return null;
 
@@ -880,6 +969,7 @@ export const draftStore = proxy({
 
   async syncDependentProfileToZoho(profile, action) {
     try {
+      if (isPreviewSessionActive()) return null;
       if (typeof window === "undefined") return null;
       const userId = authStore.user?.id;
       if (!userId || !this.currentApplicationId || !this.isZohoSyncableProfile(profile)) {
@@ -912,6 +1002,7 @@ export const draftStore = proxy({
 
   async syncNonMigratingMemberToZoho(member, action) {
     try {
+      if (isPreviewSessionActive()) return null;
       if (typeof window === "undefined") return null;
       const userId = authStore.user?.id;
       if (!userId || !this.currentApplicationId) return null;
@@ -1891,12 +1982,13 @@ export const draftStore = proxy({
     if (definitionNavigation) {
       return getDefinitionNavigationProgress(definitionNavigation, (key) => isCompletionKeyComplete(this.completionStatus, key));
     }
+    const previewSession = isPreviewSessionActive() ? getPreviewSession() : null;
     const application = applicationsStore.applications.find((app) => String(app.id) === String(this.currentApplicationId));
-    if (["partner", "protection"].includes(application?.visaTypeCode)) {
+    if (!previewSession && ["partner", "protection"].includes(application?.visaTypeCode)) {
       return getTargetVisaProgress(application.visaTypeCode, this.draft, this.completionStatus);
     }
     // Auto-detect visa type from existing completion keys
-    let visaType = null;
+    let visaType = previewSession?.visaType || null;
     const completionKeys = getCompletionPageKeys(this.completionStatus);
 
     if (completionKeys.length > 0) {

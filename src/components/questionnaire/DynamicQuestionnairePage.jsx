@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useSnapshot } from "valtio";
@@ -163,6 +163,7 @@ export function DynamicQuestionnairePage({
   definitionId,
   definitionRevision,
   pageDefinition: providedPageDefinition,
+  previewMode = false,
   repeaterRegistry = {},
   route,
 }) {
@@ -258,6 +259,10 @@ export function DynamicQuestionnairePage({
   const form = useForm({
     defaultValues,
   });
+  // RHF requires a dirtyFields subscription for reset({ keepDirtyValues: true }).
+  // Preview edits update the schema without committing the sample answers.
+  void form.formState.dirtyFields;
+  const previousAnswerTarget = useRef(null);
 
   const storageTarget = useMemo(
     () => getQuestionnairePageStorageTarget(
@@ -282,13 +287,16 @@ export function DynamicQuestionnairePage({
     );
   }, [draftSnap.draft, nonMigratingMemberId, pageDefinition, resolvedProfileId]);
 
+  const answerTarget = JSON.stringify([definitionId, pageDefinition?.id, storageTarget]);
+
   useEffect(() => {
     if (!pageDefinition || draftSnap.isLoading) return;
     form.reset({
       ...defaultValues,
       ...sectionData,
-    });
-  }, [defaultValues, draftSnap.isLoading, form, pageDefinition, sectionData]);
+    }, { keepDirtyValues: previewMode && previousAnswerTarget.current === answerTarget });
+    previousAnswerTarget.current = answerTarget;
+  }, [answerTarget, defaultValues, draftSnap.isLoading, form, pageDefinition, previewMode, sectionData]);
 
   const optionSources = useMemo(() => ({
     applicants: getApplicantOptions(draftSnap.draft),

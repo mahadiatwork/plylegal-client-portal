@@ -1,6 +1,7 @@
 "use client";
 
 import { proxy, subscribe } from "valtio";
+import { isPreviewSessionActive } from "@/lib/questionnairePreview/runtime";
 
 // Helper to get storage key for per-app data
 const getStorageKey = (appId, dataType) => `ply:app:${appId}:${dataType}`;
@@ -13,7 +14,7 @@ const deepClone = (obj) => {
 
 // Initialize from localStorage (client-side only)
 const getInitialData = (appId, dataType) => {
-  if (typeof window === "undefined") return [];
+  if (typeof window === "undefined" || isPreviewSessionActive()) return [];
   try {
     const stored = localStorage.getItem(getStorageKey(appId, dataType));
     return stored ? JSON.parse(stored) : [];
@@ -177,7 +178,7 @@ export const appDataStore = proxy({
     delete newCache[appId];
     this.cache = newCache;
     
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && !isPreviewSessionActive()) {
       const types = ['uploads', 'docs', 'tasks', 'deliverables', 'messages'];
       types.forEach(type => {
         localStorage.removeItem(getStorageKey(appId, type));
@@ -256,6 +257,8 @@ export function initializeAppData(appId) {
 // Subscribe to changes and persist to localStorage
 if (typeof window !== "undefined") {
   subscribe(appDataStore, () => {
+    // Preview answers and documents live only in memory.
+    if (isPreviewSessionActive()) return;
     try {
       // Persist all cached data to localStorage
       Object.keys(appDataStore.cache).forEach(appId => {

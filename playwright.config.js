@@ -2,12 +2,18 @@ import { defineConfig, devices } from "@playwright/test";
 
 process.env.NEXT_PUBLIC_DATABASE_TYPE = "localStorage";
 
+// Shared secret for the questionnaire Client preview. Both the test process (which mints
+// tokens) and the dev server (which verifies them) must use the same value.
+const previewSecret = process.env.PREVIEW_TOKEN_SECRET || "playwright-questionnaire-preview-secret";
+process.env.PREVIEW_TOKEN_SECRET = previewSecret;
+
 const e2ePort = process.env.E2E_PORT || "5000";
 const baseURL = `http://127.0.0.1:${e2ePort}`;
 const webServerCommand =
-  e2ePort === "5000"
+  process.env.PLAYWRIGHT_SERVER_COMMAND ||
+  (e2ePort === "5000"
     ? "pnpm dev"
-    : `pnpm exec next dev --webpack -p ${e2ePort}`;
+    : `pnpm exec next dev --webpack -p ${e2ePort}`);
 
 export default defineConfig({
   testDir: "./e2e",
@@ -44,6 +50,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_DATABASE_TYPE: "localStorage",
       NEXT_DIST_DIR: ".next-e2e",
+      PREVIEW_TOKEN_SECRET: previewSecret,
     },
   },
 });

@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useSnapshot } from "valtio";
+import { previewRuntime } from "@/lib/questionnairePreview/runtime";
 import { getRemoteQuestionnaireDefinitionStrict } from "@/lib/questionnaires";
 import { withQuestionnaireLoadTimeout } from "@/lib/questionnaires/remoteLoading";
 import { QuestionnaireDefinitionContent } from "@/components/questionnaire/QuestionnaireDefinitionContent";
@@ -34,6 +36,8 @@ export function DynamicQuestionnaireOverride({
   onDefinitionChange,
 }) {
   const remoteDefinitionsEnabled = process.env.NEXT_PUBLIC_DATABASE_TYPE === "firebase";
+  const previewSnap = useSnapshot(previewRuntime);
+  const previewActive = previewSnap.active;
   const audienceKey = `${visaType || ""}|${visaContext || ""}`;
   const [resolved, setResolved] = useState({ key: null, definition: null, status: "idle" });
   const [retryAttempt, setRetryAttempt] = useState(0);
@@ -41,12 +45,12 @@ export function DynamicQuestionnaireOverride({
 
   // Local/e2e parity testing only; the reader is inert when Firebase is configured.
   useEffect(() => {
-    if (remoteDefinitionsEnabled || !visaType) return;
+    if (previewActive || remoteDefinitionsEnabled || !visaType) return;
     setLocalOverride({
       key: audienceKey,
       definition: readLocalQuestionnaireDefinitionOverride({ visaType, visaContext }),
     });
-  }, [audienceKey, remoteDefinitionsEnabled, visaContext, visaType]);
+  }, [audienceKey, previewActive, remoteDefinitionsEnabled, visaContext, visaType]);
 
   const replaceDefinition = useCallback((definition) => {
     setResolved({ key: audienceKey, definition, status: "ready" });
@@ -55,7 +59,7 @@ export function DynamicQuestionnaireOverride({
   useEffect(() => {
     let cancelled = false;
 
-    if (!remoteDefinitionsEnabled || !ready || !visaType) {
+    if (previewActive || !remoteDefinitionsEnabled || !ready || !visaType) {
       return () => {
         cancelled = true;
       };
@@ -74,16 +78,22 @@ export function DynamicQuestionnaireOverride({
     return () => {
       cancelled = true;
     };
-  }, [audienceKey, ready, remoteDefinitionsEnabled, retryAttempt, visaContext, visaType]);
+  }, [audienceKey, previewActive, ready, remoteDefinitionsEnabled, retryAttempt, visaContext, visaType]);
 
-  const activeDefinition = remoteDefinitionsEnabled && resolved.key === audienceKey
-    ? resolved.definition
-    : !remoteDefinitionsEnabled && localOverride.key === audienceKey
-      ? localOverride.definition
-      : null;
-  const definitionResolved = remoteDefinitionsEnabled
-    ? resolved.key === audienceKey && resolved.status !== "loading"
-    : localOverride.key === audienceKey;
+  // The admin preview streams the builder's in-memory definition; it must win over both the
+  // published definition and the local-development override.
+  const activeDefinition = previewActive
+    ? previewSnap.definition
+    : remoteDefinitionsEnabled && resolved.key === audienceKey
+      ? resolved.definition
+      : !remoteDefinitionsEnabled && localOverride.key === audienceKey
+        ? localOverride.definition
+        : null;
+  const definitionResolved = previewActive
+    ? Boolean(previewSnap.definition)
+    : remoteDefinitionsEnabled
+      ? resolved.key === audienceKey && resolved.status !== "loading"
+      : localOverride.key === audienceKey;
   const contextValue = useMemo(() => ({
     definition: activeDefinition,
     resolved: definitionResolved,
@@ -99,9 +109,13 @@ export function DynamicQuestionnaireOverride({
       <QuestionnaireDefinitionContent
         definition={activeDefinition}
         errorCode={resolved.errorCode}
-        hasLoadError={remoteDefinitionsEnabled && resolved.key === audienceKey && resolved.status === "error"}
-        loading={remoteDefinitionsEnabled && (!ready || (visaType && (resolved.key !== audienceKey || resolved.status === "loading")))}
+        hasLoadError={!previewActive && remoteDefinitionsEnabled && resolved.key === audienceKey && resolved.status === "error"}
+        loading={previewActive
+          ? !previewSnap.definition
+          : remoteDefinitionsEnabled && (!ready || (visaType && (resolved.key !== audienceKey || resolved.status === "loading")))}
         onRetry={() => setRetryAttempt((attempt) => attempt + 1)}
+        previewMode={previewActive}
+        previewNonce={previewSnap.resetNonce}
         route={route}
       >
         {children}

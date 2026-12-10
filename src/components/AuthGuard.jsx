@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSnapshot } from "valtio";
 import { authStore } from "@/stores";
+import { isPreviewSessionActive } from "@/lib/questionnairePreview/runtime";
 
 export function AuthGuard({ children }) {
   const router = useRouter();
@@ -14,6 +15,12 @@ export function AuthGuard({ children }) {
   // Check for existing Firebase session on mount (page refresh)
   useEffect(() => {
     const checkExistingSession = async () => {
+      // The admin client preview runs on a short-lived preview session with sample data and
+      // is isolated from every real store, so it never needs a client login.
+      if (isPreviewSessionActive()) {
+        setIsCheckingSession(false);
+        return;
+      }
       await authStore.checkSession();
       setIsCheckingSession(false);
     };
@@ -24,6 +31,7 @@ export function AuthGuard({ children }) {
   useEffect(() => {
     // Don't redirect while still checking session
     if (isCheckingSession) return;
+    if (isPreviewSessionActive()) return;
     
     // Protected routes that require authentication
     const protectedRoutes = ["/applications", "/profile", "/intake"];
@@ -106,6 +114,9 @@ export function AuthGuard({ children }) {
     return null; // or a loading spinner
   }
   
+  // The isolated admin preview never waits for (or requires) a client account.
+  if (isPreviewSessionActive()) return <>{children}</>;
+
   // Don't render children until auth check is complete
   if (pathname !== "/login" && !snap.isAuthenticated) {
     const protectedRoutes = ["/applications", "/profile", "/intake", "/admin"];

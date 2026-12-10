@@ -1,17 +1,19 @@
 "use client";
 
 import { proxy } from "valtio";
-import { getAdapter } from "@/lib/adapters";
+import { createEffectiveAdapterProxy } from "@/lib/adapters/effective";
+import { isPreviewSessionActive } from "@/lib/questionnairePreview/runtime";
 import { queryClient } from "@/lib/queryClient";
 
 // Applications are shared across many pages; serve repeat loads from cache briefly.
 const APPLICATIONS_STALE_MS = 30_000;
 const applicationsKey = (userId) => ["applications", userId];
 
-// Lazy get adapter to avoid circular dependency issues
+// Lazy get adapter to avoid circular dependency issues. Resolves to the in-memory preview
+// adapter while a questionnaire preview is active.
 const getDb = () => {
   try {
-    return getAdapter();
+    return createEffectiveAdapterProxy();
   } catch (error) {
     console.error("Error getting adapter:", error);
     // Return a mock adapter to prevent crashes
@@ -20,6 +22,7 @@ const getDb = () => {
 };
 
 export async function syncZohoQuestionnaireStatus(application, status) {
+  if (isPreviewSessionActive()) return null;
   const zohoId = application?.zohoId;
   if (typeof window === "undefined" || !zohoId) return null;
 
