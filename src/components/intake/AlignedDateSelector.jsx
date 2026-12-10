@@ -4,13 +4,15 @@ import { useEffect, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { monthNames } from "@/reuseable/months";
+import { useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 // Target-only presentation: retain DateSelector's values and year windows,
 // while displaying days consistently with the accepted questionnaires.
 export function AlignedDateSelector({ label, values, onValueChange, errors, testIdPrefix, required, future = false, yearsBack = 100 }) {
+  const removal = useQuestionnaireRemovalPolicy();
   const [currentYear, setCurrentYear] = useState(null);
   useEffect(() => setCurrentYear(new Date().getFullYear()), []);
-  if (!currentYear) return null;
+  if (!currentYear || removal.isRemoved(testIdPrefix) || removal.isRemovedLabel(label)) return null;
 
   const years = Array.from({ length: future ? 10 : yearsBack }, (_, i) => String(currentYear + (future ? i : -i)));
   // Retain an existing date outside the picker window rather than hiding it.

@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -125,7 +125,7 @@ export default function Page() {
             Provide health information for all applicants.
           </p>
         </div>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             <div className="space-y-2">
               <Label>Do you or any family member have any significant medical conditions?</Label>
@@ -184,7 +184,7 @@ export default function Page() {
             submitting={isSubmitting}
             disabledNext={!form.formState.isValid}
           />
-        </form>
+        </QuestionnaireForm>
       </div>
     </div >
   );

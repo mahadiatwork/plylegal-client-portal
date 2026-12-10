@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useState } from "react";
@@ -156,7 +156,7 @@ export default function Page() {
           </p>
         </CardHeader>
         <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             {/* New Question: Met in person? */}
             <div className="space-y-2">
@@ -361,7 +361,7 @@ export default function Page() {
             onSave={handleSave}
             loading={draftSnap.isSaving}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

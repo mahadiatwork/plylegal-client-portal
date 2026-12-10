@@ -5,12 +5,16 @@ import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
 import { Circle } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { filterRemovedQuestionnaireChildren, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext"
 
 const RadioGroup = React.forwardRef(({ className, ...props }, ref) => {
+  const removal = useQuestionnaireRemovalPolicy();
+  if (removal.isRemoved(props.name || props.id)) return null;
   return (
     <RadioGroupPrimitive.Root
       className={cn("grid gap-2", className)}
       {...props}
+      children={filterRemovedQuestionnaireChildren(props.children, removal)}
       ref={ref}
     />
   )

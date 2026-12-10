@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
@@ -31,7 +31,7 @@ function FamilyMemberDialog({ row, onSubmit, onCancel }) {
   };
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -92,7 +92,7 @@ function FamilyMemberDialog({ row, onSubmit, onCancel }) {
           {row ? "Update" : "Add"}
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -221,7 +221,7 @@ export default function FamilyMembersPage() {
           <CardTitle className="text-2xl font-semibold">Family Members</CardTitle>
         </CardHeader>
         <CardContent>
-          <form
+          <QuestionnaireForm
             onSubmit={handleSubmit(onSubmit)}
             className="space-y-8"
           >
@@ -255,7 +255,7 @@ export default function FamilyMembersPage() {
               onNext={handleSubmit(onSubmit)}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

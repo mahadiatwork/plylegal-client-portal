@@ -2,8 +2,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { monthNames } from "@/reuseable/months";
 import { useState, useEffect } from "react";
+import { useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 export function DateSelector({ label, values, onValueChange, errors, testIdPrefix, required, future = false }) {
+  const removal = useQuestionnaireRemovalPolicy();
   const days = Array.from({ length: 31 }, (_, i) => (i + 1).toString());
 
   // Use a stable date for initial render (hydration) to match server
@@ -22,7 +24,7 @@ export function DateSelector({ label, values, onValueChange, errors, testIdPrefi
 
   const hasError = errors?.day || errors?.month || errors?.year;
 
-  if (!isMounted) {
+  if (!isMounted || removal.isRemoved(testIdPrefix) || removal.isRemovedLabel(label)) {
     return null;
   }
 

@@ -6,12 +6,12 @@ import { draftStore } from "@/stores/draftStore";
 import { authStore } from "@/stores";
 import { applicationsStore } from "@/stores/applicationsStore";
 import { useToast } from "@/hooks/use-toast";
-import { buildIntakeHref, getActiveDefinitionNavigation, getApplicationIdFromPathname, getNextRoute, getVisaTypeFromPath } from "@/lib/routes";
+import { buildIntakeHref, getActiveDefinitionNavigation, getApplicationIdFromPathname, getNextRoute, getVisaTypeFromPath, hasActiveSectionOrder } from "@/lib/routes";
 import { getAllowedProfileRelationships } from "@/lib/questionnaires/navigation";
 import { useActiveQuestionnaireDefinition } from "@/components/questionnaire/DynamicQuestionnaireOverride";
 import { getApplicationIdFromSearchParams } from "@/lib/intakeQueryParams";
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,7 +42,7 @@ import {
 } from "lucide-react";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 import { useDialogs } from "@/components/ui/confirm-dialog";
-import { QuestionnaireCopyText, useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { QuestionnaireCopyText, QuestionnaireCopyFieldScope, useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -513,6 +513,7 @@ export default function VisaProfilePage({
   extraContent = null,
 }) {
   const router = useRouter();
+  const removal = useQuestionnaireRemovalPolicy();
   const { startNavigation } = useNavigationLoading();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -768,7 +769,7 @@ export default function VisaProfilePage({
   })();
 
   const handleContinue = async () => {
-    if (!hasMainApplicant) {
+    if (!hasMainApplicant && !removal.isRemoved("applicants")) {
       toast({
         title: "Add the main applicant",
         description: "You need one primary applicant before continuing.",
@@ -781,17 +782,17 @@ export default function VisaProfilePage({
     await draftStore.markPageComplete(`${visaType}/profile`, null, false);
 
     const mainApplicant = profiles.find(p => p.relationship === "main_applicant") || profiles[0];
-    draftStore.setActiveProfile(mainApplicant.id);
+    if (mainApplicant) draftStore.setActiveProfile(mainApplicant.id);
 
     const appId = draftSnap.currentApplicationId;
 
     // For temporary-work, include profileId in the continue URL
     // For partner/protection, navigate to the next route without profileId
-    if (visaType === "temporary-work" && !getActiveDefinitionNavigation(visaType)) {
+    if (visaType === "temporary-work" && !getActiveDefinitionNavigation(visaType) && !hasActiveSectionOrder(visaType)) {
       const next = buildIntakeHref({
         appId,
         internalHref: continueHref,
-        profileId: mainApplicant.id,
+        profileId: mainApplicant?.id,
         visaType,
         visaContext: draftSnap.visaContext,
       });
@@ -805,6 +806,12 @@ export default function VisaProfilePage({
       }
     }
   };
+
+  if (removal.isRemoved("applicants")) return (
+    <Card><CardHeader><CardTitle>Included Applicants</CardTitle></CardHeader><CardContent>
+      <Button type="button" onClick={handleContinue} disabled={isNavigating} data-testid="button-continue">Continue</Button>
+    </CardContent></Card>
+  );
 
   return (
     <div className="w-full space-y-6">
@@ -1029,7 +1036,7 @@ export default function VisaProfilePage({
       </Card>
 
       {/* Profile dialog */}
-      <ProfileDialog
+      <QuestionnaireCopyFieldScope fieldName="applicants"><ProfileDialog
         open={dialogOpen}
         onClose={() => { setDialogOpen(false); setEditingProfile(null); }}
         onSave={handleAddProfile}
@@ -1043,7 +1050,7 @@ export default function VisaProfilePage({
         relationships={allowedRelationships
           ? relationships.filter((option) => allowedRelationships.has(option.value) || option.value === editingProfile?.relationship)
           : relationships}
-      />
+      /></QuestionnaireCopyFieldScope>
     </div>
   );
 }

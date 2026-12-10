@@ -3,7 +3,7 @@ import { PersonalDetailsFields } from "@/components/intake/target-visas/Personal
 import { targetPersonalDetailsSchema, normalizeTargetPersonalDetails } from "@/lib/targetVisaPersonalDetails";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
@@ -301,7 +301,7 @@ export default function SpousePartnerDetailsPage({ sectionName = "details" } = {
           </p>
         </CardHeader>
         <CardContent>
-          <form
+          <QuestionnaireForm
             onSubmit={form.handleSubmit(onSubmit)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
@@ -367,7 +367,7 @@ export default function SpousePartnerDetailsPage({ sectionName = "details" } = {
               disabledNext={!form.formState.isValid}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

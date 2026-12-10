@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect, useRef } from "react";
@@ -566,7 +566,7 @@ export default function FamilySponsorOtherPage() {
           <CardTitle className="text-2xl font-semibold">Other Personal Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             {Object.keys(form.formState.errors).length > 0 && (
               <div className="bg-red-50 border-2 border-red-200 rounded-lg p-4">
                 <h3 className="text-sm font-semibold text-red-800 mb-2">
@@ -652,7 +652,7 @@ export default function FamilySponsorOtherPage() {
               disabledNext={!form.formState.isValid}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

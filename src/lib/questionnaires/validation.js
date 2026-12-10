@@ -1,4 +1,5 @@
 import { isQuestionnaireDisplayItem } from "./contentItems.js";
+import { getSectionOrderIssues, isOrderedNavigation } from "./sectionOrder.js";
 import { validateDefinitionCrmMappings } from "../crm/questionnaireCrmContract.js";
 
 export const SUPPORTED_QUESTION_TYPES = new Set([
@@ -101,6 +102,10 @@ function validateNavigation(definition, issues) {
   const navigation = definition.navigation;
   if (!isPlainObject(navigation)) {
     issues.push("definition.navigation must be an object");
+    return;
+  }
+  if (isOrderedNavigation(definition)) {
+    issues.push(...getSectionOrderIssues(definition));
     return;
   }
   if (navigation.mode !== "definition") issues.push('definition.navigation.mode must be "definition"');

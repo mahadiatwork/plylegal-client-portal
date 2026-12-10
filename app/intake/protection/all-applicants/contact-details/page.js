@@ -1,7 +1,7 @@
 "use client";
 import { APPLICANT_COUNTRIES as COUNTRY_OPTIONS } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -204,7 +204,7 @@ export default function Page() {
               Provide contact information for all applicants.
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8">
               {/* Question 1: Shared contact phone numbers */}
               <div className="space-y-4">
@@ -431,7 +431,7 @@ export default function Page() {
               loading={isSaving}
               submitting={isSubmitting}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div >

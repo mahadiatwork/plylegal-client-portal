@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { translateQuestionnaireChildren, useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { filterRemovedQuestionnaireChildren, translateQuestionnaireChildren, useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 const Card = React.forwardRef(({ className, ...props }, ref) => (
   <div
@@ -54,7 +54,8 @@ CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef(({ className, children, ...props }, ref) => {
   const translate = useQuestionnaireCopy("body");
-  return <div ref={ref} className={cn("p-6 pt-0", className)} {...props}>{translateQuestionnaireChildren(children, translate)}</div>;
+  const removal = useQuestionnaireRemovalPolicy();
+  return <div ref={ref} className={cn("p-6 pt-0", className)} {...props}>{translateQuestionnaireChildren(filterRemovedQuestionnaireChildren(children, removal), translate)}</div>;
 });
 CardContent.displayName = "CardContent";
 

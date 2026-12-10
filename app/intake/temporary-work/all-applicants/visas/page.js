@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect, useMemo } from "react";
@@ -19,7 +19,7 @@ import { RepeaterTable } from "@/components/RepeaterTable";
 import { DialogFooter } from "@/components/ui/dialog";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Plus, Trash2 } from "lucide-react";
-import { useFieldArray } from "react-hook-form";
+import { useFieldArray } from "@/components/questionnaire/useQuestionnaireForm";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
 const MONTHS = [
@@ -627,7 +627,7 @@ export default function Page() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-6">
             <div className="space-y-2">
               <Label>Do any applicants included in this application have an Australian visa grant number?</Label>
@@ -743,7 +743,7 @@ export default function Page() {
               loading={isSaving}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

@@ -1,3 +1,4 @@
+import { usesQuestionnaireDefinitionAnswers } from "./questionnaires/removals.js";
 import { buildIntakeHref } from "./routes.js";
 import { getTargetVisaPages } from "./targetVisaPages.js";
 import { formatReviewLabel, hasReviewValue, mergeDatePartGroups } from "./temporaryWorkReview.js";
@@ -141,7 +142,7 @@ export function buildTargetVisaReviewSections({ visaType, draft = {}, appId, que
     const suffix = page.href.split("/").pop();
     if (suffix === "start") continue;
     const dynamicPage = dynamicPagesByRoute.get(page.href) || findQuestionnaireDefinitionPage(questionnaireDefinition, page.href);
-    if (dynamicPage && dynamicPage.metadata?.renderer !== "legacy") {
+    if (dynamicPage && usesQuestionnaireDefinitionAnswers(dynamicPage)) {
       const profileId = page.profile ? page.profileId : null;
       const savedValues = dynamicPage.metadata?.profileRole === "non_migrating"
         ? getQuestionnairePageSavedValues(draft, dynamicPage, null, page.profileId)

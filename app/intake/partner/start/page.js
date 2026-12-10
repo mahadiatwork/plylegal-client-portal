@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
@@ -10,6 +11,7 @@ import { getNextRoute, getVisaTypeFromPath } from "@/lib/routes";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 
 export default function IntakeStartPage() {
+  const removal = useQuestionnaireRemovalPolicy();
   const router = useRouter();
   const { startNavigation } = useNavigationLoading();
   const pathname = usePathname();
@@ -54,7 +56,7 @@ export default function IntakeStartPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!started) {
+    if (!started && !removal.isRemoved("started")) {
       setError("You must check the box to begin the application");
       return;
     }

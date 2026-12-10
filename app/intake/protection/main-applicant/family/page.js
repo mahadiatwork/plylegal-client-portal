@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -77,7 +77,7 @@ function FamilyMemberDialog({ editingRow, onSave, onCancel, mainApplicantName })
     };
 
     return (
-        <form
+        <QuestionnaireForm
             onSubmit={(e) => {
                 e.stopPropagation();
                 dialogForm.handleSubmit(handleSubmit)(e);
@@ -210,7 +210,7 @@ function FamilyMemberDialog({ editingRow, onSave, onCancel, mainApplicantName })
                 </Button>
                 <Button type="submit" className="bg-[#4F726B] hover:bg-[#4F726B] text-white" data-testid="button-ok">Ok</Button>
             </DialogFooter>
-        </form>
+        </QuestionnaireForm>
     );
 }
 
@@ -309,7 +309,7 @@ export default function FamilyPage() {
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="bg-white rounded-lg shadow-sm p-6 md:p-8">
-                    <form onSubmit={form.handleSubmit(onSubmit)}>
+                    <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
                         <div className="space-y-8">
                             {/* Question */}
                             <div>
@@ -390,7 +390,7 @@ export default function FamilyPage() {
                                 disabledNext={!form.formState.isValid}
                             />
                         </div>
-                    </form>
+                    </QuestionnaireForm>
                 </div>
             </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
@@ -135,7 +135,7 @@ function PreviousRelationshipDialog({ editingRow, onSave, onCancel }) {
   };
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -286,7 +286,7 @@ function PreviousRelationshipDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -614,7 +614,7 @@ export default function PreviousRelationshipsPage() {
           </p>
         </CardHeader>
         <CardContent>
-          <form
+          <QuestionnaireForm
             onSubmit={form.handleSubmit(onSubmit)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
@@ -719,7 +719,7 @@ export default function PreviousRelationshipsPage() {
               disabledNext={!form.formState.isValid}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

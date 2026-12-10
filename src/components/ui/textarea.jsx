@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 const Textarea = React.forwardRef(({ className, ...props }, ref) => {
   const translate = useQuestionnaireCopy("placeholders", props.name || props.id);
+  const removal = useQuestionnaireRemovalPolicy();
+  if (removal.isRemoved(props.name || props.id || props["data-testid"])) return null;
   return (
     <textarea
       className={cn(

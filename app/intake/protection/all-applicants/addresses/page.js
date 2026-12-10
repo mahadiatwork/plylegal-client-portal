@@ -1,7 +1,7 @@
 "use client";
 import { APPLICANT_COUNTRIES as COUNTRY_OPTIONS } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -120,7 +120,7 @@ function AddressDialog({ editingRow, onSave, onCancel }) {
     onSave(data);
   };
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -356,7 +356,7 @@ function AddressDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 // Form schema
@@ -454,7 +454,9 @@ export default function Page() {
     const addressSets = allSameAddress === "yes"
       ? { [mainApplicantId]: data.main_applicant_addresses || [] }
       : Object.fromEntries(applicants.map((applicant) => [String(applicant.id), getApplicantAddresses(applicant.id)]));
-    const coverageIssues = Object.entries(addressSets).flatMap(([profileId, addresses]) => getContinuousHistoryIssues(addresses, {
+    const historyKey = allSameAddress === "yes" ? "main_applicant_addresses" : "addresses_by_applicant";
+    const needsCoverage = ![historyKey, `${historyKey}.date_from_day`, `${historyKey}.date_to_day`].some((key) => form.isQuestionRemoved?.(key));
+    const coverageIssues = !needsCoverage ? [] : Object.entries(addressSets).flatMap(([profileId, addresses]) => getContinuousHistoryIssues(addresses, {
       startDate: getYearsAgoDate(20),
       label: allSameAddress === "yes" ? "Shared address history" : `${getApplicantName(applicants.find((applicant) => String(applicant.id) === profileId) || {})}'s address history`,
     }));
@@ -572,7 +574,7 @@ export default function Page() {
               Provide the residential history of all applicants included in this application.
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8 mb-4">
               {/* Top Yes/No Question */}
               <div>
@@ -654,7 +656,7 @@ export default function Page() {
               submitting={isSubmitting}
               disabledNext={!form.formState.isValid}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyQuestionnairePagePrefill, preserveUnmanagedAnswers } from "../src/lib/questionnaires/answers.js";
+import { applyQuestionnairePagePrefill, preserveUnmanagedAnswers, preserveRemovedQuestionnaireAnswers } from "../src/lib/questionnaires/answers.js";
 import { formatQuestionnaireColumnValue } from "../src/lib/questionnaires/columnFormat.js";
 
 const draft = {
@@ -46,6 +46,29 @@ test("dynamic saves keep stored keys the page does not manage", () => {
   );
   assert.deepEqual(preserveUnmanagedAnswers(undefined, { a: 1 }), { a: 1 });
   assert.deepEqual(preserveUnmanagedAnswers({ a: 1 }, [1]), [1]);
+});
+
+test("removed answers survive storage adapters, without introducing answers that were never supplied", () => {
+  const page = { metadata: { answerLayout: "childCustody", removedAnswerKeys: ["primary_custody_details", "other_person_rights_details"] }, questions: [] };
+  const existing = { primary_custody: { has: true, details: "Saved court order" } };
+  const candidate = { primary_custody: { has: false, details: "" }, other_person_rights: { has: false, details: "" } };
+  assert.deepEqual(preserveRemovedQuestionnaireAnswers(page, existing, candidate), {
+    primary_custody: { has: false, details: "Saved court order" }, other_person_rights: { has: false },
+  });
+  assert.equal(candidate.primary_custody.details, "", "does not mutate candidate data");
+});
+
+test("restoring a removed question lets its answer be edited again", () => {
+  const page = { metadata: { removedAnswerKeys: ["name"] }, questions: [{ id: "name", answerKey: "name", type: "text" }] };
+  assert.deepEqual(preserveRemovedQuestionnaireAnswers(page, { name: "Old" }, { name: "New" }), { name: "New" });
+});
+
+test("removed Other Family fields retain their nested saved values", () => {
+  const page = { metadata: { profileRole: "non_migrating", removedAnswerKeys: ["sex", "citizenship_countries"] }, questions: [] };
+  assert.deepEqual(preserveRemovedQuestionnaireAnswers(page,
+    { passport: { sex: "Female" }, citizenship: { countries: ["Canada"] } },
+    { passport: { sex: "" }, citizenship: { countries: [] } }),
+  { passport: { sex: "Female" }, citizenship: { countries: ["Canada"] } });
 });
 
 test("repeater table columns match the legacy table formatting", () => {

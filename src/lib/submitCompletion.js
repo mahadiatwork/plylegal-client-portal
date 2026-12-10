@@ -22,6 +22,7 @@ import {
   isQuestionnaireCompletionStampCurrent,
 } from "./questionnaires/answers.js";
 import { findQuestionnaireDefinitionPage } from "./questionnaires/pageRoutes.js";
+import { createQuestionnaireRemovalPolicy, usesQuestionnaireDefinitionAnswers } from "./questionnaires/removals.js";
 import { buildDefinitionNavigation, getIncludedGroupKeys, isDefinitionNavigation } from "./questionnaires/navigation.js";
 import {
   getHistoryDate as parseResidenceDate,
@@ -795,7 +796,7 @@ export function getIncompleteChecklist({
   const completion = completionStatus || {};
   const items = [];
   const dynamicPagesByKey = new Map(
-    (questionnaireDefinition?.pages || []).filter((page) => page.metadata?.renderer !== "legacy")
+    (questionnaireDefinition?.pages || []).filter(usesQuestionnaireDefinitionAnswers)
       .map((page) => [getQuestionnaireCompletionKey(page), page])
   );
   const legacyPagesByKey = new Set((questionnaireDefinition?.pages || [])
@@ -812,7 +813,7 @@ export function getIncompleteChecklist({
         questionnaireDefinition,
         `/intake/${base}`,
       );
-      return resolved?.metadata?.renderer !== "legacy" ? resolved : null;
+      return usesQuestionnaireDefinitionAnswers(resolved) ? resolved : null;
     })();
   };
 
@@ -821,7 +822,7 @@ export function getIncompleteChecklist({
     const stamp = dynamicStamps[key];
     const isBundledTemporaryWorkCharacter = !stamp
       && String(page.route || "").split("?")[0] === "/intake/temporary-work/all-applicants/character";
-    if (!isBundledTemporaryWorkCharacter && !isQuestionnaireCompletionStampCurrent(stamp, questionnaireDefinition, page)) {
+    if (page.metadata?.renderer !== "legacy" && !isBundledTemporaryWorkCharacter && !isQuestionnaireCompletionStampCurrent(stamp, questionnaireDefinition, page)) {
       return false;
     }
     const separatorIndex = key.indexOf("__");
@@ -862,7 +863,8 @@ export function getIncompleteChecklist({
     const includedKeys = new Set(navigation.progressSteps.map((step) => step.completionKey));
     const groups = new Set(getIncludedGroupKeys(questionnaireDefinition));
     navigation.progressSteps.forEach((step) => addIncomplete(step.completionKey, step.checklistLabel));
-    if (!(draft.profiles || []).some((profile) => profile.relationship === "main_applicant")) {
+    if (!(draft.profiles || []).some((profile) => profile.relationship === "main_applicant")
+      && !createQuestionnaireRemovalPolicy(resolveDynamicPage(`${visaType}/profile`)).isRemoved("applicants")) {
       items.push("Included Applicants: Add the main applicant");
     }
     if (visaType === "temporary-work") {
@@ -876,7 +878,7 @@ export function getIncompleteChecklist({
     } else {
       const legacyPageIsActive = (route) => {
         const page = findQuestionnaireDefinitionPage(questionnaireDefinition, route);
-        return Boolean(page && page.metadata?.renderer === "legacy");
+        return Boolean(page && !usesQuestionnaireDefinitionAnswers(page));
       };
       const hasMainIdentityStep = navigation.progressSteps.some(
         (step) => step.completionKey?.split("__")[0] === `${visaType}/main-applicant/identity`,
@@ -903,7 +905,8 @@ export function getIncompleteChecklist({
         items.push(page.title);
       }
     });
-    if (!(draft.profiles || []).some((profile) => profile.relationship === "main_applicant")) {
+    if (!(draft.profiles || []).some((profile) => profile.relationship === "main_applicant")
+      && !createQuestionnaireRemovalPolicy(resolveDynamicPage(`${visaType}/profile`)).isRemoved("applicants")) {
       items.push("Included Applicants: Add the main applicant");
     }
     if (visaType === "partner" || visaType === "protection") {

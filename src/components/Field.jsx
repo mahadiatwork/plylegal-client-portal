@@ -9,10 +9,11 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 export function Field(originalProps) {
   const translate = useQuestionnaireCopy("all", originalProps.name);
+  const removal = useQuestionnaireRemovalPolicy();
   const props = {
     ...originalProps,
     label: translate(originalProps.label),
@@ -27,6 +28,7 @@ export function Field(originalProps) {
 
   const errorId = fieldState.error ? `${props.name}-error` : undefined;
   const descriptionId = props.description ? `${props.name}-description` : undefined;
+  if (removal.isRemoved(props.name)) return null;
 
   if (props.type === "textarea") {
     return (

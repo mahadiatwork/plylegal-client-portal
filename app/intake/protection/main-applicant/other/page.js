@@ -2,7 +2,7 @@
 import { PreviousDOBDialog } from "@/components/intake/target-visas/PreviousDOBDialog";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -156,7 +156,7 @@ function OtherNameDialog({ editingRow, onSave, onCancel }) {
   const years = Array.from({ length: 100 }, (_, i) => (currentYear - i).toString());
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -376,7 +376,7 @@ function OtherNameDialog({ editingRow, onSave, onCancel }) {
           Save
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -559,7 +559,7 @@ export default function Page() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-8">
             <h2 className="text-lg font-medium text-gray-900">Other Personal Details</h2>
 
@@ -782,7 +782,7 @@ export default function Page() {
               disabledNext={!form.formState.isValid}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

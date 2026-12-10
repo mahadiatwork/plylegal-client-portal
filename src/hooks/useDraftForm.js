@@ -1,6 +1,6 @@
 // src/hooks/useDraftForm.js
 
-import { useForm } from "react-hook-form";
+import { useForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { useEffect, useRef } from "react";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";

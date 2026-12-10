@@ -4,7 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { APPLICANT_COUNTRIES as COUNTRY_OPTIONS } from "@/lib/allApplicantsParity";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -155,7 +155,7 @@ function TravelHistoryDialog({ editingRow, onSave, onCancel }) {
     onSave(data);
   };
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -401,7 +401,7 @@ function TravelHistoryDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 // Form schema
@@ -467,14 +467,14 @@ export default function Page() {
     form.clearErrors("main_applicant_travel_history");
   };
   const onSubmit = async (data) => {
-    if (!data.main_applicant_travel_history?.length) {
+    if (!data.main_applicant_travel_history?.length && !form.isQuestionRemoved?.("main_applicant_travel_history")) {
       const message = "Add travel details for the last 30 years before continuing.";
       form.setError("main_applicant_travel_history", { type: "manual", message });
       toast({ title: "Travel history is required", description: message, variant: "destructive" });
       return;
     }
 
-    if (data.main_applicant_travel_history.some((row) => !row.arrival_city?.trim())) {
+    if (!form.isQuestionRemoved?.("main_applicant_travel_history.arrival_city") && data.main_applicant_travel_history?.some((row) => !row.arrival_city?.trim())) {
       const message = "Add the city where the person spent most of their time to each travel entry.";
       form.setError("main_applicant_travel_history", { type: "manual", message });
       toast({ title: "Travel city is required", description: message, variant: "destructive" });
@@ -585,7 +585,7 @@ export default function Page() {
               In this section you are to provide the travel history of the following included Applicants:
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8 mb-5">
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-gray-900">
@@ -627,7 +627,7 @@ export default function Page() {
               submitting={isSubmitting}
               disabledNext={!form.formState.isValid}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

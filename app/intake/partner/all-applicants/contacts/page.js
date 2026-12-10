@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
@@ -532,7 +532,7 @@ export default function ContactsPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {Object.keys(errors).length > 0 && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4">
               <h3 className="text-sm font-medium text-red-800 mb-2">
@@ -618,7 +618,7 @@ export default function ContactsPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

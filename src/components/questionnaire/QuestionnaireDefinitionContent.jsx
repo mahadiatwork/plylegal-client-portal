@@ -58,7 +58,9 @@ export function QuestionnaireDefinitionContent({ children, definition, errorCode
   }
 
   const remotePage = findQuestionnaireDefinitionPage(definition, route);
-  if (remotePage && !hasLoadError && (remotePage.metadata?.renderer === "legacy" || remotePage.questions?.length > 0)) {
+  // An empty managed page is intentional (the administrator may remove its last
+  // question). Falling back here would resurrect the built-in questions.
+  if (remotePage && !hasLoadError) {
     if (remotePage.metadata?.renderer === "legacy") {
       return <QuestionnaireCopyProvider page={remotePage}>{children}</QuestionnaireCopyProvider>;
     }

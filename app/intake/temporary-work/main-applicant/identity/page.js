@@ -2,7 +2,7 @@
 import { TargetCitizenshipDialog } from "@/components/intake/target-visas/TargetCitizenshipDialog";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
@@ -286,7 +286,7 @@ export default function MainApplicantIdentityPage() {
         <p className="text-sm text-gray-600 mt-2">In this section, provide details about the main applicant&apos;s identity.</p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <PassportDocumentsSection
             hasPassport={values.has_passport}
             passports={values.passports || []}
@@ -427,7 +427,7 @@ export default function MainApplicantIdentityPage() {
           )}
 
           <FormNavigation loading={isSaving} onPrev={handlePrevious} onNext={form.handleSubmit(onSubmit)} onSave={handleSave} saveLabel="Save Draft" nextLabel="Continue" />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

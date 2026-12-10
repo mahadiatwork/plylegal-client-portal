@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -349,7 +349,7 @@ export default function EmploymentPage() {
               For the main applicant, provide the following details about any offer of employment by a business/organisation in Australia.
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8">
               {/* Main Question */}
               <div>
@@ -806,7 +806,7 @@ export default function EmploymentPage() {
               submitting={isSubmitting}
               disabledNext={!form.formState.isValid}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

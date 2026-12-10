@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
@@ -23,7 +23,7 @@ import { AlignedDateSelector as DateSelector } from "@/components/intake/Aligned
 import { COUNTRIES } from "@/reuseable/countries";
 import { monthNames } from "@/reuseable/months";
 import { z } from "zod";
-import { useForm as useDialogForm } from "react-hook-form";
+import { useForm as useDialogForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { optionsWithSavedValue } from "@/lib/partnerQuestionnaireAlignment";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 
@@ -122,7 +122,7 @@ function CitizenshipDialog({ editingRow, onSave, onCancel }) {
   };
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -234,7 +234,7 @@ function CitizenshipDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -300,7 +300,7 @@ function PassportDialog({ editingRow, onSave, onCancel }) {
   });
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -588,7 +588,7 @@ function PassportDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -891,7 +891,7 @@ export default function FamilySponsorIdentityPage() {
           </p>
         </CardHeader>
         <CardContent>
-          <form
+          <QuestionnaireForm
             onSubmit={form.handleSubmit(onSubmit)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
@@ -1019,7 +1019,7 @@ export default function FamilySponsorIdentityPage() {
               disabledNext={!form.formState.isValid}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

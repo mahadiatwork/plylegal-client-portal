@@ -2,7 +2,7 @@
 
 import { ArrowRight, Check, CheckCircle2, Info, Loader2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { QuestionnaireCopyText } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { QuestionnaireCopyText, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 import { cn } from "@/lib/utils";
 
 export function IntakeStartPageContent({
@@ -16,6 +16,7 @@ export function IntakeStartPageContent({
   onSubmit,
   onBackToApplications,
 }) {
+  const removal = useQuestionnaireRemovalPolicy();
   return (
     <div className="w-full">
       <form
@@ -84,6 +85,7 @@ export function IntakeStartPageContent({
 
         {/* Checkbox Confirmation Card */}
         <div
+          hidden={removal.isRemoved("started")}
           className={cn(
             "mt-6 rounded-xl border border-[#E2DDD5] bg-white p-4 sm:p-5 shadow-xs transition-colors",
             error ? "border-red-300 ring-2 ring-red-100" : "hover:border-slate-300"
@@ -131,7 +133,7 @@ export function IntakeStartPageContent({
 
           <button
             type="submit"
-            disabled={!started || isSubmitted || submitting}
+            disabled={(!started && !removal.isRemoved("started")) || isSubmitted || submitting}
             data-testid="button-begin"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#244D42] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#1C3E35] disabled:cursor-not-allowed disabled:opacity-60"
           >

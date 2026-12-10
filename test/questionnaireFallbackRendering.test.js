@@ -39,12 +39,19 @@ test("every definition failure retains the original questionnaire and saved form
   }
 });
 
-test("absent, empty and partial published definitions keep each built-in page available", () => {
-  for (const definition of [null, { pages: [] }, { pages: [{ route, questions: [] }] }, { pages: [{ route: "/intake/temporary-work/all-applicants/character" }] }]) {
+test("absent routes keep each built-in page available", () => {
+  for (const definition of [null, { pages: [] }, { pages: [{ route: "/intake/temporary-work/all-applicants/character" }] }]) {
     const html = render({ definition });
     assert.match(html, /Other Names/);
     assert.match(html, /Saved client name/);
   }
+});
+
+test("removing the last managed question never restores the built-in form", () => {
+  const definition = { id: "published", revision: 6, pages: [{ id: "other", route, title: "Other details", questions: [] }] };
+  const html = render({ definition });
+  assert.match(html, /data-remote-page="other"/);
+  assert.doesNotMatch(html, /Other Names|Saved client name/);
 });
 
 test("matching published pages render dynamically and application readiness remains a prerequisite", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -117,7 +117,7 @@ function EducationDialog({ editingRow, onSave, onCancel }) {
   };
 
   return (
-    <form onSubmit={dialogForm.handleSubmit(handleSubmit)} className="space-y-4">
+    <QuestionnaireForm onSubmit={dialogForm.handleSubmit(handleSubmit)} className="space-y-4">
       <div>
         <Label htmlFor="institution" className="mb-2 block">Institution Name</Label>
         <Input
@@ -338,7 +338,7 @@ function EducationDialog({ editingRow, onSave, onCancel }) {
         </Button>
         <Button type="submit" className="bg-[#4F726B] hover:bg-[#4F726B] text-white" data-testid="button-ok">Ok</Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -436,7 +436,7 @@ export default function EducationPage() {
   const onSubmit = async (data) => {
     const levels = new Set((data.education_history || []).map((row) => row.qualification));
     const missingLevels = ["Primary", "Secondary"].filter((level) => !levels.has(level));
-    if (missingLevels.length) {
+    if (missingLevels.length && !form.isQuestionRemoved?.("education_history.qualification")) {
       const message = `Add ${missingLevels.join(" and ")} school education details before continuing.`;
       form.setError("education_history", { type: "manual", message });
       toast({ title: "School education is required", description: message, variant: "destructive" });
@@ -477,7 +477,7 @@ export default function EducationPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-lg shadow-sm p-6 md:p-8">
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Education History</h3>
@@ -520,7 +520,7 @@ export default function EducationPage() {
               submitting={isSubmitting}
               disabledNext={!form.formState.isValid}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

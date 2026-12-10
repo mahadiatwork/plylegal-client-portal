@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -562,7 +562,7 @@ export default function Page() {
         <p className="text-sm text-gray-600 mt-2">Provide personal and other name information.</p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           {/* --- Existing Details UI (same as original details page) --- */}
           {/* Personal Information */}
           <div className="space-y-6">
@@ -750,7 +750,7 @@ export default function Page() {
           {/* Citizenship (already part of details) */}
           {/* Form Navigation */}
           <FormNavigation onPrev={handlePrevious} onNext={form.handleSubmit(onSubmit)} onSave={handleSave} nextLabel="Continue" loading={isSaving} />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

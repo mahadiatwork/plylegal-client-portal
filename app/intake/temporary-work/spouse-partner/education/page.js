@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -544,7 +544,7 @@ export default function EducationPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
           <div className="space-y-8">
             {/* Q1: Have you ever undertaken or enrolled in any studies */}
             <div>
@@ -615,7 +615,7 @@ export default function EducationPage() {
             nextLabel="Continue"
             loading={draftSnap.isSaving}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

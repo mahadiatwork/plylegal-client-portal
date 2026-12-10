@@ -3,7 +3,7 @@ import { COMMON_TRAVEL_REASONS, withCurrentOption } from "@/lib/allApplicantsPar
 import { Textarea } from "@/components/ui/textarea";
 import { APPLICANT_COUNTRIES as COUNTRY_OPTIONS } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -101,7 +101,7 @@ function FutureTravelDialog({ editingRow, onSave, onCancel }) {
     onSave(data);
   };
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -342,7 +342,7 @@ function FutureTravelDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 // Form schema
@@ -504,7 +504,7 @@ export default function Page() {
               For everyone who is to be included in this application, provide the following details about their future travel plans:
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8">
               {/* Gate Question */}
               <div>
@@ -568,7 +568,7 @@ export default function Page() {
               submitting={isSubmitting}
               disabledNext={!form.formState.isValid}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

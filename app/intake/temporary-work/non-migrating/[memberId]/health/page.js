@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
 import { useToast } from "@/hooks/use-toast";
-import { buildIntakeHref, buildNonMigratingHref, getInternalIntakeHref, getNonMigratingCompletionPrefix, getNextRoute, getPreviousRoute, getVisaTypeFromPath, NON_MIGRATING_MEMBER_SUBPAGES } from "@/lib/routes";
+import { getInternalIntakeHref, getNonMigratingCompletionPrefix, getNextRoute, getPreviousRoute, getVisaTypeFromPath } from "@/lib/routes";
 import { getApplicationIdFromSearchParams } from "@/lib/intakeQueryParams";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -34,12 +34,6 @@ export default function NonMigratingHealthPage() {
 
   const memberId = getInternalIntakeHref(pathname).match(/\/non-migrating\/([^/]+)\/health/)?.[1];
   const appId = getApplicationIdFromSearchParams(searchParams);
-  const toIntakeHref = (href) => buildIntakeHref({
-    appId,
-    internalHref: href,
-    visaType,
-    visaContext: draftSnap.visaContext,
-  });
 
   const { handleSubmit, control, reset, getValues } = useForm({
     resolver: zodResolver(formSchema),
@@ -68,8 +62,6 @@ export default function NonMigratingHealthPage() {
     });
   };
 
-  const subpageIndex = NON_MIGRATING_MEMBER_SUBPAGES.findIndex(s => s.pathSuffix === "health");
-
   const onNext = async () => {
     const ok = await save();
     if (!ok) {
@@ -81,17 +73,14 @@ export default function NonMigratingHealthPage() {
       return;
     }
     await draftStore.markPageComplete(`${getNonMigratingCompletionPrefix(visaType)}/${memberId}/health__${memberId}`, null, false);
-    // Health is the last subpage —use global route to go to next in overall flow
-    const next = getNextRoute(pathname, visaType, appId, draftSnap.visaContext);
+    const next = getNextRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
     startNavigation(next);
     if (next) router.push(next);
   };
 
   const onPrev = () => {
-    // Go to previous subpage within this member
-    const prev = buildNonMigratingHref(memberId, NON_MIGRATING_MEMBER_SUBPAGES[subpageIndex - 1]?.pathSuffix, visaType);
-    startNavigation(toIntakeHref());
-    if (prev) router.push(toIntakeHref(prev));
+    const prev = getPreviousRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
+    if (prev) { startNavigation(prev); router.push(prev); }
   };
 
   const onSave = async () => {
@@ -124,7 +113,7 @@ export default function NonMigratingHealthPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onNext)} className="space-y-8">
+        <QuestionnaireForm onSubmit={handleSubmit(onNext)} className="space-y-8">
           <div className="space-y-6">
             <h3 className="text-lg font-medium border-b pb-2">Health Examination</h3>
 
@@ -158,7 +147,7 @@ export default function NonMigratingHealthPage() {
             saveLabel="Save Draft"
             nextLabel="Done"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

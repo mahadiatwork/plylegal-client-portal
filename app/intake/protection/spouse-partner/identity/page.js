@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { COUNTRIES } from "@/reuseable/countries";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -49,7 +49,7 @@ function ResidencyDialog({ editingRow, onSave, onCancel }) {
     };
 
     return (
-        <form
+        <QuestionnaireForm
             onSubmit={(e) => {
                 e.stopPropagation();
                 dialogForm.handleSubmit(handleSubmit)(e);
@@ -84,7 +84,7 @@ function ResidencyDialog({ editingRow, onSave, onCancel }) {
                     <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>
                 </div>
             </DialogFooter>
-        </form>
+        </QuestionnaireForm>
     );
 }
 
@@ -247,7 +247,7 @@ export default function IdentityPage() {
                 <p className="text-sm text-gray-600 mt-2">Provide identity documents for the spouse or partner included in this application.</p>
             </CardHeader>
             <CardContent>
-                    <form onSubmit={form.handleSubmit(onSubmit)}>
+                    <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
                         <div className="space-y-8">
                             <IdentityDocumentFields form={form} />
                             <h2 className="text-xl font-bold text-gray-900 pb-2 border-b">Additional Citizenship and Residence Information</h2>
@@ -448,7 +448,7 @@ export default function IdentityPage() {
                                 disabledNext={!form.formState.isValid}
                             />
                         </div>
-                    </form>
+                    </QuestionnaireForm>
             </CardContent>
         </Card>
     );

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { orderQuestionnaireSections } from "@/lib/questionnaires/sectionOrder";
 import { useSnapshot } from "valtio";
 import { draftStore, isCompletionKeyComplete } from "@/stores/draftStore";
 import { applicationsStore, authStore } from "@/stores";
@@ -515,7 +516,7 @@ export default function IntakeLayout({ children }) {
                                     </button>
                                   </CollapsibleTrigger>
                                   <CollapsibleContent className="overflow-hidden pl-3 border-l-2 border-slate-100 ml-3 space-y-0.5 mt-1">
-                                    {(profile.relationship === 'child'
+                                    {orderQuestionnaireSections((profile.relationship === 'child'
                                       ? (visaType === 'temporary-work' ? TEMPORARY_WORK_CHILD_PROFILE_SUBPAGES : visaType === 'partner' ? PARTNER_CHILD_PROFILE_SUBPAGES : PROTECTION_CHILD_PROFILE_SUBPAGES).map((sp) => ({
                                         href: visaType === 'temporary-work' ? buildTemporaryWorkChildHref(profileKey, sp.pathSuffix) : visaType === 'partner' ? buildPartnerChildHref(profileKey, sp.pathSuffix) : buildProtectionChildHref(profileKey, sp.pathSuffix),
                                         title: sp.title,
@@ -534,7 +535,7 @@ export default function IntakeLayout({ children }) {
                                                 : visaType === 'protection'
                                                   ? PROTECTION_MAIN_APPLICANT_PROFILE_SUBPAGES.map((sp) => ({ ...sp, pathSuffix: null }))
                                                   : PROFILE_SUBPAGES.map((sp) => ({ ...sp, pathSuffix: null }))
-                                    ).map((subpage) => {
+                                    ), activeDefinition).map((subpage, subpageIndex) => {
                                       globalStepCounter += 1;
                                       const subStepNum = globalStepCounter;
                                       const isActive =
@@ -587,8 +588,9 @@ export default function IntakeLayout({ children }) {
                                           </button>
 
                                           {profile.relationship === 'main_applicant' && (
-                                            (visaType === 'temporary-work' && subpage.title === 'Contact Details') ||
-                                            (visaType !== 'temporary-work' && subpage.title === 'Family')
+                                            subpageIndex === (visaType === 'temporary-work'
+                                              ? PROFILE_SUBPAGES.findIndex((section) => section.title === 'Contact Details')
+                                              : (visaType === 'partner' ? PARTNER_MAIN_APPLICANT_PROFILE_SUBPAGES : PROTECTION_MAIN_APPLICANT_PROFILE_SUBPAGES).findIndex((section) => section.title === 'Family'))
                                           ) && (
                                               (() => {
                                                 globalStepCounter += 1;
@@ -743,7 +745,7 @@ export default function IntakeLayout({ children }) {
                                 )}
 
                                 <CollapsibleContent className="overflow-hidden pl-3 border-l-2 border-slate-100 ml-3 space-y-0.5 mt-1">
-                                  {NON_MIGRATING_MEMBER_SUBPAGES.map((sub) => {
+                                  {orderQuestionnaireSections(NON_MIGRATING_MEMBER_SUBPAGES, activeDefinition, (sub) => buildNonMigratingHref(member.id, sub.pathSuffix, visaType)).map((sub) => {
                                     const href = buildNonMigratingHref(member.id, sub.pathSuffix, visaType);
                                     const isActive = internalPathname === href;
                                     return (
@@ -802,7 +804,7 @@ export default function IntakeLayout({ children }) {
                             </button>
                           </CollapsibleTrigger>
                           <CollapsibleContent className="overflow-hidden pl-3 border-l-2 border-slate-100 ml-3 space-y-0.5 mt-1">
-                            {route.subpages.map((subpage) => {
+                            {orderQuestionnaireSections(route.subpages, activeDefinition).map((subpage) => {
                               globalStepCounter += 1;
                               const stepNum = globalStepCounter;
                               const isActive = isRouteActive(subpage.href);

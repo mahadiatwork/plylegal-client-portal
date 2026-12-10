@@ -7,7 +7,8 @@ import { dedupeInFlight } from "@/lib/draftSync";
 import { getActiveDefinitionNavigation, getAllRoutes, getIntakeRoutes, setProfilesGetter, setNonMigratingMembersGetter } from "@/lib/routes";
 import { getDefinitionNavigationProgress } from "@/lib/questionnaires/navigation";
 import { validateTemporaryWorkSectionCompletion } from "@/lib/submitCompletion";
-import { DYNAMIC_QUESTIONNAIRE_COMPLETIONS_KEY } from "@/lib/questionnaires/answers";
+import { DYNAMIC_QUESTIONNAIRE_COMPLETIONS_KEY, getQuestionnaireCompletionKey, getQuestionnairePageSavedValues, getQuestionnairePageValidationIssues, preserveRemovedQuestionnaireAnswers } from "@/lib/questionnaires/answers";
+import { createQuestionnaireRemovalPolicy, getActiveQuestionnaireRemovalPage } from "@/lib/questionnaires/removals";
 import { authStore } from "./authStore";
 import { describeCrmSyncResult, requestQuestionnaireCrmSync } from "@/lib/crm/clientCrmSync";
 import { applicationsStore, syncZohoQuestionnaireStatus } from "./applicationsStore";
@@ -1016,6 +1017,8 @@ export const draftStore = proxy({
   /** Update an existing profile by id */
   async updateProfile(profileId, updates) {
     const existingProfile = (this.draft?.profiles || []).find((p) => p.id === profileId);
+    const removalPage = getActiveQuestionnaireRemovalPage();
+    if (removalPage?.metadata?.workflowPage === "profile") updates = createQuestionnaireRemovalPolicy(removalPage, "applicants").preserveValues(existingProfile, updates, true);
     const updatedProfile = existingProfile ? { ...existingProfile, ...updates } : null;
     const profiles = (this.draft?.profiles || []).map(p =>
       p.id === profileId ? updatedProfile : p
@@ -1135,6 +1138,12 @@ export const draftStore = proxy({
         return { success: false, error: 'Application ID required' };
       }
 
+      const removalPage = getActiveQuestionnaireRemovalPage();
+      if (removalPage && (removalPage.metadata?.profileSection || removalPage.sectionKey) === section) {
+        const existing = this.draft?.profiles_data?.[profileId]?.[section];
+        data = preserveRemovedQuestionnaireAnswers(removalPage, existing,
+          createQuestionnaireRemovalPolicy(removalPage).preserveValues(existing, data));
+      }
       // Build the candidate draft WITHOUT mutating `this.draft` yet
       const candidateDraft = JSON.parse(JSON.stringify(this.draft));
       if (!candidateDraft.profiles_data) candidateDraft.profiles_data = {};
@@ -1278,6 +1287,12 @@ export const draftStore = proxy({
 
     const previousDraft = JSON.parse(JSON.stringify(this.draft));
     const existingMember = (this.draft?.non_migrating_members || []).find(m => m.id === memberId);
+    const removalPage = getActiveQuestionnaireRemovalPage();
+    if (removalPage?.metadata?.profileRole === "non_migrating") {
+      updates = removalPage.metadata.adminCompositePage
+        ? createQuestionnaireRemovalPolicy(removalPage, "members").preserveValues(existingMember, updates, true)
+        : preserveRemovedQuestionnaireAnswers(removalPage, existingMember, updates);
+    }
     const updatedMember = existingMember ? { ...existingMember, ...updates } : null;
 
     const members = (this.draft?.non_migrating_members || []).map(m =>
@@ -1628,6 +1643,12 @@ export const draftStore = proxy({
         return { success: false, error: 'Application ID required' };
       }
 
+      const removalPage = getActiveQuestionnaireRemovalPage();
+      if (removalPage && (removalPage.metadata?.storagePath || removalPage.sectionKey) === section) {
+        const existing = this.getSectionData(section);
+        data = preserveRemovedQuestionnaireAnswers(removalPage, existing,
+          createQuestionnaireRemovalPolicy(removalPage).preserveValues(existing, data));
+      }
       // Build candidate draft WITHOUT mutating `this.draft` yet
       const candidateDraft = JSON.parse(JSON.stringify(this.draft));
 
@@ -1688,7 +1709,16 @@ export const draftStore = proxy({
       }
       console.log(`[DEBUG draftStore] App ID: ${appId}`);
 
-      const strictValidation = validateTemporaryWorkSectionCompletion({
+      const removalPage = getActiveQuestionnaireRemovalPage();
+      const [basePageKey, removalProfileId] = pageKey.split("__");
+      const removalIssues = removalPage && getQuestionnaireCompletionKey(removalPage) === basePageKey
+        ? getQuestionnairePageValidationIssues(removalPage,
+          getQuestionnairePageSavedValues(this.draft, removalPage,
+            removalPage.metadata?.profileRole === "non_migrating" ? null : removalProfileId,
+            removalPage.metadata?.profileRole === "non_migrating" ? removalProfileId : null), { draft: this.draft }) : null;
+      const strictValidation = removalIssues ? {
+        applicable: true, complete: removalIssues.length === 0, issues: removalIssues.map((issue) => issue.message),
+      } : validateTemporaryWorkSectionCompletion({
         draft: this.draft,
         visaContext: this.visaContext ?? this.draft?.visaContext,
         pageKey,

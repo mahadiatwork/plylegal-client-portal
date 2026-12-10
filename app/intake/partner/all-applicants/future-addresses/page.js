@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { FormNavigation } from "@/components/FormNavigation";
@@ -191,7 +191,7 @@ function FutureAddressDialog({ editingRow, onSave, onCancel }) {
   };
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -461,7 +461,7 @@ function FutureAddressDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -591,7 +591,7 @@ export default function FutureAddressesPage() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form
+        <QuestionnaireForm
           onSubmit={handleSubmit(onSubmit)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
@@ -660,7 +660,7 @@ export default function FutureAddressesPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

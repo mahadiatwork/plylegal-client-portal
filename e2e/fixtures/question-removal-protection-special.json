@@ -1,0 +1,1879 @@
+{
+  "id": "built-in-protection",
+  "visaType": "protection",
+  "visaContexts": [],
+  "title": "Protection Visa (Subclass 866)",
+  "version": "1.0.0",
+  "status": "active",
+  "schemaVersion": 1,
+  "revision": 2,
+  "pages": [
+    {
+      "id": "protection-main-applicant-employment",
+      "route": "/intake/protection/main-applicant/employment",
+      "sectionKey": "protection_employment",
+      "scope": "profile",
+      "order": 70,
+      "completionKey": "protection/main-applicant/employment",
+      "questions": [],
+      "title": "Main Applicant's Employment",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "In this section, provide details about the main applicant's employment history."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "builtInPageId": "protection-main-applicant-employment",
+        "storagePath": "protection_employment",
+        "originalTitle": "Main Applicant's Employment",
+        "titleIncludesPerson": false,
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "In this section, provide details about the main applicant's employment history."
+          }
+        ],
+        "profileRole": "main_applicant",
+        "titleTemplate": "Main Applicant's Employment",
+        "originalDisplayTitle": "Main Applicant's Employment",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "is_currently_employed",
+          "current_employer",
+          "current_position",
+          "current_country",
+          "current_start_date",
+          "current_start_date_day",
+          "current_start_date_month",
+          "current_start_date_year",
+          "current_employment_type",
+          "current_address",
+          "employment_history"
+        ],
+        "removedQuestions": [
+          {
+            "id": "protection-main-applicant-employment-is_currently_employed",
+            "answerKey": "is_currently_employed",
+            "label": "Are you currently Employed in a paid position?",
+            "type": "yesNo",
+            "placeholder": "Enter employer or organization name",
+            "required": false,
+            "options": [
+              {
+                "value": "yes",
+                "label": "Yes"
+              },
+              {
+                "value": "no",
+                "label": "No"
+              }
+            ],
+            "metadata": {
+              "originalPlaceholder": "Enter employer or organization name",
+              "originalLabel": "Are you currently Employed in a paid position?",
+              "originalOptions": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_employer",
+            "answerKey": "current_employer",
+            "label": "Employer/Organization Name",
+            "type": "text",
+            "placeholder": "Enter employer or organization name",
+            "required": false,
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "originalPlaceholder": "Enter employer or organization name",
+              "originalLabel": "Employer/Organization Name",
+              "group": "current_employment"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_position",
+            "answerKey": "current_position",
+            "label": "Position/Occupation",
+            "type": "text",
+            "placeholder": "Enter your current position",
+            "required": false,
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "originalPlaceholder": "Enter your current position",
+              "originalLabel": "Position/Occupation",
+              "group": "current_employment"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_country",
+            "answerKey": "current_country",
+            "label": "Country",
+            "type": "select",
+            "placeholder": "Choose Country",
+            "required": false,
+            "optionsSource": "countries",
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "originalLabel": "Country",
+              "group": "current_employment",
+              "originalPlaceholder": "Choose Country"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_start_date",
+            "answerKey": "current_start_date",
+            "label": "Date Started",
+            "type": "dateParts",
+            "required": false,
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "parts": {
+              "day": "current_start_date_day",
+              "month": "current_start_date_month",
+              "year": "current_start_date_year"
+            },
+            "metadata": {
+              "originalLabel": "Date Started",
+              "fieldGroup": {
+                "id": "current_start_date",
+                "label": "Date Started",
+                "kind": "dateParts",
+                "order": [
+                  "day",
+                  "month",
+                  "year"
+                ]
+              },
+              "group": "current_employment"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_employment_type",
+            "answerKey": "current_employment_type",
+            "label": "Employment Type",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "value": "Full-time",
+                "label": "Full-time"
+              },
+              {
+                "value": "Part-time",
+                "label": "Part-time"
+              },
+              {
+                "value": "Contract",
+                "label": "Contract"
+              },
+              {
+                "value": "Self-Employed",
+                "label": "Self-Employed"
+              }
+            ],
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "originalLabel": "Employment Type",
+              "originalOptions": [
+                {
+                  "value": "Full-time",
+                  "label": "Full-time"
+                },
+                {
+                  "value": "Part-time",
+                  "label": "Part-time"
+                },
+                {
+                  "value": "Contract",
+                  "label": "Contract"
+                },
+                {
+                  "value": "Self-Employed",
+                  "label": "Self-Employed"
+                }
+              ],
+              "group": "current_employment"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-current_address",
+            "answerKey": "current_address",
+            "label": "Current Workplace Address",
+            "type": "text",
+            "placeholder": "Street, City, State, Postcode",
+            "required": false,
+            "visibleIf": [
+              {
+                "field": "is_currently_employed",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "originalPlaceholder": "Street, City, State, Postcode",
+              "originalLabel": "Current Workplace Address",
+              "group": "current_employment"
+            }
+          },
+          {
+            "id": "protection-main-applicant-employment-employment_history",
+            "answerKey": "employment_history",
+            "label": "Employment History for the Main Applicant ({mainApplicantName})",
+            "type": "repeater",
+            "description": "Enter all employment, unemployment, study and other activities since birth. There can be no gaps in dates.",
+            "required": false,
+            "metadata": {
+              "fields": [
+                {
+                  "id": "protection-main-applicant-employment-employment_history-date_from",
+                  "answerKey": "date_from",
+                  "label": "Date From",
+                  "type": "dateParts",
+                  "required": true,
+                  "parts": {
+                    "day": "date_from_day",
+                    "month": "date_from_month",
+                    "year": "date_from_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Date From",
+                    "fieldGroup": {
+                      "id": "date_from",
+                      "label": "Date From",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-date_to",
+                  "answerKey": "date_to",
+                  "label": "Date To (leave blank if ongoing)",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "date_to_day",
+                    "month": "date_to_month",
+                    "year": "date_to_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Date To (leave blank if ongoing)",
+                    "fieldGroup": {
+                      "id": "date_to",
+                      "label": "Date To (leave blank if ongoing)",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-status",
+                  "answerKey": "status",
+                  "label": "Status",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Employed",
+                      "label": "Employed"
+                    },
+                    {
+                      "value": "Student",
+                      "label": "Student"
+                    },
+                    {
+                      "value": "Retired",
+                      "label": "Retired"
+                    },
+                    {
+                      "value": "Self-Employed",
+                      "label": "Self-Employed"
+                    },
+                    {
+                      "value": "Unemployed",
+                      "label": "Unemployed"
+                    },
+                    {
+                      "value": "Work Experience/Internships",
+                      "label": "Work Experience/Internships"
+                    },
+                    {
+                      "value": "Unpaid Employment/Volunteer",
+                      "label": "Unpaid Employment/Volunteer"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Status",
+                    "originalOptions": [
+                      {
+                        "value": "Employed",
+                        "label": "Employed"
+                      },
+                      {
+                        "value": "Student",
+                        "label": "Student"
+                      },
+                      {
+                        "value": "Retired",
+                        "label": "Retired"
+                      },
+                      {
+                        "value": "Self-Employed",
+                        "label": "Self-Employed"
+                      },
+                      {
+                        "value": "Unemployed",
+                        "label": "Unemployed"
+                      },
+                      {
+                        "value": "Work Experience/Internships",
+                        "label": "Work Experience/Internships"
+                      },
+                      {
+                        "value": "Unpaid Employment/Volunteer",
+                        "label": "Unpaid Employment/Volunteer"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-position",
+                  "answerKey": "position",
+                  "label": "Position / Occupation",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Position / Occupation"
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-employer",
+                  "answerKey": "employer",
+                  "label": "Employer/Organization",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Employer/Organization"
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-employer_address",
+                  "answerKey": "employer_address",
+                  "label": "Employer Address",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Employer Address"
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-duties",
+                  "answerKey": "duties",
+                  "label": "Duties/Notes (max 300 characters)",
+                  "type": "textarea",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Duties/Notes (max 300 characters)"
+                  }
+                },
+                {
+                  "id": "protection-main-applicant-employment-employment_history-country",
+                  "answerKey": "country",
+                  "label": "Country",
+                  "type": "select",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Country"
+                  },
+                  "optionsSource": "countries",
+                  "placeholder": "Choose Country"
+                }
+              ],
+              "originalLabel": "Employment History for the Main Applicant ({mainApplicantName})",
+              "originalDescription": "Enter all employment, unemployment, study and other activities since birth. There can be no gaps in dates.",
+              "originalPresentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "date_from_day",
+                    "label": "Date From",
+                    "format": "protectionDate"
+                  },
+                  {
+                    "key": "date_to_day",
+                    "label": "Date To",
+                    "format": "protectionDateOrOngoing"
+                  },
+                  {
+                    "key": "status",
+                    "label": "Status"
+                  },
+                  {
+                    "key": "position",
+                    "label": "Position"
+                  },
+                  {
+                    "key": "employer",
+                    "label": "Employer"
+                  },
+                  {
+                    "key": "country",
+                    "label": "Country"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                },
+                "rowFormatter": "protectionDateOrOngoing"
+              },
+              "presentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "date_from_day",
+                    "label": "Date From",
+                    "format": "protectionDate"
+                  },
+                  {
+                    "key": "date_to_day",
+                    "label": "Date To",
+                    "format": "protectionDateOrOngoing"
+                  },
+                  {
+                    "key": "status",
+                    "label": "Status"
+                  },
+                  {
+                    "key": "position",
+                    "label": "Position"
+                  },
+                  {
+                    "key": "employer",
+                    "label": "Employer"
+                  },
+                  {
+                    "key": "country",
+                    "label": "Country"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                },
+                "rowFormatter": "protectionDateOrOngoing"
+              },
+              "validation": {
+                "rules": [
+                  {
+                    "id": "datePartsAllOrNone",
+                    "field": "date_to_day"
+                  },
+                  {
+                    "id": "dateToNotBeforeDateFrom",
+                    "field": "date_to_day"
+                  },
+                  {
+                    "id": "maxLength",
+                    "field": "duties",
+                    "config": {
+                      "max": 300
+                    }
+                  },
+                  {
+                    "id": "requiredWhenStatusIn",
+                    "field": "employer",
+                    "config": {
+                      "statuses": [
+                        "Employed",
+                        "Self-Employed",
+                        "Work Experience/Internships",
+                        "Unpaid Employment/Volunteer"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "requiredWhenStatusIn",
+                    "field": "employer_address",
+                    "config": {
+                      "statuses": [
+                        "Employed",
+                        "Self-Employed",
+                        "Work Experience/Internships",
+                        "Unpaid Employment/Volunteer"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "requiredWhenStatusIn",
+                    "field": "duties",
+                    "config": {
+                      "statuses": [
+                        "Employed",
+                        "Self-Employed",
+                        "Work Experience/Internships",
+                        "Unpaid Employment/Volunteer"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "continuousHistoryCoverage",
+                    "field": "employment_history"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "protection-all-applicants-addresses",
+      "route": "/intake/protection/all-applicants/addresses",
+      "sectionKey": "protection_addresses",
+      "scope": "shared",
+      "order": 140,
+      "completionKey": "protection/all-applicants/addresses",
+      "questions": [],
+      "title": "Addresses",
+      "introBlocks": [],
+      "metadata": {
+        "renderer": "legacy",
+        "builtInPageId": "protection-all-applicants-addresses",
+        "storagePath": "protection_addresses",
+        "originalTitle": "Addresses",
+        "titleIncludesPerson": false,
+        "originalIntroBlocks": [],
+        "originalDisplayTitle": "Addresses",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "all_same_address",
+          "main_applicant_addresses",
+          "addresses_by_applicant"
+        ],
+        "removedQuestions": [
+          {
+            "id": "protection-all-applicants-addresses-all_same_address",
+            "answerKey": "all_same_address",
+            "label": "Does every applicant who is to be included in this application currently live at the same residential address?",
+            "type": "yesNo",
+            "required": false,
+            "options": [
+              {
+                "value": "yes",
+                "label": "Yes"
+              },
+              {
+                "value": "no",
+                "label": "No"
+              }
+            ],
+            "metadata": {
+              "originalLabel": "Does every applicant who is to be included in this application currently live at the same residential address?",
+              "originalOptions": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "id": "protection-all-applicants-addresses-main_applicant_addresses",
+            "answerKey": "main_applicant_addresses",
+            "label": "Main Applicant Addresses",
+            "type": "repeater",
+            "required": false,
+            "metadata": {
+              "fields": [
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-address_line1",
+                  "answerKey": "address_line1",
+                  "label": "Address (including street number and name) *",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Address (including street number and name) *"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-address_line2",
+                  "answerKey": "address_line2",
+                  "label": "Address Line 2",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Address Line 2"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-suburb",
+                  "answerKey": "suburb",
+                  "label": "Suburb / Town *",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Suburb / Town *"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-state",
+                  "answerKey": "state",
+                  "label": "State / Territory",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "State / Territory"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-postcode",
+                  "answerKey": "postcode",
+                  "label": "Postcode *",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Postcode *"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-country",
+                  "answerKey": "country",
+                  "label": "Country *",
+                  "type": "select",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Country *"
+                  },
+                  "optionsSource": "countries",
+                  "placeholder": "Choose Country"
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-date_from",
+                  "answerKey": "date_from",
+                  "label": "Date from *",
+                  "type": "dateParts",
+                  "required": true,
+                  "parts": {
+                    "day": "date_from_day",
+                    "month": "date_from_month",
+                    "year": "date_from_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Date from *",
+                    "fieldGroup": {
+                      "id": "date_from",
+                      "label": "Date from *",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-date_to",
+                  "answerKey": "date_to",
+                  "label": "Date to ('Date to' may be left blank if this address is current)",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "date_to_day",
+                    "month": "date_to_month",
+                    "year": "date_to_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Date to ('Date to' may be left blank if this address is current)",
+                    "fieldGroup": {
+                      "id": "date_to",
+                      "label": "Date to ('Date to' may be left blank if this address is current)",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-addresses-main_applicant_addresses-legal_status",
+                  "answerKey": "legal_status",
+                  "label": "Legal Status in this Country *",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Citizen",
+                      "label": "Citizen"
+                    },
+                    {
+                      "value": "Permanent Resident",
+                      "label": "Permanent Resident"
+                    },
+                    {
+                      "value": "Temporary Resident",
+                      "label": "Temporary Resident"
+                    },
+                    {
+                      "value": "Student",
+                      "label": "Student"
+                    },
+                    {
+                      "value": "Visitor/Tourist",
+                      "label": "Visitor/Tourist"
+                    },
+                    {
+                      "value": "Work Visa",
+                      "label": "Work Visa"
+                    },
+                    {
+                      "value": "Refugee",
+                      "label": "Refugee"
+                    },
+                    {
+                      "value": "Illegal Resident",
+                      "label": "Illegal Resident"
+                    },
+                    {
+                      "value": "Asylum Applicant",
+                      "label": "Asylum Applicant"
+                    },
+                    {
+                      "value": "No Legal Status",
+                      "label": "No Legal Status"
+                    },
+                    {
+                      "value": "Other",
+                      "label": "Other"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Legal Status in this Country *",
+                    "originalOptions": [
+                      {
+                        "value": "Citizen",
+                        "label": "Citizen"
+                      },
+                      {
+                        "value": "Permanent Resident",
+                        "label": "Permanent Resident"
+                      },
+                      {
+                        "value": "Temporary Resident",
+                        "label": "Temporary Resident"
+                      },
+                      {
+                        "value": "Student",
+                        "label": "Student"
+                      },
+                      {
+                        "value": "Visitor/Tourist",
+                        "label": "Visitor/Tourist"
+                      },
+                      {
+                        "value": "Work Visa",
+                        "label": "Work Visa"
+                      },
+                      {
+                        "value": "Refugee",
+                        "label": "Refugee"
+                      },
+                      {
+                        "value": "Illegal Resident",
+                        "label": "Illegal Resident"
+                      },
+                      {
+                        "value": "Asylum Applicant",
+                        "label": "Asylum Applicant"
+                      },
+                      {
+                        "value": "No Legal Status",
+                        "label": "No Legal Status"
+                      },
+                      {
+                        "value": "Other",
+                        "label": "Other"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "originalLabel": "Main Applicant Addresses",
+              "originalPresentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "address_line1",
+                    "label": "Address (including street number and name) *"
+                  },
+                  {
+                    "key": "address_line2",
+                    "label": "Address Line 2"
+                  },
+                  {
+                    "key": "suburb",
+                    "label": "Suburb / Town *"
+                  },
+                  {
+                    "key": "state",
+                    "label": "State / Territory"
+                  },
+                  {
+                    "key": "postcode",
+                    "label": "Postcode *"
+                  },
+                  {
+                    "key": "country",
+                    "label": "Country *"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              },
+              "presentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "address_line1",
+                    "label": "Address (including street number and name) *"
+                  },
+                  {
+                    "key": "address_line2",
+                    "label": "Address Line 2"
+                  },
+                  {
+                    "key": "suburb",
+                    "label": "Suburb / Town *"
+                  },
+                  {
+                    "key": "state",
+                    "label": "State / Territory"
+                  },
+                  {
+                    "key": "postcode",
+                    "label": "Postcode *"
+                  },
+                  {
+                    "key": "country",
+                    "label": "Country *"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              }
+            }
+          },
+          {
+            "id": "protection-all-applicants-addresses-addresses_by_applicant",
+            "answerKey": "addresses_by_applicant",
+            "label": "Addresses By Applicant",
+            "type": "text",
+            "required": false,
+            "metadata": {
+              "originalLabel": "Addresses By Applicant"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "protection-all-applicants-languages",
+      "route": "/intake/protection/all-applicants/languages",
+      "sectionKey": "protection_languages",
+      "scope": "shared",
+      "order": 150,
+      "completionKey": "protection/all-applicants/languages",
+      "questions": [],
+      "title": "Languages",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "For each applicant aged 16 or older, add languages in order of preference and select whether they can speak, read, or write each language."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "builtInPageId": "protection-all-applicants-languages",
+        "storagePath": "protection_languages",
+        "answerLayout": "applicantLanguages",
+        "originalTitle": "Languages",
+        "titleIncludesPerson": false,
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "For each applicant aged 16 or older, add languages in order of preference and select whether they can speak, read, or write each language."
+          }
+        ],
+        "originalDisplayTitle": "Languages",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "applicants"
+        ],
+        "removedQuestions": [
+          {
+            "id": "protection-all-applicants-languages-applicants",
+            "answerKey": "applicants",
+            "label": "Applicants",
+            "type": "repeater",
+            "required": false,
+            "metadata": {
+              "originalLabel": "Applicants",
+              "fields": [
+                {
+                  "id": "protection-all-applicants-languages-applicant-name",
+                  "answerKey": "name",
+                  "label": "Applicant",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Applicant"
+                  }
+                },
+                {
+                  "id": "protection-all-applicants-languages-languages",
+                  "answerKey": "languages",
+                  "label": "Languages",
+                  "type": "repeater",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Languages",
+                    "fields": [
+                      {
+                        "id": "protection-all-applicants-languages-languages-language",
+                        "answerKey": "language",
+                        "label": "Language",
+                        "type": "select",
+                        "required": true,
+                        "options": [
+                          {
+                            "value": "Afrikaans",
+                            "label": "Afrikaans"
+                          },
+                          {
+                            "value": "Albanian",
+                            "label": "Albanian"
+                          },
+                          {
+                            "value": "Amharic",
+                            "label": "Amharic"
+                          },
+                          {
+                            "value": "Arabic",
+                            "label": "Arabic"
+                          },
+                          {
+                            "value": "Armenian",
+                            "label": "Armenian"
+                          },
+                          {
+                            "value": "Azerbaijani",
+                            "label": "Azerbaijani"
+                          },
+                          {
+                            "value": "Basque",
+                            "label": "Basque"
+                          },
+                          {
+                            "value": "Belarusian",
+                            "label": "Belarusian"
+                          },
+                          {
+                            "value": "Bengali",
+                            "label": "Bengali"
+                          },
+                          {
+                            "value": "Bosnian",
+                            "label": "Bosnian"
+                          },
+                          {
+                            "value": "Bulgarian",
+                            "label": "Bulgarian"
+                          },
+                          {
+                            "value": "Catalan",
+                            "label": "Catalan"
+                          },
+                          {
+                            "value": "Chinese (Cantonese)",
+                            "label": "Chinese (Cantonese)"
+                          },
+                          {
+                            "value": "Chinese (Mandarin)",
+                            "label": "Chinese (Mandarin)"
+                          },
+                          {
+                            "value": "Croatian",
+                            "label": "Croatian"
+                          },
+                          {
+                            "value": "Czech",
+                            "label": "Czech"
+                          },
+                          {
+                            "value": "Danish",
+                            "label": "Danish"
+                          },
+                          {
+                            "value": "Dutch",
+                            "label": "Dutch"
+                          },
+                          {
+                            "value": "English",
+                            "label": "English"
+                          },
+                          {
+                            "value": "Estonian",
+                            "label": "Estonian"
+                          },
+                          {
+                            "value": "Filipino",
+                            "label": "Filipino"
+                          },
+                          {
+                            "value": "Finnish",
+                            "label": "Finnish"
+                          },
+                          {
+                            "value": "French",
+                            "label": "French"
+                          },
+                          {
+                            "value": "Georgian",
+                            "label": "Georgian"
+                          },
+                          {
+                            "value": "German",
+                            "label": "German"
+                          },
+                          {
+                            "value": "Greek",
+                            "label": "Greek"
+                          },
+                          {
+                            "value": "Gujarati",
+                            "label": "Gujarati"
+                          },
+                          {
+                            "value": "Haitian Creole",
+                            "label": "Haitian Creole"
+                          },
+                          {
+                            "value": "Hausa",
+                            "label": "Hausa"
+                          },
+                          {
+                            "value": "Hebrew",
+                            "label": "Hebrew"
+                          },
+                          {
+                            "value": "Hindi",
+                            "label": "Hindi"
+                          },
+                          {
+                            "value": "Hungarian",
+                            "label": "Hungarian"
+                          },
+                          {
+                            "value": "Icelandic",
+                            "label": "Icelandic"
+                          },
+                          {
+                            "value": "Igbo",
+                            "label": "Igbo"
+                          },
+                          {
+                            "value": "Indonesian",
+                            "label": "Indonesian"
+                          },
+                          {
+                            "value": "Irish",
+                            "label": "Irish"
+                          },
+                          {
+                            "value": "Italian",
+                            "label": "Italian"
+                          },
+                          {
+                            "value": "Japanese",
+                            "label": "Japanese"
+                          },
+                          {
+                            "value": "Javanese",
+                            "label": "Javanese"
+                          },
+                          {
+                            "value": "Kannada",
+                            "label": "Kannada"
+                          },
+                          {
+                            "value": "Kazakh",
+                            "label": "Kazakh"
+                          },
+                          {
+                            "value": "Khmer",
+                            "label": "Khmer"
+                          },
+                          {
+                            "value": "Korean",
+                            "label": "Korean"
+                          },
+                          {
+                            "value": "Kurdish",
+                            "label": "Kurdish"
+                          },
+                          {
+                            "value": "Kyrgyz",
+                            "label": "Kyrgyz"
+                          },
+                          {
+                            "value": "Lao",
+                            "label": "Lao"
+                          },
+                          {
+                            "value": "Latvian",
+                            "label": "Latvian"
+                          },
+                          {
+                            "value": "Lithuanian",
+                            "label": "Lithuanian"
+                          },
+                          {
+                            "value": "Macedonian",
+                            "label": "Macedonian"
+                          },
+                          {
+                            "value": "Malagasy",
+                            "label": "Malagasy"
+                          },
+                          {
+                            "value": "Malay",
+                            "label": "Malay"
+                          },
+                          {
+                            "value": "Malayalam",
+                            "label": "Malayalam"
+                          },
+                          {
+                            "value": "Maltese",
+                            "label": "Maltese"
+                          },
+                          {
+                            "value": "Maori",
+                            "label": "Maori"
+                          },
+                          {
+                            "value": "Marathi",
+                            "label": "Marathi"
+                          },
+                          {
+                            "value": "Mongolian",
+                            "label": "Mongolian"
+                          },
+                          {
+                            "value": "Nepali",
+                            "label": "Nepali"
+                          },
+                          {
+                            "value": "Norwegian",
+                            "label": "Norwegian"
+                          },
+                          {
+                            "value": "Pashto",
+                            "label": "Pashto"
+                          },
+                          {
+                            "value": "Persian",
+                            "label": "Persian"
+                          },
+                          {
+                            "value": "Polish",
+                            "label": "Polish"
+                          },
+                          {
+                            "value": "Portuguese",
+                            "label": "Portuguese"
+                          },
+                          {
+                            "value": "Punjabi",
+                            "label": "Punjabi"
+                          },
+                          {
+                            "value": "Romanian",
+                            "label": "Romanian"
+                          },
+                          {
+                            "value": "Russian",
+                            "label": "Russian"
+                          },
+                          {
+                            "value": "Serbian",
+                            "label": "Serbian"
+                          },
+                          {
+                            "value": "Sinhala",
+                            "label": "Sinhala"
+                          },
+                          {
+                            "value": "Slovak",
+                            "label": "Slovak"
+                          },
+                          {
+                            "value": "Slovenian",
+                            "label": "Slovenian"
+                          },
+                          {
+                            "value": "Somali",
+                            "label": "Somali"
+                          },
+                          {
+                            "value": "Spanish",
+                            "label": "Spanish"
+                          },
+                          {
+                            "value": "Swahili",
+                            "label": "Swahili"
+                          },
+                          {
+                            "value": "Swedish",
+                            "label": "Swedish"
+                          },
+                          {
+                            "value": "Tamil",
+                            "label": "Tamil"
+                          },
+                          {
+                            "value": "Telugu",
+                            "label": "Telugu"
+                          },
+                          {
+                            "value": "Thai",
+                            "label": "Thai"
+                          },
+                          {
+                            "value": "Turkish",
+                            "label": "Turkish"
+                          },
+                          {
+                            "value": "Ukrainian",
+                            "label": "Ukrainian"
+                          },
+                          {
+                            "value": "Urdu",
+                            "label": "Urdu"
+                          },
+                          {
+                            "value": "Uzbek",
+                            "label": "Uzbek"
+                          },
+                          {
+                            "value": "Vietnamese",
+                            "label": "Vietnamese"
+                          },
+                          {
+                            "value": "Welsh",
+                            "label": "Welsh"
+                          },
+                          {
+                            "value": "Xhosa",
+                            "label": "Xhosa"
+                          },
+                          {
+                            "value": "Yiddish",
+                            "label": "Yiddish"
+                          },
+                          {
+                            "value": "Yoruba",
+                            "label": "Yoruba"
+                          },
+                          {
+                            "value": "Zulu",
+                            "label": "Zulu"
+                          }
+                        ],
+                        "metadata": {
+                          "originalLabel": "Language",
+                          "originalOptions": [
+                            {
+                              "value": "Afrikaans",
+                              "label": "Afrikaans"
+                            },
+                            {
+                              "value": "Albanian",
+                              "label": "Albanian"
+                            },
+                            {
+                              "value": "Amharic",
+                              "label": "Amharic"
+                            },
+                            {
+                              "value": "Arabic",
+                              "label": "Arabic"
+                            },
+                            {
+                              "value": "Armenian",
+                              "label": "Armenian"
+                            },
+                            {
+                              "value": "Azerbaijani",
+                              "label": "Azerbaijani"
+                            },
+                            {
+                              "value": "Basque",
+                              "label": "Basque"
+                            },
+                            {
+                              "value": "Belarusian",
+                              "label": "Belarusian"
+                            },
+                            {
+                              "value": "Bengali",
+                              "label": "Bengali"
+                            },
+                            {
+                              "value": "Bosnian",
+                              "label": "Bosnian"
+                            },
+                            {
+                              "value": "Bulgarian",
+                              "label": "Bulgarian"
+                            },
+                            {
+                              "value": "Catalan",
+                              "label": "Catalan"
+                            },
+                            {
+                              "value": "Chinese (Cantonese)",
+                              "label": "Chinese (Cantonese)"
+                            },
+                            {
+                              "value": "Chinese (Mandarin)",
+                              "label": "Chinese (Mandarin)"
+                            },
+                            {
+                              "value": "Croatian",
+                              "label": "Croatian"
+                            },
+                            {
+                              "value": "Czech",
+                              "label": "Czech"
+                            },
+                            {
+                              "value": "Danish",
+                              "label": "Danish"
+                            },
+                            {
+                              "value": "Dutch",
+                              "label": "Dutch"
+                            },
+                            {
+                              "value": "English",
+                              "label": "English"
+                            },
+                            {
+                              "value": "Estonian",
+                              "label": "Estonian"
+                            },
+                            {
+                              "value": "Filipino",
+                              "label": "Filipino"
+                            },
+                            {
+                              "value": "Finnish",
+                              "label": "Finnish"
+                            },
+                            {
+                              "value": "French",
+                              "label": "French"
+                            },
+                            {
+                              "value": "Georgian",
+                              "label": "Georgian"
+                            },
+                            {
+                              "value": "German",
+                              "label": "German"
+                            },
+                            {
+                              "value": "Greek",
+                              "label": "Greek"
+                            },
+                            {
+                              "value": "Gujarati",
+                              "label": "Gujarati"
+                            },
+                            {
+                              "value": "Haitian Creole",
+                              "label": "Haitian Creole"
+                            },
+                            {
+                              "value": "Hausa",
+                              "label": "Hausa"
+                            },
+                            {
+                              "value": "Hebrew",
+                              "label": "Hebrew"
+                            },
+                            {
+                              "value": "Hindi",
+                              "label": "Hindi"
+                            },
+                            {
+                              "value": "Hungarian",
+                              "label": "Hungarian"
+                            },
+                            {
+                              "value": "Icelandic",
+                              "label": "Icelandic"
+                            },
+                            {
+                              "value": "Igbo",
+                              "label": "Igbo"
+                            },
+                            {
+                              "value": "Indonesian",
+                              "label": "Indonesian"
+                            },
+                            {
+                              "value": "Irish",
+                              "label": "Irish"
+                            },
+                            {
+                              "value": "Italian",
+                              "label": "Italian"
+                            },
+                            {
+                              "value": "Japanese",
+                              "label": "Japanese"
+                            },
+                            {
+                              "value": "Javanese",
+                              "label": "Javanese"
+                            },
+                            {
+                              "value": "Kannada",
+                              "label": "Kannada"
+                            },
+                            {
+                              "value": "Kazakh",
+                              "label": "Kazakh"
+                            },
+                            {
+                              "value": "Khmer",
+                              "label": "Khmer"
+                            },
+                            {
+                              "value": "Korean",
+                              "label": "Korean"
+                            },
+                            {
+                              "value": "Kurdish",
+                              "label": "Kurdish"
+                            },
+                            {
+                              "value": "Kyrgyz",
+                              "label": "Kyrgyz"
+                            },
+                            {
+                              "value": "Lao",
+                              "label": "Lao"
+                            },
+                            {
+                              "value": "Latvian",
+                              "label": "Latvian"
+                            },
+                            {
+                              "value": "Lithuanian",
+                              "label": "Lithuanian"
+                            },
+                            {
+                              "value": "Macedonian",
+                              "label": "Macedonian"
+                            },
+                            {
+                              "value": "Malagasy",
+                              "label": "Malagasy"
+                            },
+                            {
+                              "value": "Malay",
+                              "label": "Malay"
+                            },
+                            {
+                              "value": "Malayalam",
+                              "label": "Malayalam"
+                            },
+                            {
+                              "value": "Maltese",
+                              "label": "Maltese"
+                            },
+                            {
+                              "value": "Maori",
+                              "label": "Maori"
+                            },
+                            {
+                              "value": "Marathi",
+                              "label": "Marathi"
+                            },
+                            {
+                              "value": "Mongolian",
+                              "label": "Mongolian"
+                            },
+                            {
+                              "value": "Nepali",
+                              "label": "Nepali"
+                            },
+                            {
+                              "value": "Norwegian",
+                              "label": "Norwegian"
+                            },
+                            {
+                              "value": "Pashto",
+                              "label": "Pashto"
+                            },
+                            {
+                              "value": "Persian",
+                              "label": "Persian"
+                            },
+                            {
+                              "value": "Polish",
+                              "label": "Polish"
+                            },
+                            {
+                              "value": "Portuguese",
+                              "label": "Portuguese"
+                            },
+                            {
+                              "value": "Punjabi",
+                              "label": "Punjabi"
+                            },
+                            {
+                              "value": "Romanian",
+                              "label": "Romanian"
+                            },
+                            {
+                              "value": "Russian",
+                              "label": "Russian"
+                            },
+                            {
+                              "value": "Serbian",
+                              "label": "Serbian"
+                            },
+                            {
+                              "value": "Sinhala",
+                              "label": "Sinhala"
+                            },
+                            {
+                              "value": "Slovak",
+                              "label": "Slovak"
+                            },
+                            {
+                              "value": "Slovenian",
+                              "label": "Slovenian"
+                            },
+                            {
+                              "value": "Somali",
+                              "label": "Somali"
+                            },
+                            {
+                              "value": "Spanish",
+                              "label": "Spanish"
+                            },
+                            {
+                              "value": "Swahili",
+                              "label": "Swahili"
+                            },
+                            {
+                              "value": "Swedish",
+                              "label": "Swedish"
+                            },
+                            {
+                              "value": "Tamil",
+                              "label": "Tamil"
+                            },
+                            {
+                              "value": "Telugu",
+                              "label": "Telugu"
+                            },
+                            {
+                              "value": "Thai",
+                              "label": "Thai"
+                            },
+                            {
+                              "value": "Turkish",
+                              "label": "Turkish"
+                            },
+                            {
+                              "value": "Ukrainian",
+                              "label": "Ukrainian"
+                            },
+                            {
+                              "value": "Urdu",
+                              "label": "Urdu"
+                            },
+                            {
+                              "value": "Uzbek",
+                              "label": "Uzbek"
+                            },
+                            {
+                              "value": "Vietnamese",
+                              "label": "Vietnamese"
+                            },
+                            {
+                              "value": "Welsh",
+                              "label": "Welsh"
+                            },
+                            {
+                              "value": "Xhosa",
+                              "label": "Xhosa"
+                            },
+                            {
+                              "value": "Yiddish",
+                              "label": "Yiddish"
+                            },
+                            {
+                              "value": "Yoruba",
+                              "label": "Yoruba"
+                            },
+                            {
+                              "value": "Zulu",
+                              "label": "Zulu"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "protection-all-applicants-languages-languages-speak",
+                        "answerKey": "speak",
+                        "label": "Speak",
+                        "type": "checkbox",
+                        "required": false,
+                        "metadata": {
+                          "originalLabel": "Speak"
+                        }
+                      },
+                      {
+                        "id": "protection-all-applicants-languages-languages-read",
+                        "answerKey": "read",
+                        "label": "Read",
+                        "type": "checkbox",
+                        "required": false,
+                        "metadata": {
+                          "originalLabel": "Read"
+                        }
+                      },
+                      {
+                        "id": "protection-all-applicants-languages-languages-write",
+                        "answerKey": "write",
+                        "label": "Write",
+                        "type": "checkbox",
+                        "required": false,
+                        "metadata": {
+                          "originalLabel": "Write"
+                        }
+                      }
+                    ],
+                    "originalPresentation": {
+                      "addLabel": "Add",
+                      "emptyMessage": "No entries added",
+                      "addDialogTitle": "Add Entry",
+                      "editDialogTitle": "Edit Entry",
+                      "columns": [
+                        {
+                          "key": "language",
+                          "label": "Language"
+                        },
+                        {
+                          "key": "speak",
+                          "label": "Speak"
+                        },
+                        {
+                          "key": "read",
+                          "label": "Read"
+                        },
+                        {
+                          "key": "write",
+                          "label": "Write"
+                        }
+                      ],
+                      "actions": {
+                        "edit": "Edit",
+                        "delete": "Delete",
+                        "cancel": "Cancel",
+                        "confirm": "Ok",
+                        "actionsHeading": "Actions"
+                      }
+                    },
+                    "presentation": {
+                      "addLabel": "Add",
+                      "emptyMessage": "No entries added",
+                      "addDialogTitle": "Add Entry",
+                      "editDialogTitle": "Edit Entry",
+                      "columns": [
+                        {
+                          "key": "language",
+                          "label": "Language"
+                        },
+                        {
+                          "key": "speak",
+                          "label": "Speak"
+                        },
+                        {
+                          "key": "read",
+                          "label": "Read"
+                        },
+                        {
+                          "key": "write",
+                          "label": "Write"
+                        }
+                      ],
+                      "actions": {
+                        "edit": "Edit",
+                        "delete": "Delete",
+                        "cancel": "Cancel",
+                        "confirm": "Ok",
+                        "actionsHeading": "Actions"
+                      }
+                    }
+                  }
+                }
+              ],
+              "originalPresentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "name",
+                    "label": "Applicant"
+                  },
+                  {
+                    "key": "languages",
+                    "label": "Languages"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              },
+              "presentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "name",
+                    "label": "Applicant"
+                  },
+                  {
+                    "key": "languages",
+                    "label": "Languages"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "navigation": {
+    "mode": "definition",
+    "groups": [
+      "main-applicant",
+      "all-applicants"
+    ]
+  }
+}

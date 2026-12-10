@@ -7,6 +7,7 @@ yarn-error.log*
 # Next.js
 .next
 .next-e2e
+.next-removal-e2e/
 .next-review/
 
 # Temp files

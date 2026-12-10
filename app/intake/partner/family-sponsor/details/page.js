@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
@@ -291,7 +291,7 @@ export default function FamilySponsorDetailsPage() {
           <CardTitle className="text-2xl font-semibold">Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <form
+          <QuestionnaireForm
             onSubmit={handleSubmit(onSubmit)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
@@ -446,7 +446,7 @@ export default function FamilySponsorDetailsPage() {
               disabledNext={!isValid}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </CardContent>
       </Card>
     </>

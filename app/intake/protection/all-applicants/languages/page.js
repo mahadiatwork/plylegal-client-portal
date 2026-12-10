@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSnapshot } from "valtio";
@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DialogFooter } from "@/components/ui/dialog";
 import { RepeaterTable } from "@/components/RepeaterTable";
 import { FormNavigation } from "@/components/FormNavigation";
+import { useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 
 const LANGUAGES = [
@@ -90,7 +91,7 @@ function LanguageDialog({ editingRow, onSave, onCancel }) {
   const abilityError = dialogForm.formState.errors.speak?.message || dialogForm.formState.errors.read?.message || dialogForm.formState.errors.write?.message;
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -137,11 +138,13 @@ function LanguageDialog({ editingRow, onSave, onCancel }) {
         <Button type="button" variant="outline" onClick={onCancel} data-testid="button-cancel">Cancel</Button>
         <Button type="submit" className="bg-[#4F726B] text-white hover:bg-[#4F726B]" data-testid="button-ok">Save</Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
 export default function LanguagesPage() {
+  const removal = useQuestionnaireRemovalPolicy();
+  const languagesRemoved = removal.isRemoved("applicants.languages");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -189,7 +192,7 @@ export default function LanguagesPage() {
     setLanguagesByApplicant((current) => ({ ...current, [profileId]: normalizeRows(rows) }));
   };
 
-  const isComplete = unknownAgeApplicants.length === 0 && eligibleApplicants.every((applicant) => (languagesByApplicant[applicant.id] || []).length > 0);
+  const isComplete = languagesRemoved || unknownAgeApplicants.length === 0 && eligibleApplicants.every((applicant) => (languagesByApplicant[applicant.id] || []).length > 0);
 
   const save = async (submit = false) => {
     if (submit && !isComplete) {
@@ -238,18 +241,18 @@ export default function LanguagesPage() {
             <p className="mt-2 text-sm text-gray-600">For each applicant aged 16 or older, add languages in order of preference and select whether they can speak, read, or write each language.</p>
           </CardHeader>
           <CardContent>
-            {unknownAgeApplicants.length > 0 && (
+            {!languagesRemoved && unknownAgeApplicants.length > 0 && (
               <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
                 Enter a date of birth in Details before completing languages for: {unknownAgeApplicants.map((applicant) => applicant.displayName).join(", ")}.
               </div>
             )}
 
-            {eligibleApplicants.length === 0 && unknownAgeApplicants.length === 0 && (
+            {!languagesRemoved && eligibleApplicants.length === 0 && unknownAgeApplicants.length === 0 && (
               <p className="rounded-lg border border-dashed p-6 text-center text-sm text-gray-600">No applicant is aged 16 or older, so no language details are required.</p>
             )}
 
             <div className="space-y-8">
-              {eligibleApplicants.map((applicant) => {
+              {!languagesRemoved && eligibleApplicants.map((applicant) => {
                 const rows = languagesByApplicant[applicant.id] || [];
                 const testId = String(applicant.id).replace(/[^a-z0-9_-]/gi, "-");
                 return (

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useState } from "react";
@@ -389,7 +389,7 @@ export default function Page() {
             </ul>
           </div>
         )}
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             <div className="space-y-2">
               <Label>Do you or your Spouse/Partner have any Children, Step-Children or Adopted Children to be included in this application?</Label>
@@ -432,7 +432,7 @@ export default function Page() {
               loading={draftSnap.isSaving}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

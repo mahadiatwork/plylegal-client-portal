@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,11 +9,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Trash2, Pencil, Plus } from "lucide-react";
-import { QuestionnaireCopyFieldScope, useQuestionnaireCopy, useQuestionnaireRepeaterFieldName } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { QuestionnaireCopyFieldScope, useQuestionnaireCopy, useQuestionnaireRepeaterFieldName, useQuestionnaireRemovalContext, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
+import { createQuestionnaireRemovalPolicy } from "@/lib/questionnaires/removals";
 
 export function RepeaterTable({
   data = [],
-  columns,
+  columns: originalColumns,
   onAdd,
   onEdit,
   onDelete,
@@ -34,8 +35,12 @@ export function RepeaterTable({
     addButtonText,
     emptyMessage,
     dialogTitle,
-    columns,
+    columns: originalColumns,
   });
+  const removal = useQuestionnaireRemovalPolicy();
+  const { page } = useQuestionnaireRemovalContext();
+  const rowRemoval = useMemo(() => createQuestionnaireRemovalPolicy(page, copyFieldName), [page, copyFieldName]);
+  const columns = originalColumns.filter((column) => !rowRemoval.isRemoved(column.key));
   const translate = useQuestionnaireCopy("labels", copyFieldName);
   const actionTranslate = useQuestionnaireCopy("labels", copyFieldName ? `${copyFieldName}.actions` : null);
   const rows = data || [];
@@ -54,7 +59,7 @@ export function RepeaterTable({
 
   const handleSubmit = (data) => {
     if (editingIndex !== null) {
-      onEdit(editingIndex, data);
+      onEdit(editingIndex, rowRemoval.preserveValues(rows[editingIndex], data, true));
     } else {
       onAdd(data);
     }
@@ -86,6 +91,7 @@ export function RepeaterTable({
     }
   };
 
+  if (removal.isRemoved(copyFieldName)) return null;
   return (
     <div className="space-y-4">
       <div className="flex justify-end">

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSnapshot } from "valtio";
@@ -200,7 +200,7 @@ export default function Page() {
       </ul>
     </CardHeader>
     <CardContent>
-      <form onSubmit={form.handleSubmit((values) => save(values, true))} className="space-y-8">
+      <QuestionnaireForm onSubmit={form.handleSubmit((values) => save(values, true))} className="space-y-8">
         {SPONSOR_CHARACTER_KEYS.map((key) => {
           const field = `${key}_details`;
           const rows = form.watch(field) || [];
@@ -238,7 +238,7 @@ export default function Page() {
           </div>;
         })}
         <FormNavigation onPrev={previous} onSave={() => save(form.getValues())} onNext={form.handleSubmit((values) => save(values, true))} nextLabel="Continue" loading={draftSnap.isSaving} />
-      </form>
+      </QuestionnaireForm>
     </CardContent>
   </Card>;
 }

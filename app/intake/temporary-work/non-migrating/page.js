@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { buildIntakeHref, getApplicationIdFromPathname, getNextRoute, getNonMigratingCompletionPrefix, getPreviousRoute, getVisaTypeFromPath } from "@/lib/routes";
 import { getApplicationIdFromSearchParams } from "@/lib/intakeQueryParams";
 import { useState, useEffect, useCallback } from "react";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,6 +38,7 @@ import {
   QuestionnaireCopyFieldScope,
   QuestionnaireCopyText,
   useQuestionnaireCopy,
+  useQuestionnaireRemovalPolicy,
 } from "@/components/questionnaire/QuestionnaireCopyContext";
 
 const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0"));
@@ -693,6 +694,7 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
 }
 
 export default function NonMigratingMembersPage() {
+  const removal = useQuestionnaireRemovalPolicy();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -845,11 +847,11 @@ export default function NonMigratingMembersPage() {
   };
 
   const handleContinue = async () => {
-    if (!hasOtherFamily) {
+    if (!hasOtherFamily && !removal.isRemoved("has_other_family")) {
       toast({ variant: "destructive", title: "Please answer the question above before continuing" });
       return;
     }
-    if (hasOtherFamily === "yes" && nonMigratingMembers.length === 0) {
+    if (hasOtherFamily === "yes" && nonMigratingMembers.length === 0 && !removal.isRemoved("members")) {
       toast({ variant: "destructive", title: "Please add at least one other family member" });
       return;
     }
@@ -870,7 +872,7 @@ export default function NonMigratingMembersPage() {
   };
 
   const handleSaveDraft = async () => {
-    if (hasOtherFamily === null) {
+    if (hasOtherFamily === null && !removal.isRemoved("has_other_family")) {
       toast({ title: "Nothing to save", description: "Please answer the question first." });
       return;
     }
@@ -916,7 +918,7 @@ export default function NonMigratingMembersPage() {
           </RadioGroup>
         </div>
 
-        {hasOtherFamily === "yes" && (
+        {!removal.isRemoved("members") && hasOtherFamily === "yes" && (
           <>
             {nonMigratingMembers.length > 0 ? (
               <div className="space-y-3">

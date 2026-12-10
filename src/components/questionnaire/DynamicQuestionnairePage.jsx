@@ -30,6 +30,7 @@ import {
   getQuestionnairePageAnswerLayout,
   applyQuestionnairePagePrefill,
   preserveUnmanagedAnswers,
+  preserveRemovedQuestionnaireAnswers,
   questionnairePageOwnsSection,
   getQuestionnairePageSavedValues,
   getQuestionnairePageStorageTarget,
@@ -307,12 +308,16 @@ export function DynamicQuestionnairePage({
       return draftStore.saveProfileSectionData(
         storageTarget.profileId,
         storageTarget.sectionKey,
-        questionnairePageOwnsSection(pageDefinition)
+        preserveRemovedQuestionnaireAnswers(
+          pageDefinition,
+          draftSnap.draft?.profiles_data?.[storageTarget.profileId]?.[storageTarget.sectionKey],
+          questionnairePageOwnsSection(pageDefinition)
           ? storageValues
           : preserveUnmanagedAnswers(
             draftSnap.draft?.profiles_data?.[storageTarget.profileId]?.[storageTarget.sectionKey],
             storageValues
           )
+        )
       );
     }
 
@@ -327,7 +332,8 @@ export function DynamicQuestionnairePage({
         member || {}
       );
       if (!updates) return { success: false, error: "Unsupported member questionnaire page" };
-      const saved = await draftStore.updateNonMigratingMember(storageTarget.memberId, updates);
+      const saved = await draftStore.updateNonMigratingMember(storageTarget.memberId,
+        preserveRemovedQuestionnaireAnswers(pageDefinition, member, updates));
       return saved
         ? { success: true }
         : { success: false, error: "Failed to save family member answers" };
@@ -335,7 +341,11 @@ export function DynamicQuestionnairePage({
 
     return draftStore.saveSectionData(
       storageTarget.sectionKey,
-      preserveUnmanagedAnswers(getNestedDraftValue(draftSnap.draft, storageTarget.sectionKey), storageValues)
+      preserveRemovedQuestionnaireAnswers(
+        pageDefinition,
+        getNestedDraftValue(draftSnap.draft, storageTarget.sectionKey),
+        preserveUnmanagedAnswers(getNestedDraftValue(draftSnap.draft, storageTarget.sectionKey), storageValues)
+      )
     );
   };
 

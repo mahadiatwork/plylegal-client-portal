@@ -1,5 +1,6 @@
 import { normalizeApplicationSlug, PARTNER_PUBLIC_SLUG, PROTECTION_PUBLIC_SLUG } from "./visaDisplay.js";
 import { buildDefinitionNavigation, isDefinitionNavigation } from "./questionnaires/navigation.js";
+import { isOrderedNavigation, orderQuestionnaireSections } from "./questionnaires/sectionOrder.js";
 
 function getInternalIntakePrefixForSlug(slug) {
   const normalizedSlug = normalizeApplicationSlug(slug);
@@ -327,12 +328,16 @@ export function setNonMigratingMembersGetter(getter) {
 let activeNavigationDefinition = null;
 
 export function setActiveNavigationDefinition(definition) {
-  activeNavigationDefinition = isDefinitionNavigation(definition) ? definition : null;
+  activeNavigationDefinition = isDefinitionNavigation(definition) || isOrderedNavigation(definition) ? definition : null;
+}
+
+export function hasActiveSectionOrder(visaType) {
+  return isOrderedNavigation(activeNavigationDefinition) && activeNavigationDefinition.visaType === visaType;
 }
 
 /** Navigation model for the registered definition, built from the live draft; null in legacy mode. */
 export function getActiveDefinitionNavigation(visaType = activeNavigationDefinition?.visaType) {
-  if (!activeNavigationDefinition) return null;
+  if (!isDefinitionNavigation(activeNavigationDefinition)) return null;
   if (visaType && activeNavigationDefinition.visaType && visaType !== activeNavigationDefinition.visaType) return null;
   return buildDefinitionNavigation(activeNavigationDefinition, {
     draft: { profiles: profilesGetter(), non_migrating_members: nonMigratingMembersGetter() },
@@ -650,14 +655,17 @@ export function getDynamicProtectionRoutes(visaContext) {
 export function getAllRoutes(visaType, visaContext = null) {
   const definitionNavigation = getActiveDefinitionNavigation(visaType);
   if (definitionNavigation) return definitionNavigation.steps.map((step) => step.href);
+  const ordered = (routes) => hasActiveSectionOrder(visaType)
+    ? orderQuestionnaireSections(routes, activeNavigationDefinition, (route) => route)
+    : routes;
   if (visaType === 'temporary-work') {
-    return getDynamicTemporaryWorkRoutes(visaContext);
+    return ordered(getDynamicTemporaryWorkRoutes(visaContext));
   }
   if (visaType === 'partner') {
-    return getDynamicPartnerRoutes(visaContext);
+    return ordered(getDynamicPartnerRoutes(visaContext));
   }
   if (visaType === 'protection') {
-    return getDynamicProtectionRoutes(visaContext);
+    return ordered(getDynamicProtectionRoutes(visaContext));
   }
 
   const routes = getIntakeRoutes(visaType, visaContext);

@@ -1,3 +1,4 @@
+import { usesQuestionnaireDefinitionAnswers } from "./questionnaires/removals.js";
 import {
   buildIntakeHref,
   CHARACTER_QUESTIONS as LEGACY_CHARACTER_QUESTIONS,
@@ -807,7 +808,7 @@ function buildNonMigratingSections(draft, context, options, questionnaireDefinit
   const memberSections = members.flatMap((member, memberIndex) =>
     NON_MIGRATING_MEMBER_SUBPAGES.map((subpage) => {
       const template = findQuestionnaireDefinitionPage(questionnaireDefinition, `/intake/temporary-work/non-migrating/${member.id}/${subpage.pathSuffix}`);
-      const items = template?.metadata?.renderer !== "legacy"
+      const items = usesQuestionnaireDefinitionAnswers(template)
         ? getQuestionnairePageReviewItems(
             template,
             getQuestionnairePageSavedValues(draft, template, null, member.id),
@@ -856,7 +857,7 @@ function buildDefinitionReviewSections({ draft, profiles, context, options, ques
       : step.profile
         ? getQuestionnairePageSavedValues(draft, page, step.profileId)
         : getQuestionnairePageSavedValues(draft, page);
-    const items = page.metadata?.renderer !== "legacy"
+    const items = usesQuestionnaireDefinitionAnswers(page)
       ? getQuestionnairePageReviewItems(page, savedValues, context)
       : applyLegacyQuestionnaireReviewCopy(
         buildItemsFromObject(
@@ -916,7 +917,7 @@ export function buildTemporaryWorkReviewSections({
   profiles.forEach((profile, profileIndex) => {
     getSubpagesForProfile(profile, effectiveVisaContext).forEach((subpage) => {
       const dynamicPage = dynamicPagesByRoute.get(subpage.href) || findQuestionnaireDefinitionPage(questionnaireDefinition, subpage.href);
-      const items = dynamicPage && dynamicPage.metadata?.renderer !== "legacy"
+      const items = dynamicPage && usesQuestionnaireDefinitionAnswers(dynamicPage)
         ? getQuestionnairePageReviewItems(
             dynamicPage,
             getQuestionnairePageSavedValues(draft, dynamicPage, profile.id),
@@ -943,7 +944,7 @@ export function buildTemporaryWorkReviewSections({
 
   SHARED_SECTIONS.forEach((section) => {
     const dynamicPage = dynamicPagesByRoute.get(section.href);
-    const items = dynamicPage && dynamicPage.metadata?.renderer !== "legacy"
+    const items = dynamicPage && usesQuestionnaireDefinitionAnswers(dynamicPage)
       ? getQuestionnairePageReviewItems(
           dynamicPage,
           getQuestionnairePageSavedValues(draft, dynamicPage),

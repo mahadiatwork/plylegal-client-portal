@@ -1,3 +1,4 @@
+import { createQuestionnaireRemovalPolicy, OTHER_FAMILY_STORAGE_FIELDS } from "./removals.js";
 import { evaluateVisibleIf } from "./validation.js";
 import { isQuestionnaireDisplayItem } from "./contentItems.js";
 import {
@@ -208,6 +209,7 @@ function appendQuestionnaireRuleIssues(question, source, prefix, issues, scope =
 
 export function getQuestionnairePageValidationIssues(page, values = {}, context = {}) {
   const issues = [];
+  const removal = createQuestionnaireRemovalPolicy(page);
 
   function validateQuestions(questions = [], ancestorsVisible = true, source = values, prefix = "") {
     questions.forEach((question) => {
@@ -370,6 +372,7 @@ export function getQuestionnairePageValidationIssues(page, values = {}, context 
       });
     }
     addressSets.forEach(([fieldName, addresses, label]) => {
+      if ([fieldName, `${fieldName}.date_from_day`, `${fieldName}.date_to_day`].some(removal.isRemoved)) return;
       getContinuousHistoryIssues(Array.isArray(addresses) ? addresses : [], {
         startDate: getYearsAgoDate(20),
         label,
@@ -379,7 +382,7 @@ export function getQuestionnairePageValidationIssues(page, values = {}, context 
     });
   }
 
-  return issues;
+  return issues.filter((issue) => !removal.isRemoved(issue.fieldName));
 }
 
 function questionnaireReviewValueHasValue(value) {
@@ -1128,6 +1131,19 @@ export function getQuestionnairePageStorageTarget(page, profileId = null, member
 }
 
 export function getQuestionnairePageSavedValues(draft, page, profileId = null, memberId = null) {
+  if (page?.metadata?.workflowPage === "profile") return { applicants: (draft?.profiles || []).map((profile) => ({
+    ...profile, date_of_birth_day: profile.birth_day, date_of_birth_month: profile.birth_month, date_of_birth_year: profile.birth_year,
+  })) };
+  if (page?.metadata?.workflowPage === "start") return { started: draft?.started };
+  if (page?.metadata?.adminCompositePage && String(page.route || "").endsWith("/non-migrating")) {
+    return { ...draft?.temporary_work_non_migrating, members: (draft?.non_migrating_members || []).map((member) => ({
+      ...member,
+      ...Object.fromEntries(Object.entries(OTHER_FAMILY_STORAGE_FIELDS).map(([key, path]) => {
+        const value = path.split(".").reduce((object, part) => object?.[part], member);
+        return [key, key === "citizenship_countries" && Array.isArray(value) ? value.join(", ") : value];
+      })),
+    })) };
+  }
   if (page?.metadata?.profileRole === "non_migrating") {
     const member = (draft?.non_migrating_members || []).find(
       (candidate) => String(candidate.id) === String(memberId || ""),
@@ -1226,4 +1242,55 @@ export function preserveUnmanagedAnswers(existing, storageValues) {
   if (!existing || typeof existing !== "object" || Array.isArray(existing)) return storageValues;
   if (!storageValues || typeof storageValues !== "object" || Array.isArray(storageValues)) return storageValues;
   return { ...existing, ...storageValues };
+}
+
+/** Removed fields must never be recreated or rewritten by legacy storage adapters. */
+export function preserveRemovedQuestionnaireAnswers(page, existing, storageValues) {
+  if (getQuestionnairePageAnswerLayout(page) === "applicantLanguages"
+    && createQuestionnaireRemovalPolicy(page).isRemoved("applicants.languages")) return existing || {};
+  const managed = new Set();
+  function collect(questions = []) {
+    questions.forEach((question) => {
+      getQuestionnaireFieldNames(question).forEach((name) => managed.add(name));
+      if (question.answerKey) managed.add(question.answerKey);
+      collect(question.followUps);
+    });
+  }
+  collect(page?.questions);
+  const removed = (page?.metadata?.removedAnswerKeys || []).filter((key) => !managed.has(key));
+  if (!removed.length) return storageValues;
+  const next = { ...storageValues };
+  const layout = getQuestionnairePageAnswerLayout(page);
+  for (const key of removed) {
+    let path = [key];
+    if (layout === "childCustody") {
+      const group = CHILD_CUSTODY_GROUPS.find((group) => key === `${group}_has` || key === `${group}_details`);
+      if (group) path = [group, key.slice(group.length + 1)];
+    }
+    if (page?.metadata?.profileRole === "non_migrating") {
+      const memberPaths = {
+        family_name: "passport.family_name", given_names: "passport.given_names", sex: "passport.sex",
+        dob_day: "passport.dob_day", dob_month: "passport.dob_month", dob_year: "passport.dob_year",
+        place_of_birth_town: "place_of_birth.town_city", place_of_birth_state: "place_of_birth.state_province",
+        place_of_birth_country: "place_of_birth.country",
+        citizenship_has_other: "citizenship.has_other", citizenship_countries: "citizenship.countries",
+      };
+      if (memberPaths[key]) path = memberPaths[key].split(".");
+      if (key === "has_current_passport") {
+        if (existing && Object.hasOwn(existing, "passport")) next.passport = existing.passport;
+        else delete next.passport;
+      }
+    }
+    let target = next;
+    let source = existing;
+    for (const part of path.slice(0, -1)) {
+      target[part] = { ...target[part] };
+      target = target[part];
+      source = source?.[part];
+    }
+    const field = path.at(-1);
+    if (source && Object.hasOwn(source, field)) target[field] = source[field];
+    else delete target[field];
+  }
+  return next;
 }

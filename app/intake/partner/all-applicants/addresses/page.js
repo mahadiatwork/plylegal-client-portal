@@ -2,7 +2,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { APPLICANT_COUNTRIES as COUNTRIES } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -400,7 +400,7 @@ export default function Page() {
           </p>
         </CardHeader>
         <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             <div className="space-y-2">
               <Label>Does every applicant who is to be included in this application currently live at the same residential address?</Label>
@@ -457,7 +457,7 @@ export default function Page() {
               loading={isSaving}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

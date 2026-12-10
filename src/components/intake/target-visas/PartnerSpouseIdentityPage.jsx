@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
 import { useToast } from "@/hooks/use-toast";
@@ -87,9 +87,9 @@ export default function PartnerSpouseIdentityPage() {
 
   return <Card className="rounded-2xl shadow-md bg-white">
     <CardHeader><CardTitle className="text-2xl font-semibold">Spouse / Partner — Identity</CardTitle><p className="text-sm text-gray-600 mt-2">Provide identity documents for the spouse or partner.</p></CardHeader>
-    <CardContent><form onSubmit={(event) => { event.preventDefault(); save(true); }} className="space-y-8">
+    <CardContent><QuestionnaireForm onSubmit={(event) => { event.preventDefault(); save(true); }} className="space-y-8">
       <IdentityDocumentFields form={form} />
       <FormNavigation onPrev={previous} onNext={() => save(true)} onSave={() => save(false)} loading={isSaving} nextLabel="Continue" saveLabel="Save Draft" />
-    </form></CardContent>
+    </QuestionnaireForm></CardContent>
   </Card>;
 }

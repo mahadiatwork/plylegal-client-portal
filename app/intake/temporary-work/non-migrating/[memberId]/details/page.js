@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -141,7 +141,7 @@ export default function NonMigratingDetailsPage() {
     }
     await draftStore.markPageComplete(`${getNonMigratingCompletionPrefix(visaType)}/${memberId}/details__${memberId}`, null, false);
     // Use global route to navigate to next page in linear flow
-    const next = getNextRoute(pathname, visaType, appId, draftSnap.visaContext);
+    const next = getNextRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
     if (next) {
       startNavigation(next);
       router.push(next);
@@ -150,7 +150,7 @@ export default function NonMigratingDetailsPage() {
 
   const onPrev = () => {
     // Use global route —goes to previous migrating applicant page (or profile)
-    const prev = getPreviousRoute(pathname, visaType, appId, draftSnap.visaContext);
+    const prev = getPreviousRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
     startNavigation(prev);
     if (prev) router.push(prev);
   };
@@ -189,7 +189,7 @@ export default function NonMigratingDetailsPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onNext)} className="space-y-8">
+        <QuestionnaireForm onSubmit={handleSubmit(onNext)} className="space-y-8">
           <div className="space-y-6">
             <h3 className="text-lg font-medium border-b pb-2">Relationship</h3>
             <div>
@@ -304,7 +304,7 @@ export default function NonMigratingDetailsPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

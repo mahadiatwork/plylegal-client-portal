@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useParams, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useState } from "react";
@@ -254,7 +254,7 @@ export default function ChildCustodyPage() {
         <CardTitle className="text-2xl font-semibold">Custody — {childLabel}</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             <div className="space-y-2">
               <Label>Is this family member a child under 18 years of age?</Label>
@@ -399,7 +399,7 @@ export default function ChildCustodyPage() {
               loading={isSaving}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

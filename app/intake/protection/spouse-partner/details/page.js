@@ -3,7 +3,7 @@ import { PersonalDetailsFields } from "@/components/intake/target-visas/Personal
 import { targetPersonalDetailsSchema, normalizeTargetPersonalDetails } from "@/lib/targetVisaPersonalDetails";
 import { COUNTRIES } from "@/reuseable/countries";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useSnapshot } from "valtio";
@@ -160,7 +160,7 @@ export default function Page() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <PersonalDetailsFields form={form} />
           <div className="space-y-6">
             <h3 className="text-lg font-medium border-b pb-2">Migration and Additional Details</h3>
@@ -188,7 +188,7 @@ export default function Page() {
             submitting={isSubmitting}
             disabledNext={!form.formState.isValid}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
       {/* Mobile Navigation */}
     </Card>

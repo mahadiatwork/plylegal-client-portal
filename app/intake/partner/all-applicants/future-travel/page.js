@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { COMMON_TRAVEL_REASONS, withCurrentOption } from "@/lib/allApplicantsParity";
 
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { FormNavigation } from "@/components/FormNavigation";
@@ -312,7 +312,7 @@ export default function FutureTravelPage() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form
+        <QuestionnaireForm
           onSubmit={handleSubmit(onSubmit)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
@@ -386,7 +386,7 @@ export default function FutureTravelPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

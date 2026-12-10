@@ -2,7 +2,7 @@
 import { PreviousDOBDialog } from "@/components/intake/target-visas/PreviousDOBDialog";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -666,7 +666,7 @@ export default function Page() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-8">
             <h2 className="text-lg font-medium text-gray-900">Other Personal Details</h2>
 
@@ -910,7 +910,7 @@ export default function Page() {
             nextLabel="Continue"
             loading={draftSnap.isSaving}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
 
       {/* Mobile Navigation */}

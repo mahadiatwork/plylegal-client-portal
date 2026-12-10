@@ -6,7 +6,7 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { isSpuriousEmptySelectChange } from "@/lib/selectValueGuard"
-import { translateQuestionnaireChildren, useQuestionnaireCopy } from "@/components/questionnaire/QuestionnaireCopyContext"
+import { translateQuestionnaireChildren, useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext"
 
 /**
  * Radix Select mirrors its `value` into a hidden native <select> and dispatches a `change`
@@ -40,7 +40,10 @@ const SelectValue = React.forwardRef(({ placeholder, ...props }, ref) => {
 })
 SelectValue.displayName = SelectPrimitive.Value.displayName
 
-const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) => (
+const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) => {
+  const removal = useQuestionnaireRemovalPolicy();
+  if (removal.isRemoved(props.id || props.name || props["data-testid"])) return null;
+  return (
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
@@ -55,7 +58,8 @@ const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) 
       <ChevronDown className="h-4 w-4 opacity-50" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
-))
+  );
+})
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
 
 const SelectScrollUpButton = React.forwardRef(({ className, ...props }, ref) => (

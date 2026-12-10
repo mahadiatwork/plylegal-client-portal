@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
 import { useSnapshot } from "valtio";
 import { draftStore } from "@/stores/draftStore";
 import { useToast } from "@/hooks/use-toast";
-import { buildIntakeHref, buildNonMigratingHref, getInternalIntakeHref, getNonMigratingCompletionPrefix, getVisaTypeFromPath, NON_MIGRATING_MEMBER_SUBPAGES } from "@/lib/routes";
+import { getInternalIntakeHref, getNonMigratingCompletionPrefix, getNextRoute, getPreviousRoute, getVisaTypeFromPath } from "@/lib/routes";
 import { getApplicationIdFromSearchParams } from "@/lib/intakeQueryParams";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -60,12 +60,6 @@ export default function NonMigratingIdentityPage() {
 
   const memberId = getInternalIntakeHref(pathname).match(/\/non-migrating\/([^/]+)\/identity/)?.[1];
   const appId = getApplicationIdFromSearchParams(searchParams);
-  const toIntakeHref = (href) => buildIntakeHref({
-    appId,
-    internalHref: href,
-    visaType,
-    visaContext: draftSnap.visaContext,
-  });
 
   const { handleSubmit, control, reset, getValues } = useForm({
     resolver: zodResolver(formSchema),
@@ -98,8 +92,6 @@ export default function NonMigratingIdentityPage() {
     });
   };
 
-  const subpageIndex = NON_MIGRATING_MEMBER_SUBPAGES.findIndex(s => s.pathSuffix === "identity");
-
   const onNext = async () => {
     const ok = await save();
     if (!ok) {
@@ -111,15 +103,13 @@ export default function NonMigratingIdentityPage() {
       return;
     }
     await draftStore.markPageComplete(`${getNonMigratingCompletionPrefix(visaType)}/${memberId}/identity__${memberId}`, null, false);
-    const next = buildNonMigratingHref(memberId, NON_MIGRATING_MEMBER_SUBPAGES[subpageIndex + 1]?.pathSuffix, visaType);
-    startNavigation(toIntakeHref());
-    if (next) router.push(toIntakeHref(next));
+    const next = getNextRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
+    if (next) { startNavigation(next); router.push(next); }
   };
 
   const onPrev = () => {
-    const prev = buildNonMigratingHref(memberId, NON_MIGRATING_MEMBER_SUBPAGES[subpageIndex - 1]?.pathSuffix, visaType);
-    startNavigation(toIntakeHref());
-    if (prev) router.push(toIntakeHref(prev));
+    const prev = getPreviousRoute(pathname, visaType, draftSnap.currentApplicationId || appId, draftSnap.visaContext);
+    if (prev) { startNavigation(prev); router.push(prev); }
   };
 
   const onSave = async () => {
@@ -152,7 +142,7 @@ export default function NonMigratingIdentityPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onNext)} className="space-y-8">
+        <QuestionnaireForm onSubmit={handleSubmit(onNext)} className="space-y-8">
           <div className="space-y-6">
             <h3 className="text-lg font-medium border-b pb-2">Identity Documents</h3>
             <YesNoField control={control} name="has_national_identity_card" label="Does this person have a national identity card?" />
@@ -167,7 +157,7 @@ export default function NonMigratingIdentityPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

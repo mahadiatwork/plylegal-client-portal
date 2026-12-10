@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -145,7 +145,7 @@ function EmploymentHistoryDialog({ editingRow, onSave, onCancel, cancelLabel = "
   };
 
   return (
-    <form onSubmit={dialogForm.handleSubmit(handleSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+    <QuestionnaireForm onSubmit={dialogForm.handleSubmit(handleSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
       <div>
         <Label className="mb-2 block">Date From</Label>
         <div className="grid grid-cols-3 gap-2">
@@ -319,7 +319,7 @@ function EmploymentHistoryDialog({ editingRow, onSave, onCancel, cancelLabel = "
         </Button>
         <Button type="submit" className="bg-[#4F726B] hover:bg-[#4F726B] text-white" data-testid="button-ok">{confirmLabel}</Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -427,16 +427,17 @@ export default function EmploymentPage() {
   };
 
   const onSubmit = async (data) => {
-    if (!birthDate) {
+    const needsCoverage = !["employment_history", "employment_history.date_from", "employment_history.date_from_day", "employment_history.date_to", "employment_history.date_to_day"].some((key) => form.isQuestionRemoved?.(key));
+    if (needsCoverage && !birthDate) {
       const message = "Complete the main applicant's date of birth before submitting employment history.";
       form.setError("employment_history", { type: "manual", message });
       toast({ title: "Date of birth is required", description: message, variant: "destructive" });
       return;
     }
 
-    const incompleteEmployerEntry = data.employment_history?.find((row) =>
+    const incompleteEmployerEntry = !form.isQuestionRemoved?.("employment_history") && data.employment_history?.find((row) =>
       STATUSES_WITH_EMPLOYER_DETAILS.has(row.status) &&
-      (!row.employer?.trim() || !row.employer_address?.trim() || !row.duties?.trim() || row.duties.length > 300)
+      ["employer", "employer_address", "duties"].some((key) => !form.isQuestionRemoved?.(`employment_history.${key}`) && (!row[key]?.trim() || (key === "duties" && row[key].length > 300)))
     );
     if (incompleteEmployerEntry) {
       const message = "Each employment entry needs an employer, employer address and duties of 300 characters or less.";
@@ -445,7 +446,7 @@ export default function EmploymentPage() {
       return;
     }
 
-    const coverageIssues = getContinuousHistoryIssues(data.employment_history, {
+    const coverageIssues = !needsCoverage ? [] : getContinuousHistoryIssues(data.employment_history, {
       startDate: birthDate,
       label: "Employment history",
     });
@@ -492,7 +493,7 @@ export default function EmploymentPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
           <div className="space-y-8">
             {/* Q1: Are you currently Employed in a paid position? */}
             <div>
@@ -688,7 +689,7 @@ export default function EmploymentPage() {
               disabledNext={!form.formState.isValid}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

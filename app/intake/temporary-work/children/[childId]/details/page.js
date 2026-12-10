@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams, useParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -315,7 +315,7 @@ export default function ChildDetailsPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           
           {/* Personal Information */}
           <div className="space-y-6">
@@ -635,7 +635,7 @@ export default function ChildDetailsPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

@@ -1,7 +1,7 @@
 "use client";
 import { APPLICANT_COUNTRIES as COUNTRY_OPTIONS } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -134,7 +134,7 @@ function PersonalContactDialog({ editingRow, onSave, onCancel }) {
     onSave(data);
   };
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -519,7 +519,7 @@ function PersonalContactDialog({ editingRow, onSave, onCancel }) {
           Ok
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 // Form schema
@@ -695,7 +695,7 @@ export default function Page() {
               For everyone who is to be included in this application, provide the following details about their Australian contacts:
             </p>
           </div>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-8">
               {/* Personal Contacts Section */}
               <div className="space-y-4">
@@ -761,7 +761,7 @@ export default function Page() {
               onSave={handleSave}
               loading={isSaving}
             />
-          </form>
+          </QuestionnaireForm>
         </div>
       </div>
     </div>

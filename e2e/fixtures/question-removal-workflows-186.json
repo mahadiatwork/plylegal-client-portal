@@ -1,0 +1,1993 @@
+{
+  "id": "built-in-temporary-work-186",
+  "visaType": "temporary-work",
+  "visaContexts": [
+    "186"
+  ],
+  "title": "Employer Nomination Visa (186)",
+  "version": "1.0.0",
+  "status": "active",
+  "schemaVersion": 1,
+  "revision": 2,
+  "pages": [
+    {
+      "id": "temporary-work-getting-started",
+      "route": "/intake/temporary-work/start",
+      "sectionKey": "temporary_work_workflow_start",
+      "scope": "shared",
+      "order": 10,
+      "completionKey": "temporary-work/start",
+      "questions": [],
+      "title": "Getting Started",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This questionnaire is the foundation of your visa application. Please complete each section carefully and provide as much detail as you can. If you are unsure about any question, let us know and we will guide you through it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once submitted, we will review your responses and use this information to prepare your visa application."
+        },
+        {
+          "type": "paragraph",
+          "text": "Accuracy matters."
+        },
+        {
+          "type": "paragraph",
+          "text": "Incomplete or incorrect information can lead to delays, refusal, or visa cancellation. If you are unsure about anything, let us know."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can save your progress and return anytime."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "countsForProgress": false,
+        "builtInPageId": "temporary-work-workflow-start",
+        "workflowPage": "start",
+        "originalTitle": "Getting started",
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "This questionnaire is the foundation of your visa application. Please complete each section carefully and provide as much detail as you can. If you are unsure about any question, let us know and we will guide you through it."
+          },
+          {
+            "type": "paragraph",
+            "text": "Once submitted, we will review your responses and use this information to prepare your visa application."
+          },
+          {
+            "type": "paragraph",
+            "text": "Accuracy matters."
+          },
+          {
+            "type": "paragraph",
+            "text": "Incomplete or incorrect information can lead to delays, refusal, or visa cancellation. If you are unsure about anything, let us know."
+          },
+          {
+            "type": "paragraph",
+            "text": "You can save your progress and return anytime."
+          }
+        ],
+        "originalDisplayTitle": "Getting Started",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "started"
+        ],
+        "removedQuestions": [
+          {
+            "id": "temporary-work-start-confirmation",
+            "answerKey": "started",
+            "label": "I confirm that the information I provide will be accurate to the best of my knowledge.",
+            "type": "checkbox",
+            "required": false,
+            "metadata": {
+              "originalLabel": "I confirm that the information I provide will be accurate to the best of my knowledge."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "temporary-work-included-applicants",
+      "route": "/intake/temporary-work/profile",
+      "sectionKey": "temporary_work_workflow_profile",
+      "scope": "shared",
+      "order": 20,
+      "completionKey": "temporary-work/profile",
+      "questions": [],
+      "title": "Included Applicants",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "Add everyone included in this application. Start with the main applicant, then add any family members included in the application."
+        },
+        {
+          "type": "paragraph",
+          "text": "Main Applicant"
+        },
+        {
+          "type": "paragraph",
+          "text": "Add the primary applicant first."
+        },
+        {
+          "type": "paragraph",
+          "text": "Family Members"
+        },
+        {
+          "type": "paragraph",
+          "text": "Next add any spouse or partner, followed by each dependent child included in the application."
+        },
+        {
+          "type": "list",
+          "lead": "Who should be added?",
+          "items": [
+            "Main applicant",
+            "Spouse or de facto partner",
+            "Dependent children"
+          ]
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "countsForProgress": false,
+        "builtInPageId": "temporary-work-workflow-profile",
+        "workflowPage": "profile",
+        "originalTitle": "Included Applicants",
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Add everyone included in this application. Start with the main applicant, then add any family members included in the application."
+          },
+          {
+            "type": "paragraph",
+            "text": "Main Applicant"
+          },
+          {
+            "type": "paragraph",
+            "text": "Add the primary applicant first."
+          },
+          {
+            "type": "paragraph",
+            "text": "Family Members"
+          },
+          {
+            "type": "paragraph",
+            "text": "Next add any spouse or partner, followed by each dependent child included in the application."
+          },
+          {
+            "type": "list",
+            "lead": "Who should be added?",
+            "items": [
+              "Main applicant",
+              "Spouse or de facto partner",
+              "Dependent children"
+            ]
+          }
+        ],
+        "originalDisplayTitle": "Included Applicants",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "applicants"
+        ],
+        "removedQuestions": [
+          {
+            "id": "temporary-work-profile-applicants",
+            "answerKey": "applicants",
+            "label": "Included applicants",
+            "type": "repeater",
+            "description": "Start by adding the main applicant",
+            "required": true,
+            "metadata": {
+              "collection": "array",
+              "originalLabel": "Included applicants",
+              "originalDescription": "Start by adding the main applicant",
+              "fields": [
+                {
+                  "id": "temporary-work-profile-given-names",
+                  "answerKey": "given_names",
+                  "label": "Given Name(s)",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Given Name(s)"
+                  }
+                },
+                {
+                  "id": "temporary-work-profile-family-name",
+                  "answerKey": "family_name",
+                  "label": "Family Name",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Family Name"
+                  }
+                },
+                {
+                  "id": "temporary-work-profile-relationship",
+                  "answerKey": "relationship",
+                  "label": "Relationship to Application",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "main_applicant",
+                      "label": "Main Applicant (Nominated Worker)"
+                    },
+                    {
+                      "value": "spouse",
+                      "label": "Spouse or De Facto Partner"
+                    },
+                    {
+                      "value": "child",
+                      "label": "Dependent Child"
+                    },
+                    {
+                      "value": "other",
+                      "label": "Other Dependent"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Relationship to Application",
+                    "originalOptions": [
+                      {
+                        "value": "main_applicant",
+                        "label": "Main Applicant (Nominated Worker)"
+                      },
+                      {
+                        "value": "spouse",
+                        "label": "Spouse or De Facto Partner"
+                      },
+                      {
+                        "value": "child",
+                        "label": "Dependent Child"
+                      },
+                      {
+                        "value": "other",
+                        "label": "Other Dependent"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-profile-gender",
+                  "answerKey": "gender",
+                  "label": "Gender",
+                  "type": "select",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "Male",
+                      "label": "Male"
+                    },
+                    {
+                      "value": "Female",
+                      "label": "Female"
+                    },
+                    {
+                      "value": "Other",
+                      "label": "Other"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Gender",
+                    "originalOptions": [
+                      {
+                        "value": "Male",
+                        "label": "Male"
+                      },
+                      {
+                        "value": "Female",
+                        "label": "Female"
+                      },
+                      {
+                        "value": "Other",
+                        "label": "Other"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-profile-date-of-birth",
+                  "answerKey": "date_of_birth",
+                  "label": "Date of Birth",
+                  "type": "dateParts",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Date of Birth"
+                  }
+                }
+              ],
+              "presentation": {
+                "addLabel": "Add Person",
+                "emptyMessage": "No persons added yet",
+                "addDialogTitle": "Add Person",
+                "editDialogTitle": "Edit Person",
+                "dialogSubtitle": "Start by adding the main applicant",
+                "columns": [
+                  {
+                    "key": "given_names",
+                    "label": "Name"
+                  },
+                  {
+                    "key": "relationship",
+                    "label": "Relationship"
+                  },
+                  {
+                    "key": "date_of_birth",
+                    "label": "Date of Birth"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Remove",
+                  "cancel": "Cancel",
+                  "confirm": "Save Person",
+                  "actionsHeading": "Actions"
+                }
+              },
+              "originalPresentation": {
+                "addLabel": "Add Person",
+                "emptyMessage": "No persons added yet",
+                "addDialogTitle": "Add Person",
+                "editDialogTitle": "Edit Person",
+                "dialogSubtitle": "Start by adding the main applicant",
+                "columns": [
+                  {
+                    "key": "given_names",
+                    "label": "Name"
+                  },
+                  {
+                    "key": "relationship",
+                    "label": "Relationship"
+                  },
+                  {
+                    "key": "date_of_birth",
+                    "label": "Date of Birth"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Remove",
+                  "cancel": "Cancel",
+                  "confirm": "Save Person",
+                  "actionsHeading": "Actions"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "temporary-work-other-family",
+      "route": "/intake/temporary-work/non-migrating",
+      "sectionKey": "temporary_work_non_migrating",
+      "scope": "shared",
+      "order": 70,
+      "completionKey": "temporary-work/non-migrating",
+      "questions": [],
+      "title": "Other Family",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "Add any non-migrating family members who are not included in this visa application, including children, parents and siblings."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "countsForProgress": true,
+        "builtInPageId": "temporary-work-workflow-other-family",
+        "profileRole": "non_migrating",
+        "adminNestedUnder": "main-applicant",
+        "adminCompositePage": true,
+        "originalTitle": "Other Family",
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Add any non-migrating family members who are not included in this visa application, including children, parents and siblings."
+          }
+        ],
+        "originalDisplayTitle": "Other Family",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "has_other_family",
+          "members"
+        ],
+        "removedQuestions": [
+          {
+            "id": "temporary-work-other-family-included",
+            "answerKey": "has_other_family",
+            "label": "Do you have any non-migrating family members not included in the application, such as a spouse or partner, child, parent or sibling?",
+            "type": "yesNo",
+            "required": true,
+            "options": [
+              {
+                "value": "yes",
+                "label": "Yes"
+              },
+              {
+                "value": "no",
+                "label": "No"
+              }
+            ],
+            "metadata": {
+              "originalLabel": "Do you have any non-migrating family members not included in the application, such as a spouse or partner, child, parent or sibling?",
+              "originalOptions": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "id": "temporary-work-other-family-members",
+            "answerKey": "members",
+            "label": "Other family members",
+            "type": "repeater",
+            "required": true,
+            "visibleIf": [
+              {
+                "field": "has_other_family",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "collection": "array",
+              "originalLabel": "Other family members",
+              "fields": [
+                {
+                  "id": "temporary-work-other-family-relationship",
+                  "answerKey": "relationship",
+                  "label": "Relationship to Main Applicant",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "spouse",
+                      "label": "Spouse"
+                    },
+                    {
+                      "value": "partner",
+                      "label": "Partner"
+                    },
+                    {
+                      "value": "child",
+                      "label": "Child"
+                    },
+                    {
+                      "value": "parent",
+                      "label": "Parent"
+                    },
+                    {
+                      "value": "sibling",
+                      "label": "Sibling"
+                    },
+                    {
+                      "value": "other_dependent",
+                      "label": "Other Dependent"
+                    }
+                  ],
+                  "placeholder": "Select relationship...",
+                  "metadata": {
+                    "group": "Relationship",
+                    "originalLabel": "Relationship to Main Applicant",
+                    "originalOptions": [
+                      {
+                        "value": "spouse",
+                        "label": "Spouse"
+                      },
+                      {
+                        "value": "partner",
+                        "label": "Partner"
+                      },
+                      {
+                        "value": "child",
+                        "label": "Child"
+                      },
+                      {
+                        "value": "parent",
+                        "label": "Parent"
+                      },
+                      {
+                        "value": "sibling",
+                        "label": "Sibling"
+                      },
+                      {
+                        "value": "other_dependent",
+                        "label": "Other Dependent"
+                      }
+                    ],
+                    "originalPlaceholder": "Select relationship..."
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-relationship-status",
+                  "answerKey": "relationship_status",
+                  "label": "Relationship Status",
+                  "type": "select",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "never_married",
+                      "label": "Never Married"
+                    },
+                    {
+                      "value": "married",
+                      "label": "Married"
+                    },
+                    {
+                      "value": "de_facto",
+                      "label": "De Facto"
+                    },
+                    {
+                      "value": "separated",
+                      "label": "Separated"
+                    },
+                    {
+                      "value": "divorced",
+                      "label": "Divorced"
+                    },
+                    {
+                      "value": "widowed",
+                      "label": "Widowed"
+                    }
+                  ],
+                  "placeholder": "Select status...",
+                  "metadata": {
+                    "group": "Relationship",
+                    "originalLabel": "Relationship Status",
+                    "originalOptions": [
+                      {
+                        "value": "never_married",
+                        "label": "Never Married"
+                      },
+                      {
+                        "value": "married",
+                        "label": "Married"
+                      },
+                      {
+                        "value": "de_facto",
+                        "label": "De Facto"
+                      },
+                      {
+                        "value": "separated",
+                        "label": "Separated"
+                      },
+                      {
+                        "value": "divorced",
+                        "label": "Divorced"
+                      },
+                      {
+                        "value": "widowed",
+                        "label": "Widowed"
+                      }
+                    ],
+                    "originalPlaceholder": "Select status..."
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-has-current-passport",
+                  "answerKey": "has_current_passport",
+                  "label": "Does this person have a current passport?",
+                  "type": "yesNo",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Passport Details",
+                    "originalLabel": "Does this person have a current passport?",
+                    "originalOptions": [
+                      {
+                        "value": "yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "no",
+                        "label": "No"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-passport-family-name",
+                  "answerKey": "passport_family_name",
+                  "label": "Family Name",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Family name on passport",
+                  "visibleIf": [
+                    {
+                      "field": "has_current_passport",
+                      "op": "equals",
+                      "value": "yes"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Passport Details",
+                    "originalLabel": "Family Name",
+                    "originalPlaceholder": "Family name on passport"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-passport-given-names",
+                  "answerKey": "passport_given_names",
+                  "label": "Given Names",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Given names on passport",
+                  "visibleIf": [
+                    {
+                      "field": "has_current_passport",
+                      "op": "equals",
+                      "value": "yes"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Passport Details",
+                    "originalLabel": "Given Names",
+                    "originalPlaceholder": "Given names on passport"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-passport-sex",
+                  "answerKey": "passport_sex",
+                  "label": "Sex",
+                  "type": "radio",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "Male",
+                      "label": "Male"
+                    },
+                    {
+                      "value": "Female",
+                      "label": "Female"
+                    },
+                    {
+                      "value": "Other",
+                      "label": "Other"
+                    }
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "has_current_passport",
+                      "op": "equals",
+                      "value": "yes"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Passport Details",
+                    "originalLabel": "Sex",
+                    "originalOptions": [
+                      {
+                        "value": "Male",
+                        "label": "Male"
+                      },
+                      {
+                        "value": "Female",
+                        "label": "Female"
+                      },
+                      {
+                        "value": "Other",
+                        "label": "Other"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-passport-date-of-birth",
+                  "answerKey": "passport_date_of_birth",
+                  "label": "Date of Birth",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "passport_dob_day",
+                    "month": "passport_dob_month",
+                    "year": "passport_dob_year"
+                  },
+                  "visibleIf": [
+                    {
+                      "field": "has_current_passport",
+                      "op": "equals",
+                      "value": "yes"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Passport Details",
+                    "originalLabel": "Date of Birth"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-has-national-identity-card",
+                  "answerKey": "has_national_identity_card",
+                  "label": "Does this person have a national identity card?",
+                  "type": "yesNo",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Identity Documents",
+                    "originalLabel": "Does this person have a national identity card?",
+                    "originalOptions": [
+                      {
+                        "value": "yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "no",
+                        "label": "No"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-has-other-identity-documents",
+                  "answerKey": "has_other_identity_documents",
+                  "label": "Does this person have any other identity documents?",
+                  "type": "yesNo",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Identity Documents",
+                    "originalLabel": "Does this person have any other identity documents?",
+                    "originalOptions": [
+                      {
+                        "value": "yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "no",
+                        "label": "No"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-place-of-birth-town",
+                  "answerKey": "place_of_birth_town",
+                  "label": "Town or City",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Town or city",
+                  "metadata": {
+                    "group": "Place of Birth",
+                    "originalLabel": "Town or City",
+                    "originalPlaceholder": "Town or city"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-place-of-birth-state",
+                  "answerKey": "place_of_birth_state",
+                  "label": "State or Province",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "State or province",
+                  "metadata": {
+                    "group": "Place of Birth",
+                    "originalLabel": "State or Province",
+                    "originalPlaceholder": "State or province"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-place-of-birth-country",
+                  "answerKey": "place_of_birth_country",
+                  "label": "Country",
+                  "type": "select",
+                  "required": false,
+                  "placeholder": "Country of birth",
+                  "metadata": {
+                    "group": "Place of Birth",
+                    "originalLabel": "Country",
+                    "originalPlaceholder": "Country of birth"
+                  },
+                  "optionsSource": "countries"
+                },
+                {
+                  "id": "temporary-work-other-family-contact-phone",
+                  "answerKey": "contact_phone",
+                  "label": "Phone Number",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Phone number",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Phone Number",
+                    "originalPlaceholder": "Phone number"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-line-1",
+                  "answerKey": "address_line_1",
+                  "label": "Address Line 1",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Street address",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Address Line 1",
+                    "originalPlaceholder": "Street address"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-line-2",
+                  "answerKey": "address_line_2",
+                  "label": "Address Line 2",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Apartment, unit, etc.",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Address Line 2",
+                    "originalPlaceholder": "Apartment, unit, etc."
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-suburb",
+                  "answerKey": "address_suburb",
+                  "label": "Suburb / City",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Suburb or city",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Suburb / City",
+                    "originalPlaceholder": "Suburb or city"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-state",
+                  "answerKey": "address_state",
+                  "label": "State / Province",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "State or province",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "State / Province",
+                    "originalPlaceholder": "State or province"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-postcode",
+                  "answerKey": "address_postcode",
+                  "label": "Postcode",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Postcode",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Postcode",
+                    "originalPlaceholder": "Postcode"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-address-country",
+                  "answerKey": "address_country",
+                  "label": "Country",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Country",
+                  "metadata": {
+                    "group": "Address and Phone",
+                    "originalLabel": "Country",
+                    "originalPlaceholder": "Country"
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-other-names",
+                  "answerKey": "other_names",
+                  "label": "Other Names / Spellings",
+                  "type": "repeater",
+                  "required": false,
+                  "metadata": {
+                    "group": "Other Names / Spellings",
+                    "originalLabel": "Other Names / Spellings",
+                    "collection": "array",
+                    "fields": [
+                      {
+                        "id": "temporary-work-other-family-other-name-family-name",
+                        "answerKey": "other_name_family_name",
+                        "label": "Family Name",
+                        "type": "text",
+                        "required": false,
+                        "placeholder": "Family name",
+                        "metadata": {
+                          "originalLabel": "Family Name",
+                          "originalPlaceholder": "Family name"
+                        }
+                      },
+                      {
+                        "id": "temporary-work-other-family-other-name-given-names",
+                        "answerKey": "other_name_given_names",
+                        "label": "Given Names",
+                        "type": "text",
+                        "required": false,
+                        "placeholder": "Given names",
+                        "metadata": {
+                          "originalLabel": "Given Names",
+                          "originalPlaceholder": "Given names"
+                        }
+                      },
+                      {
+                        "id": "temporary-work-other-family-other-name-type",
+                        "answerKey": "other_name_type",
+                        "label": "Type",
+                        "type": "select",
+                        "required": false,
+                        "options": [
+                          {
+                            "value": "alias",
+                            "label": "Alias"
+                          },
+                          {
+                            "value": "maiden_name",
+                            "label": "Maiden Name"
+                          },
+                          {
+                            "value": "name_at_birth",
+                            "label": "Name at Birth"
+                          },
+                          {
+                            "value": "other_spelling",
+                            "label": "Other Spelling"
+                          }
+                        ],
+                        "placeholder": "Type",
+                        "metadata": {
+                          "originalLabel": "Type",
+                          "originalOptions": [
+                            {
+                              "value": "alias",
+                              "label": "Alias"
+                            },
+                            {
+                              "value": "maiden_name",
+                              "label": "Maiden Name"
+                            },
+                            {
+                              "value": "name_at_birth",
+                              "label": "Name at Birth"
+                            },
+                            {
+                              "value": "other_spelling",
+                              "label": "Other Spelling"
+                            }
+                          ],
+                          "originalPlaceholder": "Type"
+                        }
+                      }
+                    ],
+                    "presentation": {
+                      "addLabel": "Add Other Name",
+                      "emptyMessage": "No other names added",
+                      "addDialogTitle": "Add Other Name",
+                      "editDialogTitle": "Edit Other Name",
+                      "columns": [
+                        {
+                          "key": "other_name_family_name",
+                          "label": "Family Name"
+                        },
+                        {
+                          "key": "other_name_given_names",
+                          "label": "Given Names"
+                        },
+                        {
+                          "key": "other_name_type",
+                          "label": "Type"
+                        }
+                      ],
+                      "actions": {
+                        "edit": "Edit",
+                        "delete": "Remove",
+                        "cancel": "Cancel",
+                        "confirm": "Save Name",
+                        "actionsHeading": "Actions"
+                      }
+                    },
+                    "originalPresentation": {
+                      "addLabel": "Add Other Name",
+                      "emptyMessage": "No other names added",
+                      "addDialogTitle": "Add Other Name",
+                      "editDialogTitle": "Edit Other Name",
+                      "columns": [
+                        {
+                          "key": "other_name_family_name",
+                          "label": "Family Name"
+                        },
+                        {
+                          "key": "other_name_given_names",
+                          "label": "Given Names"
+                        },
+                        {
+                          "key": "other_name_type",
+                          "label": "Type"
+                        }
+                      ],
+                      "actions": {
+                        "edit": "Edit",
+                        "delete": "Remove",
+                        "cancel": "Cancel",
+                        "confirm": "Save Name",
+                        "actionsHeading": "Actions"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-citizenship-has-other",
+                  "answerKey": "citizenship_has_other",
+                  "label": "Does this person hold citizenship of any other country?",
+                  "type": "yesNo",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Citizenship",
+                    "originalLabel": "Does this person hold citizenship of any other country?",
+                    "originalOptions": [
+                      {
+                        "value": "yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "no",
+                        "label": "No"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "temporary-work-other-family-citizenship-countries",
+                  "answerKey": "citizenship_countries",
+                  "label": "Countries (comma-separated)",
+                  "type": "select",
+                  "required": false,
+                  "placeholder": "e.g. India, United Kingdom",
+                  "visibleIf": [
+                    {
+                      "field": "citizenship_has_other",
+                      "op": "equals",
+                      "value": "yes"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Citizenship",
+                    "originalLabel": "Countries (comma-separated)",
+                    "originalPlaceholder": "e.g. India, United Kingdom"
+                  },
+                  "optionsSource": "countries"
+                },
+                {
+                  "id": "temporary-work-other-family-requires-health-examination",
+                  "answerKey": "requires_health_examination",
+                  "label": "Does this person require a health examination?",
+                  "type": "yesNo",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "Health",
+                    "originalLabel": "Does this person require a health examination?",
+                    "originalOptions": [
+                      {
+                        "value": "yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "no",
+                        "label": "No"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "presentation": {
+                "addLabel": "Add Other Family Member",
+                "emptyMessage": "No other family members added",
+                "addDialogTitle": "Add Other Family Member",
+                "editDialogTitle": "Edit Other Family Member",
+                "dialogSubtitle": "Add the family member's details below.",
+                "columns": [
+                  {
+                    "key": "passport_given_names",
+                    "label": "Name"
+                  },
+                  {
+                    "key": "relationship",
+                    "label": "Relationship"
+                  },
+                  {
+                    "key": "place_of_birth_country",
+                    "label": "Country of Birth"
+                  }
+                ],
+                "sections": [
+                  {
+                    "heading": "Relationship",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Passport Details",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Identity Documents",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Place of Birth",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Address and Phone",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Other Names / Spellings",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Citizenship",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Health",
+                    "description": ""
+                  }
+                ],
+                "actions": {
+                  "edit": "Save Changes",
+                  "delete": "Remove",
+                  "cancel": "Cancel",
+                  "confirm": "Add Member",
+                  "actionsHeading": "Actions"
+                }
+              },
+              "originalPresentation": {
+                "addLabel": "Add Other Family Member",
+                "emptyMessage": "No other family members added",
+                "addDialogTitle": "Add Other Family Member",
+                "editDialogTitle": "Edit Other Family Member",
+                "dialogSubtitle": "Add the family member's details below.",
+                "columns": [
+                  {
+                    "key": "passport_given_names",
+                    "label": "Name"
+                  },
+                  {
+                    "key": "relationship",
+                    "label": "Relationship"
+                  },
+                  {
+                    "key": "place_of_birth_country",
+                    "label": "Country of Birth"
+                  }
+                ],
+                "sections": [
+                  {
+                    "heading": "Relationship",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Passport Details",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Identity Documents",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Place of Birth",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Address and Phone",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Other Names / Spellings",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Citizenship",
+                    "description": ""
+                  },
+                  {
+                    "heading": "Health",
+                    "description": ""
+                  }
+                ],
+                "actions": {
+                  "edit": "Save Changes",
+                  "delete": "Remove",
+                  "cancel": "Cancel",
+                  "confirm": "Add Member",
+                  "actionsHeading": "Actions"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "temporary-work-main-applicant-skills",
+      "route": "/intake/temporary-work/main-applicant/skills",
+      "sectionKey": "temporary_work_skills",
+      "scope": "profile",
+      "order": 100,
+      "completionKey": "temporary-work/main-applicant/skills",
+      "questions": [
+        {
+          "id": "temporary-work-main-applicant-skills-has_occupational_registration",
+          "answerKey": "has_occupational_registration",
+          "label": "Do you hold any Occupational Registrations, Licences or Professional Memberships?",
+          "type": "yesNo",
+          "required": false,
+          "defaultValue": "no",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "metadata": {
+            "originalLabel": "Do you hold any Occupational Registrations, Licences or Professional Memberships?",
+            "originalOptions": [
+              {
+                "value": "yes",
+                "label": "Yes"
+              },
+              {
+                "value": "no",
+                "label": "No"
+              }
+            ]
+          }
+        },
+        {
+          "id": "temporary-work-main-applicant-skills-registrations",
+          "answerKey": "registrations",
+          "label": "Registrations/Licences",
+          "type": "repeater",
+          "required": false,
+          "visibleIf": [
+            {
+              "field": "has_occupational_registration",
+              "op": "equals",
+              "value": "yes"
+            }
+          ],
+          "metadata": {
+            "fields": [
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-authority",
+                "answerKey": "authority",
+                "label": "Name of Authority granting Licence or Registration or Membership",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "originalLabel": "Name of Authority granting Licence or Registration or Membership"
+                },
+                "validation": {
+                  "requiredMessage": "Name of Authority is required"
+                }
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-title",
+                "answerKey": "title",
+                "label": "Title/Name of Licence or Registration or Membership",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "originalLabel": "Title/Name of Licence or Registration or Membership"
+                },
+                "validation": {
+                  "requiredMessage": "Title/Name of Licence is required"
+                }
+              }
+            ],
+            "originalLabel": "Registrations/Licences",
+            "collection": "array",
+            "originalPresentation": {
+              "addLabel": "Add",
+              "emptyMessage": "No entries added",
+              "addDialogTitle": "Add Entry",
+              "editDialogTitle": "Edit Entry",
+              "columns": [
+                {
+                  "key": "authority",
+                  "label": "Authority"
+                },
+                {
+                  "key": "title",
+                  "label": "Title"
+                },
+                {
+                  "key": "licence_number",
+                  "label": "Licence Number"
+                },
+                {
+                  "key": "issue_date_year",
+                  "label": "Year"
+                },
+                {
+                  "key": "country",
+                  "label": "Country"
+                }
+              ],
+              "actions": {
+                "edit": "Edit",
+                "delete": "Delete",
+                "cancel": "Cancel",
+                "confirm": "Ok",
+                "actionsHeading": "Actions"
+              }
+            },
+            "presentation": {
+              "addLabel": "Add",
+              "emptyMessage": "No entries added",
+              "addDialogTitle": "Add Entry",
+              "editDialogTitle": "Edit Entry",
+              "columns": [
+                {
+                  "key": "authority",
+                  "label": "Authority"
+                },
+                {
+                  "key": "title",
+                  "label": "Title"
+                }
+              ],
+              "actions": {
+                "edit": "Edit",
+                "delete": "Delete",
+                "cancel": "Cancel",
+                "confirm": "Ok",
+                "actionsHeading": "Actions"
+              }
+            },
+            "validation": {
+              "rules": []
+            },
+            "removedAnswerKeys": [
+              "licence_number",
+              "english_requirement",
+              "english_requirement_details",
+              "occupation",
+              "country",
+              "issue_date",
+              "issue_date_day",
+              "issue_date_month",
+              "issue_date_year",
+              "expiry_date",
+              "expiry_date_day",
+              "expiry_date_month",
+              "expiry_date_year"
+            ],
+            "removedQuestions": [
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-licence_number",
+                "answerKey": "licence_number",
+                "label": "Licence/Registration Number",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "originalLabel": "Licence/Registration Number"
+                },
+                "validation": {
+                  "requiredMessage": "Licence/Registration Number is required"
+                }
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-english_requirement",
+                "answerKey": "english_requirement",
+                "label": "Is there an English Language Requirement associated with obtaining this registration/licence?",
+                "type": "yesNo",
+                "required": true,
+                "options": [
+                  {
+                    "value": "yes",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "no",
+                    "label": "No"
+                  }
+                ],
+                "metadata": {
+                  "originalLabel": "Is there an English Language Requirement associated with obtaining this registration/licence?",
+                  "originalOptions": [
+                    {
+                      "value": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "no",
+                      "label": "No"
+                    }
+                  ]
+                },
+                "defaultValue": "no"
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-english_requirement_details",
+                "answerKey": "english_requirement_details",
+                "label": "Enter details of the language requirement",
+                "type": "textarea",
+                "required": false,
+                "visibleIf": [
+                  {
+                    "field": "english_requirement",
+                    "op": "equals",
+                    "value": "yes"
+                  }
+                ],
+                "metadata": {
+                  "originalLabel": "Enter details of the language requirement"
+                },
+                "validation": {
+                  "requiredMessage": "Details are required"
+                }
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-occupation",
+                "answerKey": "occupation",
+                "label": "Occupation",
+                "type": "text",
+                "required": true,
+                "metadata": {
+                  "originalLabel": "Occupation"
+                },
+                "validation": {
+                  "requiredMessage": "Occupation is required"
+                }
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-country",
+                "answerKey": "country",
+                "label": "Country of Licence or Registration or Membership",
+                "type": "select",
+                "required": true,
+                "metadata": {
+                  "originalLabel": "Country of Licence or Registration or Membership"
+                },
+                "validation": {
+                  "requiredMessage": "Country is required"
+                },
+                "optionsSource": "countries",
+                "placeholder": "Choose Country"
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-issue_date",
+                "answerKey": "issue_date",
+                "label": "Issue Date",
+                "type": "dateParts",
+                "required": true,
+                "parts": {
+                  "day": "issue_date_day",
+                  "month": "issue_date_month",
+                  "year": "issue_date_year"
+                },
+                "metadata": {
+                  "originalLabel": "Issue Date",
+                  "fieldGroup": {
+                    "id": "issue_date",
+                    "label": "Issue Date",
+                    "kind": "dateParts",
+                    "order": [
+                      "day",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "dateFormat": {
+                    "day": "padded"
+                  }
+                },
+                "validation": {
+                  "requiredMessage": "Day is required"
+                }
+              },
+              {
+                "id": "temporary-work-main-applicant-skills-registrations-expiry_date",
+                "answerKey": "expiry_date",
+                "label": "Expiry Date (If applicable)",
+                "type": "dateParts",
+                "required": false,
+                "parts": {
+                  "day": "expiry_date_day",
+                  "month": "expiry_date_month",
+                  "year": "expiry_date_year"
+                },
+                "metadata": {
+                  "originalLabel": "Expiry Date (If applicable)",
+                  "fieldGroup": {
+                    "id": "expiry_date",
+                    "label": "Expiry Date (If applicable)",
+                    "kind": "dateParts",
+                    "order": [
+                      "day",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "dateFormat": {
+                    "day": "padded"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "title": "Main Applicant's Skills",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "In this section, provide details about the main applicant's professional registrations and skills assessments."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "builtInPageId": "temporary-work-main-applicant-skills",
+        "storagePath": "temporary_work_skills",
+        "profileSection": "skills",
+        "originalTitle": "Main Applicant's Skills",
+        "titleIncludesPerson": false,
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "In this section, provide details about the main applicant's professional registrations and skills assessments."
+          }
+        ],
+        "profileRole": "main_applicant",
+        "titleTemplate": "Main Applicant's Skills",
+        "originalDisplayTitle": "Main Applicant's Skills",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "has_skills_assessment",
+          "assessments"
+        ],
+        "removedQuestions": [
+          {
+            "id": "temporary-work-main-applicant-skills-has_skills_assessment",
+            "answerKey": "has_skills_assessment",
+            "label": "Have you applied for a Skills Assessment from an Australian Skills Assessing body?",
+            "type": "yesNo",
+            "required": false,
+            "defaultValue": "no",
+            "options": [
+              {
+                "value": "yes",
+                "label": "Yes"
+              },
+              {
+                "value": "no",
+                "label": "No"
+              }
+            ],
+            "metadata": {
+              "originalLabel": "Have you applied for a Skills Assessment from an Australian Skills Assessing body?",
+              "originalOptions": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          },
+          {
+            "id": "temporary-work-main-applicant-skills-assessments",
+            "answerKey": "assessments",
+            "label": "Skills Assessments",
+            "type": "repeater",
+            "required": false,
+            "visibleIf": [
+              {
+                "field": "has_skills_assessment",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "fields": [
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-assessing_authority",
+                  "answerKey": "assessing_authority",
+                  "label": "Name of Skills Assessing Authority",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "Name of Skills Assessing Authority",
+                    "group": "Skills Assessment"
+                  },
+                  "validation": {
+                    "requiredMessage": "Name of Skills Assessing Authority is required"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-assessment_type",
+                  "answerKey": "assessment_type",
+                  "label": "Type of Skills Assessment",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Full Skills Assessment",
+                      "label": "Full Skills Assessment"
+                    },
+                    {
+                      "value": "Provisional Skills Assessment",
+                      "label": "Provisional Skills Assessment"
+                    },
+                    {
+                      "value": "Job Ready Program",
+                      "label": "Job Ready Program"
+                    },
+                    {
+                      "value": "Points Test Advice",
+                      "label": "Points Test Advice"
+                    },
+                    {
+                      "value": "Other",
+                      "label": "Other"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Type of Skills Assessment",
+                    "originalOptions": [
+                      {
+                        "value": "Full Skills Assessment",
+                        "label": "Full Skills Assessment"
+                      },
+                      {
+                        "value": "Provisional Skills Assessment",
+                        "label": "Provisional Skills Assessment"
+                      },
+                      {
+                        "value": "Job Ready Program",
+                        "label": "Job Ready Program"
+                      },
+                      {
+                        "value": "Points Test Advice",
+                        "label": "Points Test Advice"
+                      },
+                      {
+                        "value": "Other",
+                        "label": "Other"
+                      }
+                    ],
+                    "group": "Skills Assessment"
+                  },
+                  "validation": {
+                    "requiredMessage": "Type of Skills Assessment is required"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-anzsco_code",
+                  "answerKey": "anzsco_code",
+                  "label": "ANZSCO Code",
+                  "type": "text",
+                  "required": true,
+                  "metadata": {
+                    "originalLabel": "ANZSCO Code",
+                    "group": "Skills Assessment"
+                  },
+                  "validation": {
+                    "requiredMessage": "ANZSCO Code is required"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-lodgement_date",
+                  "answerKey": "lodgement_date",
+                  "label": "Logement Date",
+                  "type": "dateParts",
+                  "required": true,
+                  "parts": {
+                    "day": "lodgement_date_day",
+                    "month": "lodgement_date_month",
+                    "year": "lodgement_date_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Logement Date",
+                    "fieldGroup": {
+                      "id": "lodgement_date",
+                      "label": "Logement Date",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    },
+                    "group": "Skills Assessment",
+                    "dateFormat": {
+                      "day": "padded"
+                    }
+                  },
+                  "validation": {
+                    "requiredMessage": "Day is required"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-receipt_number",
+                  "answerKey": "receipt_number",
+                  "label": "Receipt Number",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Receipt Number",
+                    "group": "Skills Assessment"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-outcome",
+                  "answerKey": "outcome",
+                  "label": "Outcome",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Positive",
+                      "label": "Positive"
+                    },
+                    {
+                      "value": "Negative",
+                      "label": "Negative"
+                    },
+                    {
+                      "value": "Unexpected",
+                      "label": "Unexpected"
+                    },
+                    {
+                      "value": "Pending",
+                      "label": "Pending"
+                    },
+                    {
+                      "value": "Other",
+                      "label": "Other"
+                    }
+                  ],
+                  "metadata": {
+                    "originalLabel": "Outcome",
+                    "originalOptions": [
+                      {
+                        "value": "Positive",
+                        "label": "Positive"
+                      },
+                      {
+                        "value": "Negative",
+                        "label": "Negative"
+                      },
+                      {
+                        "value": "Unexpected",
+                        "label": "Unexpected"
+                      },
+                      {
+                        "value": "Pending",
+                        "label": "Pending"
+                      },
+                      {
+                        "value": "Other",
+                        "label": "Other"
+                      }
+                    ],
+                    "group": "Assessment Outcome"
+                  },
+                  "validation": {
+                    "requiredMessage": "Outcome is required"
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-outcome_date",
+                  "answerKey": "outcome_date",
+                  "label": "Outcome Date",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "outcome_date_day",
+                    "month": "outcome_date_month",
+                    "year": "outcome_date_year"
+                  },
+                  "metadata": {
+                    "originalLabel": "Outcome Date",
+                    "fieldGroup": {
+                      "id": "outcome_date",
+                      "label": "Outcome Date",
+                      "kind": "dateParts",
+                      "order": [
+                        "day",
+                        "month",
+                        "year"
+                      ]
+                    },
+                    "group": "Assessment Outcome",
+                    "dateFormat": {
+                      "day": "padded"
+                    }
+                  }
+                },
+                {
+                  "id": "temporary-work-main-applicant-skills-assessments-outcome_reference_number",
+                  "answerKey": "outcome_reference_number",
+                  "label": "Outcome Reference Number",
+                  "type": "text",
+                  "required": false,
+                  "metadata": {
+                    "originalLabel": "Outcome Reference Number",
+                    "group": "Assessment Outcome"
+                  }
+                }
+              ],
+              "originalLabel": "Skills Assessments",
+              "collection": "array",
+              "originalPresentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "dialogSubtitle": "Enter details of the Skill Assessment you have applied for",
+                "columns": [
+                  {
+                    "key": "assessing_authority",
+                    "label": "Authority"
+                  },
+                  {
+                    "key": "assessment_type",
+                    "label": "Type"
+                  },
+                  {
+                    "key": "anzsco_code",
+                    "label": "ANZSCO"
+                  },
+                  {
+                    "key": "outcome",
+                    "label": "Outcome"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                },
+                "sections": [
+                  {
+                    "heading": "Skills Assessment",
+                    "description": "Enter details of the Skill Assessment you have applied for"
+                  },
+                  {
+                    "heading": "Assessment Outcome",
+                    "description": "Enter details on the outcome of the Skills Assessment"
+                  }
+                ]
+              },
+              "presentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "dialogSubtitle": "Enter details of the Skill Assessment you have applied for",
+                "columns": [
+                  {
+                    "key": "assessing_authority",
+                    "label": "Authority"
+                  },
+                  {
+                    "key": "assessment_type",
+                    "label": "Type"
+                  },
+                  {
+                    "key": "anzsco_code",
+                    "label": "ANZSCO"
+                  },
+                  {
+                    "key": "outcome",
+                    "label": "Outcome"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                },
+                "sections": [
+                  {
+                    "heading": "Skills Assessment",
+                    "description": "Enter details of the Skill Assessment you have applied for"
+                  },
+                  {
+                    "heading": "Assessment Outcome",
+                    "description": "Enter details on the outcome of the Skills Assessment"
+                  }
+                ]
+              },
+              "validation": {
+                "rules": [
+                  {
+                    "id": "datePartsRequiredUnlessValue",
+                    "field": "outcome_date_day",
+                    "config": {
+                      "field": "outcome",
+                      "values": [
+                        "Pending"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "navigation": {
+    "mode": "definition",
+    "groups": [
+      "main-applicant",
+      "non-migrating"
+    ]
+  },
+  "visaContext": "186"
+}

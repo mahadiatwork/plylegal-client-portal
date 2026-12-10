@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -116,7 +116,7 @@ function EmploymentHistoryDialog({ editingRow, onSave, onCancel, cancelLabel = "
   };
 
   return (
-    <form
+    <QuestionnaireForm
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -272,7 +272,7 @@ function EmploymentHistoryDialog({ editingRow, onSave, onCancel, cancelLabel = "
           {confirmLabel}
         </Button>
       </DialogFooter>
-    </form>
+    </QuestionnaireForm>
   );
 }
 
@@ -418,7 +418,7 @@ export default function MainApplicantEmploymentPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
           <div className="space-y-8">
             {/* Q1: Are you currently Employed in a paid position? */}
             <div>
@@ -606,7 +606,7 @@ export default function MainApplicantEmploymentPage() {
             nextLabel="Continue"
             loading={isSaving}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState, useEffect } from "react";
@@ -472,7 +472,7 @@ export default function LanguagePage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)}>
           <div className="space-y-8">
             {/* Q1: Is the English language your main language? */}
             <div>
@@ -642,7 +642,7 @@ export default function LanguagePage() {
             nextLabel="Continue"
             loading={draftSnap.isSaving}
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

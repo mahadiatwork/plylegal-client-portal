@@ -1,0 +1,735 @@
+{
+  "id": "built-in-partner",
+  "visaType": "partner",
+  "visaContexts": [],
+  "title": "Partner Visa Questionnaire (Subclasses 820/801/309/100)",
+  "version": "1.0.0",
+  "status": "active",
+  "schemaVersion": 1,
+  "revision": 2,
+  "pages": [
+    {
+      "id": "partner-main-applicant-details",
+      "route": "/intake/partner/main-applicant/details",
+      "sectionKey": "partner_main_applicant_details",
+      "scope": "profile",
+      "order": 40,
+      "completionKey": "partner/main-applicant/details",
+      "questions": [
+        {
+          "id": "partner-main-applicant-details-family_name",
+          "answerKey": "family_name",
+          "label": "Family Name",
+          "type": "text",
+          "required": false,
+          "metadata": {
+            "group": "Personal Information",
+            "originalLabel": "Family Name"
+          }
+        },
+        {
+          "id": "partner-main-applicant-details-city_of_birth",
+          "answerKey": "city_of_birth",
+          "label": "City or Town of Birth",
+          "type": "text",
+          "required": true,
+          "metadata": {
+            "group": "Birthplace Information",
+            "originalLabel": "City or Town of Birth"
+          }
+        }
+      ],
+      "title": "Details",
+      "introBlocks": [
+        {
+          "type": "paragraph",
+          "text": "In the Main Applicant section, please provide details about the person who is intending to be the primary applicant."
+        }
+      ],
+      "metadata": {
+        "renderer": "legacy",
+        "builtInPageId": "partner-main-applicant-details",
+        "storagePath": "mainApplicant.details",
+        "profileSection": "details",
+        "originalTitle": "Details",
+        "titleIncludesPerson": true,
+        "originalIntroBlocks": [
+          {
+            "type": "paragraph",
+            "text": "In the Main Applicant section, please provide details about the person who is intending to be the primary applicant."
+          }
+        ],
+        "profileRole": "main_applicant",
+        "titleTemplate": "Details — {profileName}",
+        "hiddenAnswerKeys": [
+          "prefix",
+          "is_main_applicant",
+          "completing_family_name",
+          "completing_given_names",
+          "completing_preferred_names",
+          "completing_gender",
+          "completing_birth_day",
+          "completing_birth_month",
+          "completing_birth_year",
+          "preferred_names"
+        ],
+        "originalDisplayTitle": "Details",
+        "legacyCatalogVersion": 7,
+        "removedAnswerKeys": [
+          "given_names",
+          "gender",
+          "birth",
+          "birth_day",
+          "birth_month",
+          "birth_year",
+          "marital_status",
+          "marital_status_date",
+          "marital_status_date_day",
+          "marital_status_date_month",
+          "marital_status_date_year",
+          "country_of_birth",
+          "state_of_birth",
+          "citizenship_of_passport_country",
+          "citizenship_other_than_birth",
+          "citizenships"
+        ],
+        "removedQuestions": [
+          {
+            "id": "partner-main-applicant-details-given_names",
+            "answerKey": "given_names",
+            "label": "Given Names",
+            "type": "text",
+            "required": false,
+            "metadata": {
+              "group": "Personal Information",
+              "originalLabel": "Given Names"
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-gender",
+            "answerKey": "gender",
+            "label": "Gender",
+            "type": "radio",
+            "required": false,
+            "options": [
+              {
+                "value": "Male",
+                "label": "Male"
+              },
+              {
+                "value": "Female",
+                "label": "Female"
+              },
+              {
+                "value": "Other",
+                "label": "Other"
+              }
+            ],
+            "metadata": {
+              "group": "Personal Information",
+              "originalLabel": "Gender",
+              "originalOptions": [
+                {
+                  "value": "Male",
+                  "label": "Male"
+                },
+                {
+                  "value": "Female",
+                  "label": "Female"
+                },
+                {
+                  "value": "Other",
+                  "label": "Other"
+                }
+              ]
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-birth",
+            "answerKey": "birth",
+            "label": "Date of Birth - Day",
+            "type": "dateParts",
+            "required": false,
+            "monthOptions": [
+              {
+                "value": "1",
+                "label": "January"
+              },
+              {
+                "value": "2",
+                "label": "February"
+              },
+              {
+                "value": "3",
+                "label": "March"
+              },
+              {
+                "value": "4",
+                "label": "April"
+              },
+              {
+                "value": "5",
+                "label": "May"
+              },
+              {
+                "value": "6",
+                "label": "June"
+              },
+              {
+                "value": "7",
+                "label": "July"
+              },
+              {
+                "value": "8",
+                "label": "August"
+              },
+              {
+                "value": "9",
+                "label": "September"
+              },
+              {
+                "value": "10",
+                "label": "October"
+              },
+              {
+                "value": "11",
+                "label": "November"
+              },
+              {
+                "value": "12",
+                "label": "December"
+              }
+            ],
+            "parts": {
+              "day": "birth_day",
+              "month": "birth_month",
+              "year": "birth_year"
+            },
+            "metadata": {
+              "group": "Personal Information",
+              "originalLabel": "Date of Birth - Day",
+              "partLabels": {
+                "day": "Date of Birth - Day",
+                "month": "Month",
+                "year": "Year"
+              },
+              "hideDateHeading": true
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-marital_status",
+            "answerKey": "marital_status",
+            "label": "What is your marital status?",
+            "type": "select",
+            "required": false,
+            "options": [
+              {
+                "value": "Never Married",
+                "label": "Never Married"
+              },
+              {
+                "value": "Married",
+                "label": "Married"
+              },
+              {
+                "value": "De Facto Relationship",
+                "label": "De Facto Relationship"
+              },
+              {
+                "value": "Divorced",
+                "label": "Divorced"
+              },
+              {
+                "value": "Widowed",
+                "label": "Widowed"
+              },
+              {
+                "value": "Separated",
+                "label": "Separated"
+              }
+            ],
+            "metadata": {
+              "group": "Personal Information",
+              "originalLabel": "What is your marital status?",
+              "originalOptions": [
+                {
+                  "value": "Never Married",
+                  "label": "Never Married"
+                },
+                {
+                  "value": "Married",
+                  "label": "Married"
+                },
+                {
+                  "value": "De Facto Relationship",
+                  "label": "De Facto Relationship"
+                },
+                {
+                  "value": "Divorced",
+                  "label": "Divorced"
+                },
+                {
+                  "value": "Widowed",
+                  "label": "Widowed"
+                },
+                {
+                  "value": "Separated",
+                  "label": "Separated"
+                }
+              ]
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-marital_status_date",
+            "answerKey": "marital_status_date",
+            "label": "Date of Marriage",
+            "type": "dateParts",
+            "required": true,
+            "monthOptions": [
+              {
+                "value": "1",
+                "label": "January"
+              },
+              {
+                "value": "2",
+                "label": "February"
+              },
+              {
+                "value": "3",
+                "label": "March"
+              },
+              {
+                "value": "4",
+                "label": "April"
+              },
+              {
+                "value": "5",
+                "label": "May"
+              },
+              {
+                "value": "6",
+                "label": "June"
+              },
+              {
+                "value": "7",
+                "label": "July"
+              },
+              {
+                "value": "8",
+                "label": "August"
+              },
+              {
+                "value": "9",
+                "label": "September"
+              },
+              {
+                "value": "10",
+                "label": "October"
+              },
+              {
+                "value": "11",
+                "label": "November"
+              },
+              {
+                "value": "12",
+                "label": "December"
+              }
+            ],
+            "visibleIf": [
+              {
+                "field": "marital_status",
+                "op": "in",
+                "value": [
+                  "Married",
+                  "De Facto Relationship",
+                  "Divorced",
+                  "Widowed",
+                  "Separated"
+                ]
+              }
+            ],
+            "parts": {
+              "day": "marital_status_date_day",
+              "month": "marital_status_date_month",
+              "year": "marital_status_date_year"
+            },
+            "metadata": {
+              "group": "Personal Information",
+              "originalLabel": "Date of Marriage",
+              "labelByValue": {
+                "field": "marital_status",
+                "labels": {
+                  "Married": "Date of Marriage",
+                  "De Facto Relationship": "Date De Facto Relationship Began",
+                  "Divorced": "Date of Divorce",
+                  "Widowed": "Date of Death of Spouse",
+                  "Separated": "Date of Separation"
+                }
+              }
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-country_of_birth",
+            "answerKey": "country_of_birth",
+            "label": "Country of Birth",
+            "type": "select",
+            "placeholder": "Choose Country",
+            "required": true,
+            "optionsSource": "countries",
+            "metadata": {
+              "group": "Birthplace Information",
+              "originalLabel": "Country of Birth",
+              "originalPlaceholder": "Choose Country",
+              "clientControl": "text"
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-state_of_birth",
+            "answerKey": "state_of_birth",
+            "label": "State or Province of Birth",
+            "type": "text",
+            "required": true,
+            "metadata": {
+              "group": "Birthplace Information",
+              "originalLabel": "State or Province of Birth"
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-citizenship_of_passport_country",
+            "answerKey": "citizenship_of_passport_country",
+            "label": "Is this applicant a citizen of their country of passport?",
+            "type": "yesNo",
+            "required": false,
+            "metadata": {
+              "group": "Citizenships",
+              "originalLabel": "Is this applicant a citizen of their country of passport?"
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-citizenship_other_than_birth",
+            "answerKey": "citizenship_other_than_birth",
+            "label": "Is this applicant a citizen of any other country?",
+            "type": "yesNo",
+            "required": false,
+            "metadata": {
+              "group": "Citizenships",
+              "originalLabel": "Is this applicant a citizen of any other country?"
+            }
+          },
+          {
+            "id": "partner-main-applicant-details-citizenships",
+            "answerKey": "citizenships",
+            "label": "Other citizenships",
+            "type": "repeater",
+            "description": "Enter details of each other citizenship held by this applicant.",
+            "required": true,
+            "visibleIf": [
+              {
+                "field": "citizenship_other_than_birth",
+                "op": "equals",
+                "value": "yes"
+              }
+            ],
+            "metadata": {
+              "group": "Citizenships",
+              "originalLabel": "Other citizenships",
+              "originalDescription": "Enter details of each other citizenship held by this applicant.",
+              "fields": [
+                {
+                  "id": "partner-main-applicant-details-citizenships-country",
+                  "answerKey": "country",
+                  "label": "Country of Citizenship",
+                  "type": "select",
+                  "required": true,
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "Country of Citizenship"
+                  },
+                  "optionsSource": "countries",
+                  "placeholder": "Choose Country"
+                },
+                {
+                  "id": "partner-main-applicant-details-citizenships-how_obtained",
+                  "answerKey": "how_obtained",
+                  "label": "How was this Citizenship obtained?",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Birth",
+                      "label": "Birth"
+                    },
+                    {
+                      "value": "Descent",
+                      "label": "Descent"
+                    },
+                    {
+                      "value": "Naturalisation",
+                      "label": "Naturalisation"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "How was this Citizenship obtained?",
+                    "originalOptions": [
+                      {
+                        "value": "Birth",
+                        "label": "Birth"
+                      },
+                      {
+                        "value": "Descent",
+                        "label": "Descent"
+                      },
+                      {
+                        "value": "Naturalisation",
+                        "label": "Naturalisation"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "partner-main-applicant-details-citizenships-date_obtained",
+                  "answerKey": "date_obtained",
+                  "label": "Date Obtained",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "date_obtained_day",
+                    "month": "date_obtained_month",
+                    "year": "date_obtained_year"
+                  },
+                  "monthOptions": [
+                    {
+                      "value": "1",
+                      "label": "January"
+                    },
+                    {
+                      "value": "2",
+                      "label": "February"
+                    },
+                    {
+                      "value": "3",
+                      "label": "March"
+                    },
+                    {
+                      "value": "4",
+                      "label": "April"
+                    },
+                    {
+                      "value": "5",
+                      "label": "May"
+                    },
+                    {
+                      "value": "6",
+                      "label": "June"
+                    },
+                    {
+                      "value": "7",
+                      "label": "July"
+                    },
+                    {
+                      "value": "8",
+                      "label": "August"
+                    },
+                    {
+                      "value": "9",
+                      "label": "September"
+                    },
+                    {
+                      "value": "10",
+                      "label": "October"
+                    },
+                    {
+                      "value": "11",
+                      "label": "November"
+                    },
+                    {
+                      "value": "12",
+                      "label": "December"
+                    }
+                  ],
+                  "description": "Optional but recommended",
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "Date Obtained",
+                    "originalDescription": "Optional but recommended"
+                  }
+                },
+                {
+                  "id": "partner-main-applicant-details-citizenships-still_citizen",
+                  "answerKey": "still_citizen",
+                  "label": "Are you still a citizen of this country?",
+                  "type": "yesNo",
+                  "required": false,
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "Are you still a citizen of this country?"
+                  }
+                },
+                {
+                  "id": "partner-main-applicant-details-citizenships-date_ceased",
+                  "answerKey": "date_ceased",
+                  "label": "Date ceased",
+                  "type": "dateParts",
+                  "required": false,
+                  "parts": {
+                    "day": "date_ceased_day",
+                    "month": "date_ceased_month",
+                    "year": "date_ceased_year"
+                  },
+                  "monthOptions": [
+                    {
+                      "value": "1",
+                      "label": "January"
+                    },
+                    {
+                      "value": "2",
+                      "label": "February"
+                    },
+                    {
+                      "value": "3",
+                      "label": "March"
+                    },
+                    {
+                      "value": "4",
+                      "label": "April"
+                    },
+                    {
+                      "value": "5",
+                      "label": "May"
+                    },
+                    {
+                      "value": "6",
+                      "label": "June"
+                    },
+                    {
+                      "value": "7",
+                      "label": "July"
+                    },
+                    {
+                      "value": "8",
+                      "label": "August"
+                    },
+                    {
+                      "value": "9",
+                      "label": "September"
+                    },
+                    {
+                      "value": "10",
+                      "label": "October"
+                    },
+                    {
+                      "value": "11",
+                      "label": "November"
+                    },
+                    {
+                      "value": "12",
+                      "label": "December"
+                    }
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "still_citizen",
+                      "op": "equals",
+                      "value": "no"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "Date ceased"
+                  }
+                },
+                {
+                  "id": "partner-main-applicant-details-citizenships-reason_ceased",
+                  "answerKey": "reason_ceased",
+                  "label": "Reason",
+                  "type": "textarea",
+                  "required": false,
+                  "visibleIf": [
+                    {
+                      "field": "still_citizen",
+                      "op": "equals",
+                      "value": "no"
+                    }
+                  ],
+                  "metadata": {
+                    "group": "",
+                    "originalLabel": "Reason"
+                  }
+                }
+              ],
+              "originalPresentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "country",
+                    "label": "Country of Citizenship"
+                  },
+                  {
+                    "key": "how_obtained",
+                    "label": "How was this Citizenship obtained?"
+                  },
+                  {
+                    "key": "still_citizen",
+                    "label": "Are you still a citizen of this country?"
+                  },
+                  {
+                    "key": "reason_ceased",
+                    "label": "Reason"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              },
+              "presentation": {
+                "addLabel": "Add",
+                "emptyMessage": "No entries added",
+                "addDialogTitle": "Add Entry",
+                "editDialogTitle": "Edit Entry",
+                "columns": [
+                  {
+                    "key": "country",
+                    "label": "Country of Citizenship"
+                  },
+                  {
+                    "key": "how_obtained",
+                    "label": "How was this Citizenship obtained?"
+                  },
+                  {
+                    "key": "still_citizen",
+                    "label": "Are you still a citizen of this country?"
+                  },
+                  {
+                    "key": "reason_ceased",
+                    "label": "Reason"
+                  }
+                ],
+                "actions": {
+                  "edit": "Edit",
+                  "delete": "Delete",
+                  "cancel": "Cancel",
+                  "confirm": "Ok",
+                  "actionsHeading": "Actions"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "navigation": {
+    "mode": "definition",
+    "groups": [
+      "main-applicant"
+    ]
+  }
+}

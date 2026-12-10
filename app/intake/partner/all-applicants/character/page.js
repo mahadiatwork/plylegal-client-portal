@@ -3,7 +3,7 @@ import { TARGET_CHARACTER_QUESTIONS as CHARACTER_QUESTIONS } from "@/lib/allAppl
 import { CharacterInstructions } from "@/components/intake/CharacterInstructions";
 import { APPLICANT_COUNTRIES as COUNTRIES } from "@/lib/allApplicantsParity";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect } from "react";
@@ -1796,7 +1796,7 @@ export default function Page() {
           <CharacterInstructions />
         </CardHeader>
         <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="bg-card border border-border rounded-lg p-6 space-y-6">
             {CHARACTER_QUESTIONS.map((q) => (
               <div key={q.key} className="space-y-3">
@@ -2285,7 +2285,7 @@ export default function Page() {
               loading={draftSnap.isSaving}
             />
           </div>
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );

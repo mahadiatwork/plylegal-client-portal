@@ -3,7 +3,7 @@ import { PersonalDetailsFields } from "@/components/intake/target-visas/Personal
 import { targetPersonalDetailsSchema, targetChildDetailsSchema, normalizeTargetPersonalDetails, mergeTargetPersonalDetails } from "@/lib/targetVisaPersonalDetails";
 
 import { useRouter, usePathname, useSearchParams, useParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, QuestionnaireForm } from "@/components/questionnaire/useQuestionnaireForm";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
 import { useSnapshot } from "valtio";
@@ -148,7 +148,7 @@ export default function ProtectionChildDetailsPage() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <QuestionnaireForm onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           
           <PersonalDetailsFields form={form} countrySelector={false} showPreferredNames={false} />
           <div className="space-y-6">
@@ -191,7 +191,7 @@ export default function ProtectionChildDetailsPage() {
             saveLabel="Save Draft"
             nextLabel="Continue"
           />
-        </form>
+        </QuestionnaireForm>
       </CardContent>
     </Card>
   );
