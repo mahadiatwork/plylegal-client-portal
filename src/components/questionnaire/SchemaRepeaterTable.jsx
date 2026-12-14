@@ -12,6 +12,7 @@ import {
 } from "@/lib/questionnaires/answers";
 import { getQuestionnaireRowDefaults } from "@/lib/questionnaires/repeaters";
 import { formatQuestionnaireColumnValue } from "@/lib/questionnaires/columnFormat";
+import { deriveQuestionnaireRowValues } from "@/lib/questionnaires/savedAddressOptions";
 
 /**
  * Definition-driven equivalent of the hand-written RepeaterTable + popup dialogs used by
@@ -125,8 +126,8 @@ export function SchemaRepeaterTable({ question, form, optionSources, repeaterReg
       <RepeaterTable
         data={rows}
         columns={columns}
-        onAdd={(row) => update([...rows, row])}
-        onEdit={(index, row) => update(rows.map((existing, rowIndex) => (rowIndex === index ? row : existing)))}
+        onAdd={(row) => update([...rows, deriveQuestionnaireRowValues(fields, row, optionSources)])}
+        onEdit={(index, row) => update(rows.map((existing, rowIndex) => (rowIndex === index ? deriveQuestionnaireRowValues(fields, row, optionSources) : existing)))}
         onDelete={(index) => update(rows.filter((_, rowIndex) => rowIndex !== index))}
         DialogComponent={DynamicRowDialog}
         dialogProps={{

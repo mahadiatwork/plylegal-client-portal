@@ -21,6 +21,7 @@ import {
 import { getLocalQuestionnaireDefinition, getQuestionnairePage } from "@/lib/questionnaires";
 import { resolveQuestionnairePagePresentation } from "@/lib/questionnaires/presentation";
 import { getQuestionnairePassportOptions } from "@/lib/questionnaires/passportOptions";
+import { getQuestionnaireSavedAddressOptions } from "@/lib/questionnaires/savedAddressOptions";
 import { getQuestionnaireCountryCodeOptions } from "@/lib/questionnaires/countryCodeOptions";
 import { withQuestionnaireLoadTimeout } from "@/lib/questionnaires/remoteLoading";
 import {
@@ -304,6 +305,7 @@ export function DynamicQuestionnairePage({
     applicants: getApplicantOptions(draftSnap.draft),
     applicantIds: getQuestionnaireApplicantIdOptions(draftSnap.draft, pageDefinition),
     passports: getQuestionnairePassportOptions(draftSnap.draft),
+    savedAddresses: getQuestionnaireSavedAddressOptions(draftSnap.draft),
     countryCodes: getQuestionnaireCountryCodeOptions(),
   }), [draftSnap.draft, pageDefinition]);
 
