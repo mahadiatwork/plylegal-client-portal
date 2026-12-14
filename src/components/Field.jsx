@@ -11,6 +11,9 @@ import { AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuestionnaireCopy, useQuestionnaireRemovalPolicy } from "@/components/questionnaire/QuestionnaireCopyContext";
 
+// A choice that clears the answer (used for "None").
+const CLEAR_OPTION_VALUE = "__clear__";
+
 export function Field(originalProps) {
   const translate = useQuestionnaireCopy("all", originalProps.name);
   const removal = useQuestionnaireRemovalPolicy();
@@ -79,7 +82,7 @@ export function Field(originalProps) {
         )}
         <Select
           value={field.value || ""}
-          onValueChange={field.onChange}
+          onValueChange={(value) => field.onChange(props.clearOption && value === CLEAR_OPTION_VALUE ? "" : value)}
         >
           <SelectTrigger
             id={props.name}
@@ -94,6 +97,7 @@ export function Field(originalProps) {
             <SelectValue placeholder={props.placeholder || "Select..."} />
           </SelectTrigger>
           <SelectContent>
+            {props.clearOption && <SelectItem value={CLEAR_OPTION_VALUE}>{props.clearOption}</SelectItem>}
             {props.options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}

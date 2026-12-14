@@ -559,6 +559,7 @@ export function QuestionField({ answerLayout, contextValues, form, optionSources
         placeholder={question.placeholder}
         required={question.required}
         options={options}
+        clearOption={question.metadata?.clearOption}
       />
     );
   }

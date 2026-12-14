@@ -26,3 +26,14 @@ test("monthDayYear writes the date with the month name, whether the month is a n
   assert.equal(formatQuestionnaireColumnValue({ dob: "1 Jan 1990" }, column), "1 Jan 1990");
   assert.equal(formatQuestionnaireColumnValue({}, column), "");
 });
+
+test("visaDecisionDate shows the cancellation date, else the decision date, else the date granted", () => {
+  const column = { key: "decision_date", format: "visaDecisionDate" };
+  const granted = { date_granted_day: "5", date_granted_month: "3", date_granted_year: "2020" };
+  assert.equal(formatQuestionnaireColumnValue(granted, column), "5 Mar 2020");
+  assert.equal(formatQuestionnaireColumnValue({ ...granted, decision_date_day: "9", decision_date_month: "12", decision_date_year: "2021" }, column), "9 Dec 2021");
+  assert.equal(formatQuestionnaireColumnValue({ ...granted, visa_cancelled: "yes", cancellation_decision_date_day: "1", cancellation_decision_date_month: "6", cancellation_decision_date_year: "2022" }, column), "1 Jun 2022");
+  assert.equal(formatQuestionnaireColumnValue({ visa_cancelled: "no" }, column), "-");
+  assert.equal(formatQuestionnaireColumnValue({ linked_passport: "" }, { key: "linked_passport", format: "dashIfEmpty" }), "-");
+  assert.equal(formatQuestionnaireColumnValue({ linked_passport: "P1 - Jo" }, { key: "linked_passport", format: "dashIfEmpty" }), "P1 - Jo");
+});

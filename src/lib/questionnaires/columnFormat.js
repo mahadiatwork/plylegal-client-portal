@@ -51,6 +51,20 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       // Older rows kept the whole name in one "name" answer.
       return name || row?.name || "";
     }
+    case "visaDecisionDate": {
+      // The date that matters for a visa: when it was cancelled, otherwise decided, otherwise granted ("5 Mar 2020").
+      const short = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const pick = row?.visa_cancelled === "yes" && row?.cancellation_decision_date_day ? "cancellation_decision_date"
+        : row?.decision_date_day ? "decision_date"
+          : row?.date_granted_day ? "date_granted" : "";
+      if (!pick) return "-";
+      const [day, month, year] = ["day", "month", "year"].map((part) => row[`${pick}_${part}`]);
+      if (!day || !month || !year) return "-";
+      const monthName = /^\d+$/.test(String(month)) ? short[Number(month) - 1] || month : String(month).slice(0, 3);
+      return `${day} ${monthName} ${year}`;
+    }
+    case "dashIfEmpty":
+      return value || "-";
     case "monthDayYear":
       return monthDayYear(row, column.key);
     case "yesNoLabel":

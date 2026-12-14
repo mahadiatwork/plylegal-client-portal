@@ -20,6 +20,7 @@ import {
 } from "@/lib/routes";
 import { getLocalQuestionnaireDefinition, getQuestionnairePage } from "@/lib/questionnaires";
 import { resolveQuestionnairePagePresentation } from "@/lib/questionnaires/presentation";
+import { getQuestionnairePassportOptions } from "@/lib/questionnaires/passportOptions";
 import { withQuestionnaireLoadTimeout } from "@/lib/questionnaires/remoteLoading";
 import {
   getQuestionnaireCompletionKey,
@@ -301,6 +302,7 @@ export function DynamicQuestionnairePage({
   const optionSources = useMemo(() => ({
     applicants: getApplicantOptions(draftSnap.draft),
     applicantIds: getQuestionnaireApplicantIdOptions(draftSnap.draft, pageDefinition),
+    passports: getQuestionnairePassportOptions(draftSnap.draft),
   }), [draftSnap.draft, pageDefinition]);
 
   const savePageData = async (data) => {
