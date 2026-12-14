@@ -33,6 +33,28 @@ function displayName(profile, details = {}) {
   ].filter(Boolean).join(" ").trim();
 }
 
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Age in whole years of the profile being filled in, or null when the date of birth is missing or incomplete. */
+export function getQuestionnaireProfileAge(draft = {}, context = {}, today = new Date()) {
+  const profiles = Array.isArray(draft?.profiles) ? draft.profiles : [];
+  const profile = context.profileId
+    ? profiles.find((candidate) => String(candidate.id) === String(context.profileId))
+    : null;
+  if (!profile) return null;
+  const details = draft?.profiles_data?.[String(profile.id)]?.details || {};
+  const pick = (...keys) => keys.map((key) => profile?.[key] ?? details?.[key]).find((value) => value !== undefined && value !== null && String(value).trim() !== "");
+  const day = Number(pick("date_of_birth_day", "birth_day"));
+  const yearValue = Number(pick("date_of_birth_year", "birth_year"));
+  const monthValue = pick("date_of_birth_month", "birth_month");
+  let month = MONTH_NAMES.indexOf(String(monthValue));
+  if (month === -1 && /^\d+$/.test(String(monthValue ?? ""))) month = Number(monthValue) - 1;
+  if (!day || !yearValue || month < 0 || month > 11) return null;
+  let age = today.getFullYear() - yearValue;
+  if (today.getMonth() < month || (today.getMonth() === month && today.getDate() < day)) age -= 1;
+  return age;
+}
+
 function profilePresentation(draft, context = {}) {
   const profiles = Array.isArray(draft?.profiles) ? draft.profiles : [];
   const profile = context.profileId
@@ -119,12 +141,18 @@ export function getQuestionnaireSpousePresentation(draft = {}) {
     : { exists: false, name: "Spouse/Partner" };
 }
 
-function resolveQuestions(questions, spouse, tokens) {
+function resolveQuestions(questions, spouse, tokens, age = null) {
   let changed = false;
   const resolved = [];
 
   (questions || []).forEach((question) => {
     if (question.metadata?.requiresSpouse && !spouse.exists) {
+      changed = true;
+      return;
+    }
+
+    // Only asked about someone known to be under 18 (the old child pages hid it when the age was unknown).
+    if (question.metadata?.requiresUnder18 && !(age !== null && age < 18)) {
       changed = true;
       return;
     }
@@ -142,7 +170,7 @@ function resolveQuestions(questions, spouse, tokens) {
     }
 
     if (Array.isArray(question.followUps)) {
-      const followUps = resolveQuestions(question.followUps, spouse, tokens);
+      const followUps = resolveQuestions(question.followUps, spouse, tokens, age);
       if (followUps !== question.followUps) {
         next = { ...next, followUps };
         changed = true;
@@ -150,7 +178,7 @@ function resolveQuestions(questions, spouse, tokens) {
     }
 
     if (Array.isArray(question.metadata?.fields)) {
-      const fields = resolveQuestions(question.metadata.fields, spouse, tokens);
+      const fields = resolveQuestions(question.metadata.fields, spouse, tokens, age);
       if (fields !== question.metadata.fields) {
         next = { ...next, metadata: { ...next.metadata, fields } };
         changed = true;
@@ -167,7 +195,7 @@ function resolveQuestions(questions, spouse, tokens) {
 export function resolveQuestionnairePagePresentation(page, draft = {}, context = {}) {
   if (!page) return page;
   const tokens = getQuestionnaireNameTokens(draft, context);
-  const questions = resolveQuestions(page.questions || [], getQuestionnaireSpousePresentation(draft), tokens);
+  const questions = resolveQuestions(page.questions || [], getQuestionnaireSpousePresentation(draft), tokens, getQuestionnaireProfileAge(draft, context));
   const title = resolvePageTitle(page, tokens);
   const introBlocks = resolveIntroBlocks(page.introBlocks, tokens);
   return questions === page.questions && title === page.title && introBlocks === page.introBlocks

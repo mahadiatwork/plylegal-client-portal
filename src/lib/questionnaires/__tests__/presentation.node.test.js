@@ -83,3 +83,18 @@ test("the main applicant's name also comes from the details section of applicati
   const partnerDraft = { mainApplicant: { details: { given_names: "Mia", family_name: "Lee" } } };
   assert.equal(getQuestionnaireNameTokens(partnerDraft, {}).mainApplicantName, "Mia Lee");
 });
+
+test("questions marked as under-18 only are shown just for a child known to be under 18", () => {
+  const year = new Date().getFullYear();
+  const make = (birth) => ({ profiles: [{ id: "c1", relationship: "child", ...birth }] });
+  const page = { id: "id", title: "Identity", questions: [
+    { id: "a", type: "text", label: "Always" },
+    { id: "c", type: "yesNo", label: "Custody", metadata: { requiresUnder18: true } },
+  ] };
+  const ids = (draft) => resolveQuestionnairePagePresentation(page, draft, { profileId: "c1" }).questions.map((question) => question.id);
+  assert.deepEqual(ids(make({ date_of_birth_day: "1", date_of_birth_month: "January", date_of_birth_year: String(year - 5) })), ["a", "c"]);
+  assert.deepEqual(ids(make({ birth_day: "1", birth_month: "3", birth_year: String(year - 5) })), ["a", "c"]);
+  assert.deepEqual(ids(make({ date_of_birth_day: "1", date_of_birth_month: "January", date_of_birth_year: String(year - 30) })), ["a"]);
+  assert.deepEqual(ids(make({})), ["a"]);
+  assert.deepEqual(resolveQuestionnairePagePresentation(page, make({}), {}).questions.map((question) => question.id), ["a"]);
+});
