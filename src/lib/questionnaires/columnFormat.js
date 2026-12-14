@@ -78,6 +78,19 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       return [row?.address_line1 ?? row?.address1, row?.address_line2 ?? row?.address2, row?.suburb, row?.state, row?.postcode, row?.country]
         .filter((part) => part !== undefined && part !== null && String(part).trim() !== "")
         .join(", ");
+    case "travelRoute": {
+      // "City, Country -> City, Country" (either side may be missing).
+      const from = [row?.departure_city, row?.departure_country].filter(Boolean).join(", ");
+      const to = [row?.arrival_city, row?.arrival_country].filter(Boolean).join(", ");
+      return from && to ? `${from} \u2192 ${to}` : from || to || "-";
+    }
+    case "slashDate": {
+      // "5/3/2026"; missing parts show "?" and a blank date shows "-".
+      const base = dateBase(column.key);
+      const [day, month, year] = ["day", "month", "year"].map((part) => row?.[`${base}_${part}`]);
+      if (!day && !month && !year) return "-";
+      return `${day || "?"}/${month || "?"}/${year || "?"}`;
+    }
     case "rowNumber":
       // Position in the list (1, 2, 3...), e.g. language preference order.
       return rowIndex >= 0 ? rowIndex + 1 : row?.preference_order ?? "";

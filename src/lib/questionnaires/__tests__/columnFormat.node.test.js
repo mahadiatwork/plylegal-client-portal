@@ -53,3 +53,13 @@ test("row numbers and true/false answers show as the old language table did", ()
   assert.equal(formatQuestionnaireColumnValue({ speak: false }, { key: "speak", format: "yesNoBoolean" }), "No");
   assert.equal(formatQuestionnaireColumnValue({}, { key: "read", format: "yesNoBoolean" }), "No");
 });
+
+test("travel route and slash dates match the old Future Travel table", () => {
+  const row = { departure_city: "Dhaka", departure_country: "Bangladesh", arrival_city: "Sydney", arrival_country: "Australia", departure_date_day: "5", departure_date_month: "3", departure_date_year: "2027" };
+  assert.equal(formatQuestionnaireColumnValue(row, { key: "departure_country", format: "travelRoute" }), "Dhaka, Bangladesh → Sydney, Australia");
+  assert.equal(formatQuestionnaireColumnValue({ arrival_country: "Australia" }, { key: "departure_country", format: "travelRoute" }), "Australia");
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "departure_country", format: "travelRoute" }), "-");
+  assert.equal(formatQuestionnaireColumnValue(row, { key: "departure_date_day", format: "slashDate" }), "5/3/2027");
+  assert.equal(formatQuestionnaireColumnValue({ departure_date_year: "2027" }, { key: "departure_date_day", format: "slashDate" }), "?/?/2027");
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "departure_date_day", format: "slashDate" }), "-");
+});
