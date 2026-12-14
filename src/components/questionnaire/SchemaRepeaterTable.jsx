@@ -29,7 +29,7 @@ function defaultColumns(fields) {
 }
 
 const ROW_KEY = "__row";
-const COLLECTION_RULES = new Set(["minimumRows", "minRowsWhenEquals", "continuousHistoryCoverage", "residenceHistoryCoverage"]);
+const COLLECTION_RULES = new Set(["minimumRows", "minRowsWhenEquals", "rowsMustInclude", "continuousHistoryCoverage", "residenceHistoryCoverage"]);
 
 /** Validate one popup row exactly as page submission validates rows (field + per-row rules). */
 function getRowValidationIssues(question, row) {

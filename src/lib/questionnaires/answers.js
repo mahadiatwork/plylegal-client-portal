@@ -156,7 +156,7 @@ function appendRuleIssue(issues, question, prefix, fieldName, message) {
   });
 }
 
-const COLLECTION_VALIDATION_RULES = new Set(["minimumRows", "minRowsWhenEquals"]);
+const COLLECTION_VALIDATION_RULES = new Set(["minimumRows", "minRowsWhenEquals", "rowsMustInclude"]);
 
 function appendQuestionnaireRuleIssues(question, source, prefix, issues, scope = "all") {
   validationRules(question).filter((rule) =>
@@ -197,6 +197,19 @@ function appendQuestionnaireRuleIssues(question, source, prefix, issues, scope =
     } else if (rule.id === "minimumRows") {
       if (!Array.isArray(value) || value.length < Number(rule.config?.min || 1)) {
         appendRuleIssue(issues, question, prefix, field, message || `Add at least ${rule.config?.min || 1} record`);
+      }
+    } else if (rule.id === "rowsMustInclude") {
+      // The list must contain a row for each listed value, e.g. a Primary and a Secondary school record.
+      // Skipped when the question the rule checks has been removed from the list's popup.
+      const checked = rule.config?.field;
+      const stillAsked = !Array.isArray(question.metadata?.fields)
+        || question.metadata.fields.some((entry) => entry.answerKey === checked);
+      if (stillAsked) {
+        const present = new Set((Array.isArray(value) ? value : []).map((row) => row?.[checked]));
+        const missing = (rule.config?.values || []).filter((entry) => !present.has(entry));
+        if (missing.length) {
+          appendRuleIssue(issues, question, prefix, field, (message || "Add {missing} before continuing.").replace("{missing}", missing.join(" and ")));
+        }
       }
     } else if (rule.id === "minRowsWhenEquals") {
       const required = source?.[rule.config?.field] === rule.config?.value;
