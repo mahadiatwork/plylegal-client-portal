@@ -63,3 +63,9 @@ test("travel route and slash dates match the old Future Travel table", () => {
   assert.equal(formatQuestionnaireColumnValue({ departure_date_year: "2027" }, { key: "departure_date_day", format: "slashDate" }), "?/?/2027");
   assert.equal(formatQuestionnaireColumnValue({}, { key: "departure_date_day", format: "slashDate" }), "-");
 });
+
+test("applicant date of birth is looked up from the applicant list", () => {
+  const optionSources = { applicants: [{ value: "Ann Lee", label: "Ann Lee", dob: "5 March 1990" }] };
+  assert.equal(formatQuestionnaireColumnValue({ applicant_name: "Ann Lee" }, { key: "applicant_name", format: "applicantDob" }, { optionSources }), "5 March 1990");
+  assert.equal(formatQuestionnaireColumnValue({ applicant_name: "Someone Else" }, { key: "applicant_name", format: "applicantDob" }, { optionSources }), "");
+});

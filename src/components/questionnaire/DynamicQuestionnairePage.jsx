@@ -99,6 +99,18 @@ function renderIntroBlock(block, index) {
   return <p key={index}>{block.text}</p>;
 }
 
+const BIRTH_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// "5 March 1990" from a profile's saved birth day / month / year ("" when any part is missing).
+function formatProfileBirthDate(profile) {
+  const day = profile?.birth_day;
+  const rawMonth = profile?.birth_month;
+  const year = profile?.birth_year;
+  if (!day || !rawMonth || !year) return "";
+  const month = /^\d+$/.test(String(rawMonth)) ? BIRTH_MONTH_NAMES[Number(rawMonth) - 1] || rawMonth : rawMonth;
+  return `${Number(day) || day} ${month} ${year}`;
+}
+
 function getApplicantOptions(draft) {
   const profiles = draft?.profiles || [];
   if (profiles.length > 0) {
@@ -107,6 +119,7 @@ function getApplicantOptions(draft) {
       return {
         value: name || "Unnamed Applicant",
         label: name || "Unnamed Applicant",
+        dob: formatProfileBirthDate(profile),
       };
     });
   }

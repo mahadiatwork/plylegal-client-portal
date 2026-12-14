@@ -91,6 +91,11 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       if (!day && !month && !year) return "-";
       return `${day || "?"}/${month || "?"}/${year || "?"}`;
     }
+    case "applicantDob": {
+      // The chosen applicant's date of birth ("5 March 1990"), looked up from the applicant list.
+      const match = (optionSources.applicants || []).find((option) => option.value === row?.applicant_name);
+      return match?.dob || "";
+    }
     case "rowNumber":
       // Position in the list (1, 2, 3...), e.g. language preference order.
       return rowIndex >= 0 ? rowIndex + 1 : row?.preference_order ?? "";
