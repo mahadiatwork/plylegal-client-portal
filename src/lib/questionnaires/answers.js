@@ -3,6 +3,7 @@ import { evaluateVisibleIf } from "./validation.js";
 import { isQuestionnaireDisplayItem } from "./contentItems.js";
 import {
   getContinuousHistoryIssues,
+  getHistoryDate,
   getResidenceApplicants,
   getResidenceCoverageIssues,
   getYearsAgoDate,
@@ -11,6 +12,22 @@ import {
   SPONSOR_CHARACTER_KEYS,
   normalizeSponsorCharacter,
 } from "../partnerQuestionnaireAlignment.js";
+
+/** The main applicant's date of birth from the application (profile list first, then the older details section). */
+export function getQuestionnaireMainApplicantBirthDate(draft = {}, profileId = null) {
+  const profiles = Array.isArray(draft?.profiles) ? draft.profiles : [];
+  const profile = profileId
+    ? profiles.find((candidate) => String(candidate.id) === String(profileId))
+    : profiles.find((candidate) => candidate?.relationship === "main_applicant");
+  const details = profile
+    ? draft?.profiles_data?.[String(profile.id)]?.details || {}
+    : draft?.protection_details || {};
+  return getHistoryDate(
+    details.birth_day || profile?.birth_day,
+    details.birth_month || profile?.birth_month,
+    details.birth_year || profile?.birth_year,
+  );
+}
 
 export const DYNAMIC_QUESTIONNAIRE_COMPLETIONS_KEY = "dynamicQuestionnaireCompletions";
 const QUESTIONNAIRE_MAIN_APPLICANT_ID_KEY = "_questionnaireMainApplicantId";
@@ -315,6 +332,37 @@ export function getQuestionnairePageValidationIssues(page, values = {}, context 
     });
   }
   appendResidenceCoverageRules(page?.questions || []);
+
+  // "No gaps" rule for a list of dated records, counted from the person's birth (default) or from `years` ago.
+  function appendContinuousHistoryRules(questions = []) {
+    questions.forEach((question) => {
+      validationRules(question).filter((rule) => rule.id === "continuousHistoryCoverage").forEach((rule) => {
+        const fieldName = rule.field || question.answerKey;
+        // Skipped when the list no longer asks for its dates.
+        if (Array.isArray(question.metadata?.fields) && !question.metadata.fields.some((entry) => entry.answerKey === "date_from")) return;
+        if ([fieldName, `${fieldName}.date_from`, `${fieldName}.date_from_day`, `${fieldName}.date_to`, `${fieldName}.date_to_day`].some(removal.isRemoved)) return;
+        const label = rule.config?.label || "Employment history";
+        let startDate = null;
+        if (rule.config?.years) {
+          startDate = getYearsAgoDate(Number(rule.config.years));
+        } else {
+          startDate = getQuestionnaireMainApplicantBirthDate(context.draft, context.profileId);
+          if (!startDate) {
+            issues.push({
+              fieldName,
+              message: `Complete the main applicant's date of birth before submitting ${label.toLowerCase()}.`,
+              questionId: question.id,
+            });
+            return;
+          }
+        }
+        const messages = getContinuousHistoryIssues(Array.isArray(values[fieldName]) ? values[fieldName] : [], { startDate, label });
+        if (messages.length) issues.push({ fieldName, message: messages[0], questionId: question.id });
+      });
+      appendContinuousHistoryRules(question.followUps || []);
+    });
+  }
+  appendContinuousHistoryRules(page?.questions || []);
 
   if (page?.metadata?.answerLayout === "applicantLanguages") {
     const applicants = Array.isArray(values.applicants) ? values.applicants : [];
