@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useController, useForm } from "react-hook-form";
+import { useController, useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
 import { RepeaterTable } from "@/components/RepeaterTable";
@@ -50,7 +50,7 @@ function getRowValidationIssues(question, row) {
     .map((issue) => ({ ...issue, fieldName: issue.fieldName.slice(prefix.length) }));
 }
 
-function DynamicRowDialog({ cancelLabel, confirmLabel, editingRow, fields, onCancel, onSave, optionSources, question, repeaterRegistry }) {
+function DynamicRowDialog({ cancelLabel, confirmLabel, editingRow, fields, onCancel, onSave, optionSources, pageValues, question, repeaterRegistry }) {
   const defaultValues = useMemo(
     () => ({ ...getQuestionnaireRowDefaults(fields), ...(editingRow || {}) }),
     [editingRow, fields]
@@ -76,6 +76,7 @@ function DynamicRowDialog({ cancelLabel, confirmLabel, editingRow, fields, onCan
     <>
       <div className="space-y-6 max-h-[70vh] overflow-y-auto px-1" data-testid="dynamic-row-dialog">
         <QuestionRenderer nested
+          contextValues={pageValues}
           form={dialogForm}
           optionSources={optionSources}
           questions={fields}
@@ -98,6 +99,8 @@ function DynamicRowDialog({ cancelLabel, confirmLabel, editingRow, fields, onCan
 export function SchemaRepeaterTable({ question, form, optionSources, repeaterRegistry }) {
   const { field, fieldState } = useController({ control: form.control, name: question.answerKey, defaultValue: [] });
   const rows = Array.isArray(field.value) ? field.value : [];
+  // The page's answers, so choices inside the popup can depend on them.
+  const pageValues = useWatch({ control: form.control });
   const fields = question.metadata?.fields || [];
   const presentation = question.metadata?.presentation || {};
   const columns = (presentation.columns?.length ? presentation.columns : defaultColumns(fields)).map((column) => ({
@@ -130,6 +133,7 @@ export function SchemaRepeaterTable({ question, form, optionSources, repeaterReg
           fields,
           question,
           optionSources,
+          pageValues,
           repeaterRegistry,
           cancelLabel: actions.cancel || "Cancel",
           confirmLabel: actions.confirm || "Ok",

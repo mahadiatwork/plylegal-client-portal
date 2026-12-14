@@ -36,7 +36,7 @@ function getFieldDefaults(question) {
  * metadata.width is "half", so consecutive half-width questions sit side by side
  * (matching the legacy pages' paired fields).
  */
-export function QuestionRenderer({ answerLayout, form, nested = false, optionSources, pageQuestions, questions = [], repeaterRegistry = {}, values }) {
+export function QuestionRenderer({ answerLayout, contextValues, form, nested = false, optionSources, pageQuestions, questions = [], repeaterRegistry = {}, values }) {
   const allPageQuestions = pageQuestions || questions;
   const displayedQuestions = questions.filter((question) => !question.metadata?.storageOnly);
   const groupHeadings = getQuestionnaireGroupHeadingIndexes(displayedQuestions, values);
@@ -59,6 +59,7 @@ export function QuestionRenderer({ answerLayout, form, nested = false, optionSou
             <div className={question.metadata?.width === "half" ? "space-y-3 min-w-0" : "space-y-3 min-w-0 md:col-span-2"}>
               <QuestionField
                 answerLayout={answerLayout}
+                contextValues={contextValues}
                 form={form}
                 optionSources={optionSources}
                 pageQuestions={allPageQuestions}
@@ -69,6 +70,7 @@ export function QuestionRenderer({ answerLayout, form, nested = false, optionSou
                 <div className="mt-6">
                   <QuestionRenderer
                     answerLayout={answerLayout}
+                    contextValues={contextValues}
                     form={form}
                     nested
                     optionSources={optionSources}

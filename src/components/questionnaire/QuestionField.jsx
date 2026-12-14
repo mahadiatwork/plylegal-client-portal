@@ -14,6 +14,7 @@ import { getQuestionnaireCountryOptions } from "@/lib/questionnaires/presentatio
 import { getQuestionnaireRowDefaults, scopeQuestionnaireRowField } from "@/lib/questionnaires/repeaters";
 import { SchemaRepeaterTable } from "@/components/questionnaire/SchemaRepeaterTable";
 import { isQuestionnaireDisplayItem } from "@/lib/questionnaires/contentItems";
+import { filterQuestionnaireOptions, hasConditionalOptions } from "@/lib/questionnaires/options";
 
 const YES_NO_OPTIONS = [
   { value: "yes", label: "Yes" },
@@ -473,7 +474,25 @@ function QuestionnaireDisplayItem({ item }) {
   return <p className="text-sm text-gray-600 whitespace-pre-line" data-testid={`questionnaire-text-${item.id}`}>{item.label}</p>;
 }
 
-export function QuestionField({ answerLayout, form, optionSources, pageQuestions, question, repeaterRegistry }) {
+/** Select or radio whose choices depend on other answers (page answers plus the row being edited). */
+function ConditionalOptionsField({ contextValues, form, options, question, type }) {
+  const watched = useWatch({ control: form.control }) || {};
+  const visibleOptions = filterQuestionnaireOptions(options, { ...(contextValues || {}), ...watched });
+  return (
+    <Field
+      control={form.control}
+      name={question.answerKey}
+      type={type}
+      label={question.label}
+      description={question.description}
+      placeholder={type === "select" ? question.placeholder : undefined}
+      required={question.required}
+      options={visibleOptions}
+    />
+  );
+}
+
+export function QuestionField({ answerLayout, contextValues, form, optionSources, pageQuestions, question, repeaterRegistry }) {
   if (isQuestionnaireDisplayItem(question)) return <QuestionnaireDisplayItem item={question} />;
   const options = getOptions(question, optionSources);
 
@@ -505,6 +524,10 @@ export function QuestionField({ answerLayout, form, optionSources, pageQuestions
 
   if (question.type === "repeater") {
     return <RepeaterField answerLayout={answerLayout} question={question} repeaterRegistry={repeaterRegistry} form={form} optionSources={optionSources} pageQuestions={pageQuestions} />;
+  }
+
+  if ((question.type === "radio" || question.type === "select") && question.metadata?.collection !== "multi-select-array" && hasConditionalOptions(options)) {
+    return <ConditionalOptionsField contextValues={contextValues} form={form} options={options} question={question} type={question.type} />;
   }
 
   if (question.type === "yesNo" || question.type === "radio") {
