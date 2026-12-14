@@ -187,6 +187,21 @@ function appendQuestionnaireRuleIssues(question, source, prefix, issues, scope =
       if (source?.[rule.config?.field] === rule.config?.value && !questionnaireAnswerHasValue(value, question)) {
         appendRuleIssue(issues, question, prefix, field, message || "This field is required");
       }
+    } else if (rule.id === "emailFormat") {
+      // Optionally only when another answer has a given value (config.field / config.value).
+      const applies = !rule.config?.field || source?.[rule.config.field] === rule.config.value;
+      const text = typeof value === "string" ? value.trim() : "";
+      if (applies && text && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+        appendRuleIssue(issues, question, prefix, field, message || "Invalid email address");
+      }
+    } else if (rule.id === "atLeastOneWhenEquals") {
+      // When config.field equals config.value, at least one of config.fields needs an answer.
+      const listed = Array.isArray(rule.config?.fields) ? rule.config.fields : [];
+      if (source?.[rule.config?.field] === rule.config?.value
+        && listed.length
+        && !listed.some((name) => typeof source?.[name] === "string" ? source[name].trim() !== "" : Boolean(source?.[name]))) {
+        appendRuleIssue(issues, question, prefix, field, message || "At least one answer is required");
+      }
     } else if (rule.id === "requiredWhenStatusIn") {
       if ((rule.config?.statuses || []).includes(source?.status) && !questionnaireAnswerHasValue(value, question)) {
         appendRuleIssue(issues, question, prefix, field, message || "This field is required for the selected status");

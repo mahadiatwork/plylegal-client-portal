@@ -12,3 +12,11 @@ test("linked passport choices come from the main applicant's passports and are l
   assert.deepEqual(labels({}), []);
   assert.equal(getQuestionnairePassportOptions({ protection_identity: { passports } })[0].value, "N123 - Jo Citizen");
 });
+
+test("phone country codes are offered under the same label they are stored with", async () => {
+  const { getQuestionnaireCountryCodeOptions } = await import("../countryCodeOptions.js");
+  const options = getQuestionnaireCountryCodeOptions();
+  assert.ok(options.length > 100);
+  assert.deepEqual(options[0], { value: options[0].label, label: options[0].label });
+  assert.ok(options.some((option) => /^Australia/.test(option.label)));
+});

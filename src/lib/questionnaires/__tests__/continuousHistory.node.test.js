@@ -40,3 +40,21 @@ test("the rule is skipped when the list no longer asks for dates", () => {
   const noDates = { questions: [{ ...page.questions[0], metadata: { ...page.questions[0].metadata, fields: [{ id: "x", answerKey: "employer", type: "text", label: "Employer" }] } }] };
   assert.equal(getQuestionnairePageValidationIssues(noDates, { employment_history: [] }, { draft }).filter((issue) => issue.fieldName === "employment_history").length, 0);
 });
+
+test("an email rule checks the address only when its condition applies, and a phone rule needs at least one number", () => {
+  const contact = {
+    questions: [
+      { id: "phones", answerKey: "after_hours", type: "text", metadata: { validation: { rules: [{ id: "atLeastOneWhenEquals", field: "after_hours", config: { field: "share_phones", value: "yes", fields: ["after_hours", "mobile"], message: "At least one phone number must be provided" } }] } } },
+      { id: "mobile", answerKey: "mobile", type: "text" },
+      { id: "email", answerKey: "shared_email", type: "text", metadata: { validation: { rules: [{ id: "emailFormat", field: "shared_email", config: { field: "share_email", value: "yes" } }] } } },
+    ],
+  };
+  const issues = (values) => getQuestionnairePageValidationIssues(contact, values, {}).map((issue) => issue.message);
+  assert.deepEqual(issues({ share_phones: "yes", after_hours: "", mobile: "" }), ["At least one phone number must be provided"]);
+  assert.deepEqual(issues({ share_phones: "yes", after_hours: "", mobile: "0400" }), []);
+  assert.deepEqual(issues({ share_phones: "no", after_hours: "", mobile: "" }), []);
+  assert.deepEqual(issues({ share_email: "yes", shared_email: "nope" }), ["Invalid email address"]);
+  assert.deepEqual(issues({ share_email: "yes", shared_email: "a@b.com" }), []);
+  assert.deepEqual(issues({ share_email: "no", shared_email: "nope" }), []);
+  assert.deepEqual(issues({ share_email: "yes", shared_email: "" }), []);
+});

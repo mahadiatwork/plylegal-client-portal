@@ -21,6 +21,7 @@ import {
 import { getLocalQuestionnaireDefinition, getQuestionnairePage } from "@/lib/questionnaires";
 import { resolveQuestionnairePagePresentation } from "@/lib/questionnaires/presentation";
 import { getQuestionnairePassportOptions } from "@/lib/questionnaires/passportOptions";
+import { getQuestionnaireCountryCodeOptions } from "@/lib/questionnaires/countryCodeOptions";
 import { withQuestionnaireLoadTimeout } from "@/lib/questionnaires/remoteLoading";
 import {
   getQuestionnaireCompletionKey,
@@ -303,6 +304,7 @@ export function DynamicQuestionnairePage({
     applicants: getApplicantOptions(draftSnap.draft),
     applicantIds: getQuestionnaireApplicantIdOptions(draftSnap.draft, pageDefinition),
     passports: getQuestionnairePassportOptions(draftSnap.draft),
+    countryCodes: getQuestionnaireCountryCodeOptions(),
   }), [draftSnap.draft, pageDefinition]);
 
   const savePageData = async (data) => {
