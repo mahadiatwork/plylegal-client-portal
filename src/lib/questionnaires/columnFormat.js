@@ -63,6 +63,21 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       const monthName = /^\d+$/.test(String(month)) ? short[Number(month) - 1] || month : String(month).slice(0, 3);
       return `${day} ${monthName} ${year}`;
     }
+    case "shortDate":
+    case "shortDateOrOngoing": {
+      // "5 Mar 2020"; blank dates show "-", or "Ongoing" for an end date.
+      const short = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const base = dateBase(column.key);
+      const [day, month, year] = ["day", "month", "year"].map((part) => row?.[`${base}_${part}`]);
+      if (!day || !month || !year) return column.format === "shortDateOrOngoing" ? "Ongoing" : "-";
+      const monthName = /^\d+$/.test(String(month)) ? short[Number(month) - 1] || month : String(month).slice(0, 3);
+      return `${day} ${monthName} ${year}`;
+    }
+    case "addressLine":
+      // Street, line 2, suburb, state, postcode and country on one line (either row naming style).
+      return [row?.address_line1 ?? row?.address1, row?.address_line2 ?? row?.address2, row?.suburb, row?.state, row?.postcode, row?.country]
+        .filter((part) => part !== undefined && part !== null && String(part).trim() !== "")
+        .join(", ");
     case "dashIfEmpty":
       return value || "-";
     case "monthDayYear":

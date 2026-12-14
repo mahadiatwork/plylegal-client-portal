@@ -37,3 +37,12 @@ test("visaDecisionDate shows the cancellation date, else the decision date, else
   assert.equal(formatQuestionnaireColumnValue({ linked_passport: "" }, { key: "linked_passport", format: "dashIfEmpty" }), "-");
   assert.equal(formatQuestionnaireColumnValue({ linked_passport: "P1 - Jo" }, { key: "linked_passport", format: "dashIfEmpty" }), "P1 - Jo");
 });
+
+test("short dates, ongoing end dates and one-line addresses match the old address tables", () => {
+  assert.equal(formatQuestionnaireColumnValue({ date_from_day: "5", date_from_month: "3", date_from_year: "2020" }, { key: "date_from_day", format: "shortDate" }), "5 Mar 2020");
+  assert.equal(formatQuestionnaireColumnValue({ date_from_day: "05", date_from_month: "March", date_from_year: "2020" }, { key: "date_from_day", format: "shortDate" }), "05 Mar 2020");
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "date_to_day", format: "shortDateOrOngoing" }), "Ongoing");
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "date_from_day", format: "shortDate" }), "-");
+  assert.equal(formatQuestionnaireColumnValue({ address_line1: "1 Main St", address_line2: "", suburb: "Town", state: "NSW", postcode: "2000", country: "Australia" }, { key: "address_line1", format: "addressLine" }), "1 Main St, Town, NSW, 2000, Australia");
+  assert.equal(formatQuestionnaireColumnValue({ address1: "2 Side Rd", suburb: "Ville" }, { key: "address1", format: "addressLine" }), "2 Side Rd, Ville");
+});
