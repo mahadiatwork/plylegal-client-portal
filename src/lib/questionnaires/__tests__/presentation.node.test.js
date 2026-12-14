@@ -76,3 +76,10 @@ test("questions marked as spouse-only are still hidden when there is no spouse, 
   assert.equal(shown.title, "Details - Kim Citizen");
   assert.equal(shown.questions[0].label, "This person is Sam Citizen's:");
 });
+
+test("the main applicant's name also comes from the details section of applications without profiles", () => {
+  const legacyDraft = { protection_main_applicant: { details: { given_names: "Ali", family_name: "Khan" } } };
+  assert.equal(getQuestionnaireNameTokens(legacyDraft, {}).mainApplicantName, "Ali Khan");
+  const partnerDraft = { mainApplicant: { details: { given_names: "Mia", family_name: "Lee" } } };
+  assert.equal(getQuestionnaireNameTokens(partnerDraft, {}).mainApplicantName, "Mia Lee");
+});

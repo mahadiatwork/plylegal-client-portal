@@ -48,7 +48,15 @@ function profilePresentation(draft, context = {}) {
       || "Non-Migrating Member";
   }
   const main = profiles.find((candidate) => candidate?.relationship === "main_applicant") || profiles[0];
-  return displayName(main, draft?.profiles_data?.[String(main?.id)]?.details || "") || "Main Applicant";
+  return displayName(main, draft?.profiles_data?.[String(main?.id)]?.details || "")
+    // Applications saved before profiles existed keep the main applicant's name in the details section.
+    || [
+      draft?.protection_main_applicant?.details,
+      draft?.mainApplicant?.details,
+      draft?.partner_main_applicant?.details,
+      draft?.temporary_work_main_applicant?.details,
+    ].map((details) => displayName(null, details || {})).find(Boolean)
+    || "Main Applicant";
 }
 
 /** Names a page or question may use: {profileName}, {mainApplicantName}, {spouseName}, {sponsorName}. */

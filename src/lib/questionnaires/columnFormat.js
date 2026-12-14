@@ -29,6 +29,10 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       return groupedDate(row, column.key) || "Ongoing";
     case "yearFromDateParts":
       return row?.[`${dateBase(column.key)}_year`] ?? "";
+    case "fullName":
+      return [row?.given_names, row?.family_name]
+        .filter((part) => part !== undefined && part !== null && String(part).trim() !== "")
+        .join(" ");
     case "yesNoLabel":
       return value === "yes" ? "Yes" : value === "no" ? "No" : value ?? "";
     case "applicantNames": {
