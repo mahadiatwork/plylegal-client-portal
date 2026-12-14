@@ -197,7 +197,8 @@ function appendQuestionnaireRuleIssues(question, source, prefix, issues, scope =
     } else if (rule.id === "atLeastOneWhenEquals") {
       // When config.field equals config.value, at least one of config.fields needs an answer.
       const listed = Array.isArray(rule.config?.fields) ? rule.config.fields : [];
-      if (source?.[rule.config?.field] === rule.config?.value
+      // Without config.field the rule always applies.
+      if ((!rule.config?.field || source?.[rule.config.field] === rule.config?.value)
         && listed.length
         && !listed.some((name) => typeof source?.[name] === "string" ? source[name].trim() !== "" : Boolean(source?.[name]))) {
         appendRuleIssue(issues, question, prefix, field, message || "At least one answer is required");
@@ -854,6 +855,7 @@ function adaptApplicantLanguagesForForm(draft, saved) {
       id: profileId,
       name,
       languages,
+      _age: age,
       _languageEligibility: age === null ? "unknown" : age >= 16 ? "required" : "optional",
     });
   });

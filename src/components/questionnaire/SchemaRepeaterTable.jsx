@@ -106,7 +106,7 @@ export function SchemaRepeaterTable({ question, form, optionSources, repeaterReg
   const columns = (presentation.columns?.length ? presentation.columns : defaultColumns(fields)).map((column) => ({
     key: column.key,
     label: column.label,
-    format: (row) => formatQuestionnaireColumnValue(row, column, { fields, optionSources }),
+    format: (row) => formatQuestionnaireColumnValue(row, column, { fields, optionSources, rowIndex: rows.indexOf(row) }),
   }));
   const actions = presentation.actions || {};
   const testIdPrefix = String(question.answerKey || "entry").split(".").pop().replace(/_/g, "-");

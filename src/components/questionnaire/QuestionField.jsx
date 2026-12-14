@@ -396,13 +396,16 @@ function ApplicantLanguagesRepeaterField({ question, form, optionSources, repeat
     <div className="space-y-6">
       {applicants.length === 0 && (
         <p className="rounded-lg border border-dashed p-5 text-sm text-gray-600">
-          There are no applicants who need to provide language details.
+          No applicant is aged 16 or older, so no language details are required.
         </p>
       )}
       {applicants.map((applicant, index) => (
         <section key={applicant.id || index} className="space-y-4 rounded-lg border border-border p-5">
           <div>
             <h3 className="font-semibold">{applicant.name || `Applicant ${index + 1}`}</h3>
+            {applicant._age !== undefined && applicant._age !== null && (
+              <p className="text-sm text-gray-600">Age {applicant._age}</p>
+            )}
             {applicant._languageEligibility === "unknown" && (
               <p className="mt-1 text-sm text-amber-700">
                 Enter this applicant&apos;s date of birth in Details before completing languages.

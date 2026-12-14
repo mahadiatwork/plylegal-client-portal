@@ -58,3 +58,16 @@ test("an email rule checks the address only when its condition applies, and a ph
   assert.deepEqual(issues({ share_email: "no", shared_email: "nope" }), []);
   assert.deepEqual(issues({ share_email: "yes", shared_email: "" }), []);
 });
+
+test("an at-least-one rule with no condition always applies (language abilities)", () => {
+  const page = {
+    questions: [
+      { id: "speak", answerKey: "speak", type: "checkbox", metadata: { validation: { rules: [{ id: "atLeastOneWhenEquals", field: "speak", config: { fields: ["speak", "read", "write"], message: "Select at least one ability" } }] } } },
+      { id: "read", answerKey: "read", type: "checkbox" },
+      { id: "write", answerKey: "write", type: "checkbox" },
+    ],
+  };
+  const issues = (values) => getQuestionnairePageValidationIssues(page, values, {}).map((issue) => issue.message);
+  assert.deepEqual(issues({ speak: false, read: false, write: false }), ["Select at least one ability"]);
+  assert.deepEqual(issues({ speak: false, read: true, write: false }), []);
+});

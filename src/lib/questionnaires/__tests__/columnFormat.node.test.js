@@ -46,3 +46,10 @@ test("short dates, ongoing end dates and one-line addresses match the old addres
   assert.equal(formatQuestionnaireColumnValue({ address_line1: "1 Main St", address_line2: "", suburb: "Town", state: "NSW", postcode: "2000", country: "Australia" }, { key: "address_line1", format: "addressLine" }), "1 Main St, Town, NSW, 2000, Australia");
   assert.equal(formatQuestionnaireColumnValue({ address1: "2 Side Rd", suburb: "Ville" }, { key: "address1", format: "addressLine" }), "2 Side Rd, Ville");
 });
+
+test("row numbers and true/false answers show as the old language table did", () => {
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "preference_order", format: "rowNumber" }, { rowIndex: 2 }), 3);
+  assert.equal(formatQuestionnaireColumnValue({ speak: true }, { key: "speak", format: "yesNoBoolean" }), "Yes");
+  assert.equal(formatQuestionnaireColumnValue({ speak: false }, { key: "speak", format: "yesNoBoolean" }), "No");
+  assert.equal(formatQuestionnaireColumnValue({}, { key: "read", format: "yesNoBoolean" }), "No");
+});

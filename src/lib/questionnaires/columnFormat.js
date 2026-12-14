@@ -33,7 +33,7 @@ function optionLabel(fields, key, value) {
 }
 
 // Formats mirror the hand-written legacy tables, e.g. "1 January 2020" and "Ongoing".
-export function formatQuestionnaireColumnValue(row, column, { fields = [], optionSources = {} } = {}) {
+export function formatQuestionnaireColumnValue(row, column, { fields = [], optionSources = {}, rowIndex } = {}) {
   const value = row?.[column.key];
   switch (column.format) {
     case "groupedDate":
@@ -78,6 +78,11 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       return [row?.address_line1 ?? row?.address1, row?.address_line2 ?? row?.address2, row?.suburb, row?.state, row?.postcode, row?.country]
         .filter((part) => part !== undefined && part !== null && String(part).trim() !== "")
         .join(", ");
+    case "rowNumber":
+      // Position in the list (1, 2, 3...), e.g. language preference order.
+      return rowIndex >= 0 ? rowIndex + 1 : row?.preference_order ?? "";
+    case "yesNoBoolean":
+      return value === true || value === "yes" ? "Yes" : "No";
     case "dashIfEmpty":
       return value || "-";
     case "monthDayYear":
