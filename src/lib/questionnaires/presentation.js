@@ -51,23 +51,46 @@ function profilePresentation(draft, context = {}) {
   return displayName(main, draft?.profiles_data?.[String(main?.id)]?.details || "") || "Main Applicant";
 }
 
-function resolvePageTitle(page, draft, context) {
+/** Names a page or question may use: {profileName}, {mainApplicantName}, {spouseName}, {sponsorName}. */
+export function getQuestionnaireNameTokens(draft = {}, context = {}) {
+  return {
+    profileName: profilePresentation(draft, context),
+    mainApplicantName: profilePresentation(draft, {}),
+    spouseName: getQuestionnaireSpousePresentation(draft).name,
+    sponsorName: draft?.partner_sponsor_details?.given_names || "Sponsor",
+  };
+}
+
+function replaceNameTokens(text, tokens) {
+  if (typeof text !== "string" || !text.includes("{")) return text;
+  return Object.entries(tokens).reduce((result, [token, value]) => result.replaceAll(`{${token}}`, value), text);
+}
+
+function resolvePageTitle(page, tokens) {
   const template = page.title === page.metadata?.originalTitle
     ? page.metadata?.titleTemplate
     : page.title;
   if (!template || !template.includes("{")) return page.title;
-  const mainApplicantName = profilePresentation(draft, {});
-  const spouseName = getQuestionnaireSpousePresentation(draft).name;
-  const replacements = {
-    profileName: profilePresentation(draft, context),
-    mainApplicantName,
-    spouseName,
-    sponsorName: draft?.partner_sponsor_details?.given_names || "Sponsor",
-  };
-  return Object.entries(replacements).reduce(
-    (title, [token, value]) => title.replaceAll(`{${token}}`, value),
-    template,
-  );
+  return replaceNameTokens(template, tokens);
+}
+
+function resolveIntroBlocks(blocks, tokens) {
+  if (!Array.isArray(blocks)) return blocks;
+  let changed = false;
+  const resolved = blocks.map((block) => {
+    const next = {
+      ...block,
+      ...(typeof block?.text === "string" ? { text: replaceNameTokens(block.text, tokens) } : {}),
+      ...(typeof block?.lead === "string" ? { lead: replaceNameTokens(block.lead, tokens) } : {}),
+      ...(Array.isArray(block?.items) ? { items: block.items.map((item) => replaceNameTokens(item, tokens)) } : {}),
+    };
+    const same = next.text === block?.text && next.lead === block?.lead
+      && (!Array.isArray(block?.items) || next.items.every((item, index) => item === block.items[index]));
+    if (same) return block;
+    changed = true;
+    return next;
+  });
+  return changed ? resolved : blocks;
 }
 
 export function getQuestionnaireSpousePresentation(draft = {}) {
@@ -88,7 +111,7 @@ export function getQuestionnaireSpousePresentation(draft = {}) {
     : { exists: false, name: "Spouse/Partner" };
 }
 
-function resolveQuestions(questions, spouse) {
+function resolveQuestions(questions, spouse, tokens) {
   let changed = false;
   const resolved = [];
 
@@ -102,8 +125,8 @@ function resolveQuestions(questions, spouse) {
     const template = question.label === question.metadata?.originalLabel
       ? question.metadata?.labelTemplate
       : question.label;
-    if (template?.includes("{spouseName}")) {
-      const label = template.replaceAll("{spouseName}", spouse.name);
+    if (template?.includes("{")) {
+      const label = replaceNameTokens(template, tokens);
       if (label !== question.label) {
         next = { ...next, label };
         changed = true;
@@ -111,7 +134,7 @@ function resolveQuestions(questions, spouse) {
     }
 
     if (Array.isArray(question.followUps)) {
-      const followUps = resolveQuestions(question.followUps, spouse);
+      const followUps = resolveQuestions(question.followUps, spouse, tokens);
       if (followUps !== question.followUps) {
         next = { ...next, followUps };
         changed = true;
@@ -119,7 +142,7 @@ function resolveQuestions(questions, spouse) {
     }
 
     if (Array.isArray(question.metadata?.fields)) {
-      const fields = resolveQuestions(question.metadata.fields, spouse);
+      const fields = resolveQuestions(question.metadata.fields, spouse, tokens);
       if (fields !== question.metadata.fields) {
         next = { ...next, metadata: { ...next.metadata, fields } };
         changed = true;
@@ -135,9 +158,13 @@ function resolveQuestions(questions, spouse) {
 /** Apply display-only built-in metadata without changing storage identifiers. */
 export function resolveQuestionnairePagePresentation(page, draft = {}, context = {}) {
   if (!page) return page;
-  const questions = resolveQuestions(page.questions || [], getQuestionnaireSpousePresentation(draft));
-  const title = resolvePageTitle(page, draft, context);
-  return questions === page.questions && title === page.title ? page : { ...page, title, questions };
+  const tokens = getQuestionnaireNameTokens(draft, context);
+  const questions = resolveQuestions(page.questions || [], getQuestionnaireSpousePresentation(draft), tokens);
+  const title = resolvePageTitle(page, tokens);
+  const introBlocks = resolveIntroBlocks(page.introBlocks, tokens);
+  return questions === page.questions && title === page.title && introBlocks === page.introBlocks
+    ? page
+    : { ...page, title, questions, ...(introBlocks === undefined ? {} : { introBlocks }) };
 }
 
 /** Return one heading position for each consecutive visible group. */
