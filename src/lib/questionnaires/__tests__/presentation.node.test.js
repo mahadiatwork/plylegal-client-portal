@@ -98,3 +98,9 @@ test("questions marked as under-18 only are shown just for a child known to be u
   assert.deepEqual(ids(make({})), ["a"]);
   assert.deepEqual(resolveQuestionnairePagePresentation(page, make({}), {}).questions.map((question) => question.id), ["a"]);
 });
+
+test("sponsorName is the family sponsor's full name, then the first name saved earlier, then a plain fallback", () => {
+  assert.equal(getQuestionnaireNameTokens({ familySponsor: { details: { given_names: "Jo", family_name: "Lee" } } }, {}).sponsorName, "Jo Lee");
+  assert.equal(getQuestionnaireNameTokens({ partner_sponsor_details: { given_names: "Sam" } }, {}).sponsorName, "Sam");
+  assert.equal(getQuestionnaireNameTokens({}, {}).sponsorName, "the sponsor");
+});

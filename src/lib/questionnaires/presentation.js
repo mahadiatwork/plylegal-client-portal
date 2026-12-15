@@ -87,7 +87,9 @@ export function getQuestionnaireNameTokens(draft = {}, context = {}) {
     profileName: profilePresentation(draft, context),
     mainApplicantName: profilePresentation(draft, {}),
     spouseName: getQuestionnaireSpousePresentation(draft).name,
-    sponsorName: draft?.partner_sponsor_details?.given_names || "Sponsor",
+    sponsorName: [draft?.familySponsor?.details?.given_names, draft?.familySponsor?.details?.family_name].filter(Boolean).join(" ")
+      || draft?.partner_sponsor_details?.given_names
+      || "the sponsor",
   };
 }
 
