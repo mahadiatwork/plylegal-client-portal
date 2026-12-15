@@ -105,6 +105,15 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
       return value || "-";
     case "monthDayYear":
       return monthDayYear(row, column.key);
+    case "monthDayYearOrOngoing":
+      // Date as "March 5, 1990", or "Ongoing" when there is no date (previous relationship ceased date).
+      return monthDayYear(row, column.key) || "Ongoing";
+    case "relationshipPair": {
+      // "Friend / Cousin": the witness's relationship to the main applicant and to the spouse/partner.
+      const toMain = row?.relationship_to_main_applicant || "";
+      const toSpouse = row?.relationship_to_spouse || "";
+      return toMain && toSpouse ? `${toMain} / ${toSpouse}` : toMain || toSpouse;
+    }
     case "yesNoLabel":
       return value === "yes" ? "Yes" : value === "no" ? "No" : value ?? "";
     case "applicantNames": {

@@ -69,3 +69,13 @@ test("applicant date of birth is looked up from the applicant list", () => {
   assert.equal(formatQuestionnaireColumnValue({ applicant_name: "Ann Lee" }, { key: "applicant_name", format: "applicantDob" }, { optionSources }), "5 March 1990");
   assert.equal(formatQuestionnaireColumnValue({ applicant_name: "Someone Else" }, { key: "applicant_name", format: "applicantDob" }, { optionSources }), "");
 });
+
+test("monthDayYearOrOngoing shows the date or Ongoing, relationshipPair joins both relationships", () => {
+  const column = { key: "relationship_ceased_day", format: "monthDayYearOrOngoing" };
+  assert.equal(formatQuestionnaireColumnValue({ relationship_ceased_day: "5", relationship_ceased_month: "March", relationship_ceased_year: "2019" }, column), "March 5, 2019");
+  assert.equal(formatQuestionnaireColumnValue({ relationship_ceased_day: "5", relationship_ceased_month: "3", relationship_ceased_year: "2019" }, column), "March 5, 2019");
+  assert.equal(formatQuestionnaireColumnValue({}, column), "Ongoing");
+  const pair = { key: "relationship_to_main_applicant", format: "relationshipPair" };
+  assert.equal(formatQuestionnaireColumnValue({ relationship_to_main_applicant: "Friend", relationship_to_spouse: "Cousin" }, pair), "Friend / Cousin");
+  assert.equal(formatQuestionnaireColumnValue({ relationship_to_main_applicant: "Friend" }, pair), "Friend");
+});
