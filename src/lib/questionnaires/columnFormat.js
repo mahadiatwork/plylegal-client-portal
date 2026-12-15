@@ -108,6 +108,14 @@ export function formatQuestionnaireColumnValue(row, column, { fields = [], optio
     case "monthDayYearOrOngoing":
       // Date as "March 5, 1990", or "Ongoing" when there is no date (previous relationship ceased date).
       return monthDayYear(row, column.key) || "Ongoing";
+    case "sponsoredPersonName": {
+      // A person picked from the application's people (shown by name), otherwise the name that was typed in.
+      const chosen = row?.selected_person
+        ? (optionSources.sponsoredPeople || []).find((option) => option.value === row.selected_person)
+        : null;
+      if (chosen) return chosen.name || chosen.label;
+      return [row?.given_names, row?.family_name].filter((part) => part !== undefined && part !== null && String(part).trim() !== "").join(" ");
+    }
     case "relationshipPair": {
       // "Friend / Cousin": the witness's relationship to the main applicant and to the spouse/partner.
       const toMain = row?.relationship_to_main_applicant || "";
