@@ -27,7 +27,9 @@ const FIXTURE = process.env.PARITY_FIXTURE || "e2e/fixtures/built-in-temporary-w
 const definition = JSON.parse(fs.readFileSync(path.resolve(FIXTURE), "utf8"));
 const REPORT_DIR = path.resolve("test-results/parity-report");
 const APP_ID = "e2e-parity";
-const SLUG = definition.visaType === "temporary-work" ? (definition.visaContexts?.[0] || "482") : definition.visaType;
+// The app knows Partner as 820 and Protection as 866; Temporary Work uses its subclass (482 / 186).
+const VISA_SLUGS = { partner: "820", protection: "866" };
+const SLUG = definition.visaType === "temporary-work" ? (definition.visaContexts?.[0] || "482") : (VISA_SLUGS[definition.visaType] || definition.visaType);
 
 const PROFILES = [
   { id: "main-1", relationship: "main_applicant", given_names: "Alex", family_name: "Main", gender: "Male" },

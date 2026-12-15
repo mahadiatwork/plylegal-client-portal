@@ -18,7 +18,27 @@ export const SUPPORTED_PAGE_SCOPES = new Set(["shared", "profile"]);
 export const SUPPORTED_QUESTIONNAIRE_VISA_TYPES = new Set(["temporary-work", "partner", "protection"]);
 export const SUPPORTED_QUESTIONNAIRE_SCHEMA_VERSION = 1;
 // applicantIds: profile ids labelled with names (stored by legacy pages that reference applicants by id).
-export const SUPPORTED_QUESTION_OPTIONS_SOURCES = new Set(["applicants", "applicantIds", "countries"]);
+// Must list every source the admin builder can save (QUESTIONNAIRE_OPTION_SOURCES in the admin portal's
+// questionnaireDefinitions.js). A source missing here makes the client reject the whole questionnaire.
+export const SUPPORTED_QUESTION_OPTIONS_SOURCES = new Set([
+  "applicants",
+  "applicantIds",
+  "countries",
+  "daysOfMonth",
+  "months",
+  "rollingYears",
+  "commonLanguages",
+  "qualificationTypes",
+  "englishTestTypes",
+  "skillsAssessmentTypes",
+  "skillsAssessmentOutcomes",
+  "profileRoles",
+  "passports",
+  "savedAddresses",
+  "countryCodes",
+  "sponsorNames",
+  "sponsoredPeople",
+]);
 
 export const QUESTIONNAIRE_LIMITS = Object.freeze({
   maxSerializedBytes: 900 * 1024,
