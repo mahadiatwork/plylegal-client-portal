@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormNavigation } from "@/components/FormNavigation";
 import { useNavigationLoading } from "@/components/NavigationLoadingProvider";
 import { QuestionRenderer } from "@/components/questionnaire/QuestionRenderer";
+import { QuestionnaireCrmImportCard } from "@/components/questionnaire/QuestionnaireCrmImportCard";
 import { draftStore } from "@/stores/draftStore";
 import { useToast } from "@/hooks/use-toast";
 import { getApplicationIdFromSearchParams, getProfileIdFromSearchParams } from "@/lib/intakeQueryParams";
@@ -556,6 +557,9 @@ export function DynamicQuestionnairePage({
       <CardContent>
         <form onSubmit={form.handleSubmit(handleSubmit)}>
           <div className="space-y-8">
+            {presentationPageDefinition.metadata?.crmImport && !previewMode ? (
+              <QuestionnaireCrmImportCard config={presentationPageDefinition.metadata.crmImport} form={form} />
+            ) : null}
             <QuestionRenderer
               answerLayout={getQuestionnairePageAnswerLayout(presentationPageDefinition)}
               form={form}
