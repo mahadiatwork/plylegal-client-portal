@@ -24,6 +24,7 @@ import { resolveQuestionnairePagePresentation } from "@/lib/questionnaires/prese
 import { getQuestionnairePassportOptions } from "@/lib/questionnaires/passportOptions";
 import { getQuestionnaireSavedAddressOptions } from "@/lib/questionnaires/savedAddressOptions";
 import { getQuestionnaireCountryCodeOptions } from "@/lib/questionnaires/countryCodeOptions";
+import { getQuestionnaireSponsorNameOptions } from "@/lib/questionnaires/sponsorNameOptions";
 import { withQuestionnaireLoadTimeout } from "@/lib/questionnaires/remoteLoading";
 import {
   getQuestionnaireCompletionKey,
@@ -321,6 +322,7 @@ export function DynamicQuestionnairePage({
     passports: getQuestionnairePassportOptions(draftSnap.draft),
     savedAddresses: getQuestionnaireSavedAddressOptions(draftSnap.draft),
     countryCodes: getQuestionnaireCountryCodeOptions(),
+    sponsorNames: getQuestionnaireSponsorNameOptions(draftSnap.draft),
   }), [draftSnap.draft, pageDefinition]);
 
   const savePageData = async (data) => {
