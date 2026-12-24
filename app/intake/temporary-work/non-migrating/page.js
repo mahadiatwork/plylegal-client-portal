@@ -38,6 +38,7 @@ import {
   QuestionnaireCopyFieldScope,
   QuestionnaireCopyText,
   useQuestionnaireCopy,
+  useQuestionnaireRemovalContext,
   useQuestionnaireRemovalPolicy,
 } from "@/components/questionnaire/QuestionnaireCopyContext";
 
@@ -58,6 +59,47 @@ const NON_MIGRATING_RELATIONSHIPS = [
   { value: "other_dependent", label: "Other Dependent" },
 ];
 
+// Two-part Other Family page. It only switches on when the builder has saved
+// otherFamilyParts on this section; without it the page behaves exactly as before.
+const OTHER_FAMILY_PART_RELATIONSHIPS = {
+  partnerChildren: ["spouse", "partner", "child", "other_dependent"],
+  parentsSiblings: ["parent", "sibling"],
+};
+const OTHER_FAMILY_PART_ANSWER_KEYS = {
+  partnerChildren: "has_other_family_partner_children",
+  parentsSiblings: "has_other_family_parents_siblings",
+};
+const OTHER_FAMILY_PART_DEFAULTS = {
+  partnerChildren: {
+    heading: "Spouse, Partner and Children",
+    question: "Do any of the applicants have a spouse or de facto partner, children or stepchildren who are not already included in this questionnaire?",
+    addLabel: "Add Family Member",
+  },
+  parentsSiblings: {
+    heading: "Parents and Siblings",
+    question: "Do any of the applicants have parents or siblings whose details have not already been provided in this questionnaire?",
+    addLabel: "Add Family Member",
+  },
+};
+const OTHER_FAMILY_APPLICANT_QUESTION_DEFAULT = "Which applicant does this relate to?";
+
+function getPartForRelationship(relationship) {
+  return OTHER_FAMILY_PART_RELATIONSHIPS.parentsSiblings.includes(relationship) ? "parentsSiblings" : "partnerChildren";
+}
+
+function readOtherFamilyParts(settings) {
+  if (!settings || typeof settings !== "object") return null;
+  const parts = ["partnerChildren", "parentsSiblings"]
+    .filter((key) => settings[key] && settings[key].enabled !== false)
+    .map((key) => ({
+      key,
+      heading: settings[key].heading ?? OTHER_FAMILY_PART_DEFAULTS[key].heading,
+      question: settings[key].question || OTHER_FAMILY_PART_DEFAULTS[key].question,
+      addLabel: settings[key].addLabel || OTHER_FAMILY_PART_DEFAULTS[key].addLabel,
+    }));
+  return parts.length ? parts : null;
+}
+
 const RELATIONSHIP_STATUSES = [
   { value: "never_married", label: "Never Married" },
   { value: "married", label: "Married" },
@@ -77,6 +119,7 @@ const OTHER_NAME_TYPES = [
 const nmfSchema = z.object({
   relationship: z.string().min(1, "Relationship is required"),
   relationship_status: z.string().optional(),
+  related_applicant_id: z.string().optional(),
   has_current_passport: z.enum(["yes", "no"]),
   passport_family_name: z.string().optional(),
   passport_given_names: z.string().optional(),
@@ -153,7 +196,7 @@ function getNmfRelationshipLabel(rel) {
   return NON_MIGRATING_RELATIONSHIPS.find(r => r.value === rel)?.label || rel || "—";
 }
 
-function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availableCrmNonMigrating = [], isSaving = false }) {
+function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availableCrmNonMigrating = [], isSaving = false, partKey = null, applicantOptions = [], applicantQuestion = OTHER_FAMILY_APPLICANT_QUESTION_DEFAULT }) {
   const [selectedCrmId, setSelectedCrmId] = useState(null);
 
   const form = useForm({
@@ -161,6 +204,7 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
     defaultValues: {
       relationship: "",
       relationship_status: "",
+      related_applicant_id: "",
       has_current_passport: "no",
       passport_family_name: "",
       passport_given_names: "",
@@ -201,6 +245,7 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
       form.reset({
         relationship: editingMember.relationship || "",
         relationship_status: editingMember.relationship_status || "",
+        related_applicant_id: editingMember.related_applicant_id || "",
         has_current_passport: editingMember.has_current_passport || "no",
         passport_family_name: editingMember.passport?.family_name || "",
         passport_given_names: editingMember.passport?.given_names || "",
@@ -232,6 +277,7 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
       form.reset({
         relationship: "",
         relationship_status: "",
+        related_applicant_id: "",
         has_current_passport: "no",
         passport_family_name: "",
         passport_given_names: "",
@@ -326,9 +372,16 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
   };
 
   const handleSubmit = (data) => {
+    const needsApplicant = Boolean(partKey) && applicantOptions.length > 0;
+    if (needsApplicant && !data.related_applicant_id) {
+      form.setError("related_applicant_id", { type: "required", message: "Please choose an applicant" });
+      return;
+    }
+    const relatedApplicant = applicantOptions.find((option) => option.value === data.related_applicant_id);
     const member = {
       relationship: data.relationship,
       relationship_status: data.relationship_status,
+      ...(relatedApplicant ? { related_applicant_id: relatedApplicant.value, related_applicant_name: relatedApplicant.label } : {}),
       has_current_passport: data.has_current_passport,
       passport: data.has_current_passport === "yes" ? {
         family_name: data.passport_family_name,
@@ -468,7 +521,7 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
               <Select value={form.watch("relationship")} onValueChange={(v) => form.setValue("relationship", v)}>
                 <SelectTrigger><CopySelectValue fieldName="relationship" placeholder="Select relationship..." /></SelectTrigger>
                 <SelectContent>
-                  {NON_MIGRATING_RELATIONSHIPS.map((r) => (
+                  {(partKey ? NON_MIGRATING_RELATIONSHIPS.filter((r) => OTHER_FAMILY_PART_RELATIONSHIPS[partKey].includes(r.value)) : NON_MIGRATING_RELATIONSHIPS).map((r) => (
                     <SelectItem key={r.value} value={r.value}><CopyOption fieldName="relationship">{r.label}</CopyOption></SelectItem>
                   ))}
                 </SelectContent>
@@ -477,6 +530,22 @@ function NonMigratingMemberDialog({ open, onClose, onSave, editingMember, availa
                 <p className="text-sm text-red-600 mt-1">{form.formState.errors.relationship.message}</p>
               )}
             </div>
+            {partKey && applicantOptions.length > 0 && (
+              <div data-testid="other-family-applicant-select">
+                <Label className="mb-2 block font-medium whitespace-pre-line">{applicantQuestion} <span className="text-red-600">*</span></Label>
+                <Select value={form.watch("related_applicant_id") || ""} onValueChange={(v) => { form.setValue("related_applicant_id", v); form.clearErrors("related_applicant_id"); }}>
+                  <SelectTrigger><SelectValue placeholder="Select applicant..." /></SelectTrigger>
+                  <SelectContent>
+                    {applicantOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {form.formState.errors.related_applicant_id && (
+                  <p className="text-sm text-red-600 mt-1">{form.formState.errors.related_applicant_id.message}</p>
+                )}
+              </div>
+            )}
             <div>
               <CopyLabel fieldName="relationship_status" className="mb-2 block font-medium">Relationship Status</CopyLabel>
               <Select value={form.watch("relationship_status")} onValueChange={(v) => form.setValue("relationship_status", v)}>
@@ -705,6 +774,11 @@ export default function NonMigratingMembersPage() {
   const visaType = getVisaTypeFromPath(pathname);
   const completionPrefix = getNonMigratingCompletionPrefix(visaType);
   const copyRelationshipOption = useQuestionnaireCopy("options", "members.relationship");
+  const { page: definitionPage } = useQuestionnaireRemovalContext();
+  const otherFamilySettings = definitionPage?.metadata?.otherFamilyParts || null;
+  const parts = readOtherFamilyParts(otherFamilySettings);
+  const applicantQuestion = otherFamilySettings?.applicantQuestion || OTHER_FAMILY_APPLICANT_QUESTION_DEFAULT;
+  const [addPartKey, setAddPartKey] = useState(null);
 
   const [nmfDialogOpen, setNmfDialogOpen] = useState(false);
   const [editingNmf, setEditingNmf] = useState(null);
@@ -718,6 +792,44 @@ export default function NonMigratingMembersPage() {
     if (saved === "yes" || saved === "no") return saved;
     return nonMigratingMembers.length > 0 ? "yes" : null;
   });
+
+  const savedOtherFamily = draftSnap.draft?.temporary_work_non_migrating || {};
+  const [partAnswers, setPartAnswers] = useState(() => {
+    const initial = {};
+    Object.entries(OTHER_FAMILY_PART_ANSWER_KEYS).forEach(([key, answerKey]) => {
+      const saved = savedOtherFamily[answerKey];
+      if (saved === "yes" || saved === "no") initial[key] = saved;
+      else if (nonMigratingMembers.some((member) => getPartForRelationship(member.relationship) === key)) initial[key] = "yes";
+      else initial[key] = null;
+    });
+    return initial;
+  });
+  // The draft can finish loading after this page mounts; fill in saved answers without overwriting edits.
+  useEffect(() => {
+    setPartAnswers((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      Object.entries(OTHER_FAMILY_PART_ANSWER_KEYS).forEach(([key, answerKey]) => {
+        const saved = savedOtherFamily[answerKey];
+        if (!next[key] && (saved === "yes" || saved === "no")) { next[key] = saved; changed = true; }
+      });
+      return changed ? next : prev;
+    });
+  }, [savedOtherFamily.has_other_family_partner_children, savedOtherFamily.has_other_family_parents_siblings]);
+
+  // Main applicant and spouse/partner only; dependent children are not offered.
+  const familyApplicantOptions = (draftSnap.draft?.profiles || [])
+    .filter((profile) => profile.relationship === "main_applicant" || profile.relationship === "spouse")
+    .map((profile) => ({
+      value: profile.id,
+      label: [profile.given_names, profile.family_name].filter(Boolean).join(" ").trim() || (profile.relationship === "spouse" ? "Spouse / Partner" : "Main Applicant"),
+    }));
+
+  const buildPartsPayload = () => {
+    const payload = { has_other_family: parts.some((part) => partAnswers[part.key] === "yes") ? "yes" : "no" };
+    parts.forEach((part) => { payload[OTHER_FAMILY_PART_ANSWER_KEYS[part.key]] = partAnswers[part.key] || ""; });
+    return payload;
+  };
 
   // CRM dependents state
   const [crmDependents, setCrmDependents] = useState([]);
@@ -847,6 +959,31 @@ export default function NonMigratingMembersPage() {
   };
 
   const handleContinue = async () => {
+    if (parts) {
+      if (parts.some((part) => !partAnswers[part.key])) {
+        toast({ variant: "destructive", title: "Please answer the questions above before continuing" });
+        return;
+      }
+      const missing = parts.find((part) => partAnswers[part.key] === "yes"
+        && !nonMigratingMembers.some((member) => getPartForRelationship(member.relationship) === part.key));
+      if (missing) {
+        toast({ variant: "destructive", title: "Please add at least one family member", description: missing.heading || undefined });
+        return;
+      }
+      setIsNavigating(true);
+      try {
+        await draftStore.saveSectionData("temporary_work_non_migrating", buildPartsPayload());
+        await draftStore.markPageComplete(completionPrefix, null, false);
+        const nextRoute = getNextRoute(pathname, visaType, draftSnap.currentApplicationId, draftSnap.visaContext);
+        if (nextRoute) {
+          startNavigation(nextRoute);
+          router.push(nextRoute);
+        }
+      } finally {
+        setIsNavigating(false);
+      }
+      return;
+    }
     if (!hasOtherFamily && !removal.isRemoved("has_other_family")) {
       toast({ variant: "destructive", title: "Please answer the question above before continuing" });
       return;
@@ -872,6 +1009,24 @@ export default function NonMigratingMembersPage() {
   };
 
   const handleSaveDraft = async () => {
+    if (parts) {
+      if (parts.every((part) => !partAnswers[part.key])) {
+        toast({ title: "Nothing to save", description: "Please answer the questions first." });
+        return;
+      }
+      setIsNavigating(true);
+      try {
+        const result = await draftStore.saveSectionData("temporary_work_non_migrating", buildPartsPayload());
+        if (result.success) {
+          toast({ title: "Draft saved", description: "Your changes have been saved." });
+        } else {
+          toast({ variant: "destructive", title: "Error", description: result.error || "Failed to save draft" });
+        }
+      } finally {
+        setIsNavigating(false);
+      }
+      return;
+    }
     if (hasOtherFamily === null && !removal.isRemoved("has_other_family")) {
       toast({ title: "Nothing to save", description: "Please answer the question first." });
       return;
@@ -889,43 +1044,14 @@ export default function NonMigratingMembersPage() {
     }
   };
 
-  return (
-    <Card className="rounded-2xl shadow-md bg-white">
-      <CardHeader>
-        <QuestionnaireCopyText as={CardTitle} kind="title" className="text-2xl font-semibold">Other Family</QuestionnaireCopyText>
-        <QuestionnaireCopyText as="p" kind="intro" className="text-sm text-gray-600 mt-2">
-          Add any non-migrating family members who are not included in this visa application, including children, parents and siblings.
-        </QuestionnaireCopyText>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="space-y-3">
-          <QuestionnaireCopyText as={Label} kind="labels" fieldName="has_other_family" className="text-sm font-medium text-gray-900">
-            Do you have any non-migrating family members not included in the application, such as a spouse or partner, child, parent or sibling?
-          </QuestionnaireCopyText>
-          <RadioGroup
-            value={hasOtherFamily || ""}
-            onValueChange={(v) => setHasOtherFamily(v)}
-            className="flex items-center gap-6"
-          >
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="yes" id="other-family-yes" />
-              <QuestionnaireCopyText as={Label} kind="options" fieldName="has_other_family" htmlFor="other-family-yes" className="text-sm font-normal cursor-pointer">Yes</QuestionnaireCopyText>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="no" id="other-family-no" />
-              <QuestionnaireCopyText as={Label} kind="options" fieldName="has_other_family" htmlFor="other-family-no" className="text-sm font-normal cursor-pointer">No</QuestionnaireCopyText>
-            </div>
-          </RadioGroup>
-        </div>
-
-        {!removal.isRemoved("members") && hasOtherFamily === "yes" && (
+  const renderMembersBlock = (list, partKey = null, addLabel = "Add Other Family Member") => (
           <>
-            {nonMigratingMembers.length > 0 ? (
+            {list.length > 0 ? (
               <div className="space-y-3">
                 <p className="text-sm font-medium text-gray-700">
-                  {nonMigratingMembers.length} other family member{nonMigratingMembers.length !== 1 ? "s" : ""} added
+                  {list.length} other family member{list.length !== 1 ? "s" : ""} added
                 </p>
-                {nonMigratingMembers.map((member) => {
+                {list.map((member) => {
                   const displayName = getNmfDisplayName(member);
                   const isConfirmingDelete = deletingNmfId === member.id;
                   return (
@@ -945,6 +1071,11 @@ export default function NonMigratingMembersPage() {
                           <span className="text-xs px-2 py-0.5 rounded-full border font-medium bg-gray-100 text-gray-700 border-gray-200">
                             {copyRelationshipOption(getNmfRelationshipLabel(member.relationship))}
                           </span>
+                          {member.related_applicant_name && (
+                            <span className="text-xs px-2 py-0.5 rounded-full border font-medium bg-gray-100 text-gray-700 border-gray-200">
+                              For {member.related_applicant_name}
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500">
                           {member.place_of_birth?.country && <span>Born in: {member.place_of_birth.country}</span>}
@@ -997,20 +1128,91 @@ export default function NonMigratingMembersPage() {
             <Button
               type="button"
               variant="outline"
-              onClick={() => { setEditingNmf(null); setNmfDialogOpen(true); }}
+              onClick={() => { setEditingNmf(null); setAddPartKey(partKey); setNmfDialogOpen(true); }}
               className="w-full border-dashed border-2 border-gray-300/50 text-gray-700 hover:bg-gray-50/50 hover:border-gray-400 h-11"
               data-testid="button-add-non-migrating"
             >
               <Plus className="w-4 h-4 mr-2" />
-              <QuestionnaireCopyText fieldName="members.presentation.addLabel">Add Other Family Member</QuestionnaireCopyText>
+              <QuestionnaireCopyText fieldName="members.presentation.addLabel">{addLabel}</QuestionnaireCopyText>
             </Button>
           </>
-        )}
+  );
+
+  return (
+    <Card className="rounded-2xl shadow-md bg-white">
+      <CardHeader>
+        <QuestionnaireCopyText as={CardTitle} kind="title" className="text-2xl font-semibold">Other Family</QuestionnaireCopyText>
+        <QuestionnaireCopyText as="p" kind="intro" className="text-sm text-gray-600 mt-2">
+          Add any non-migrating family members who are not included in this visa application, including children, parents and siblings.
+        </QuestionnaireCopyText>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {parts ? (
+          <div className="space-y-8">
+            {parts.map((part) => {
+              const answer = partAnswers[part.key];
+              const list = nonMigratingMembers.filter((member) => getPartForRelationship(member.relationship) === part.key);
+              return (
+                <div key={part.key} className="space-y-4" data-testid={`other-family-part-${part.key}`}>
+                  {part.heading ? <h3 className="text-lg font-semibold text-gray-900 whitespace-pre-line">{part.heading}</h3> : null}
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium text-gray-900 whitespace-pre-line">{part.question}</Label>
+                    <RadioGroup
+                      value={answer || ""}
+                      onValueChange={(v) => setPartAnswers((prev) => ({ ...prev, [part.key]: v }))}
+                      className="flex items-center gap-6"
+                    >
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="yes" id={`other-family-${part.key}-yes`} />
+                        <Label htmlFor={`other-family-${part.key}-yes`} className="text-sm font-normal cursor-pointer">Yes</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="no" id={`other-family-${part.key}-no`} />
+                        <Label htmlFor={`other-family-${part.key}-no`} className="text-sm font-normal cursor-pointer">No</Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+                  {answer === "yes" && renderMembersBlock(list, part.key, part.addLabel)}
+                  {answer === "no" && (
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm text-gray-600">
+                      No family members to declare.
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <>
+        <div className="space-y-3">
+          <QuestionnaireCopyText as={Label} kind="labels" fieldName="has_other_family" className="text-sm font-medium text-gray-900">
+            Do you have any non-migrating family members not included in the application, such as a spouse or partner, child, parent or sibling?
+          </QuestionnaireCopyText>
+          <RadioGroup
+            value={hasOtherFamily || ""}
+            onValueChange={(v) => setHasOtherFamily(v)}
+            className="flex items-center gap-6"
+          >
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="yes" id="other-family-yes" />
+              <QuestionnaireCopyText as={Label} kind="options" fieldName="has_other_family" htmlFor="other-family-yes" className="text-sm font-normal cursor-pointer">Yes</QuestionnaireCopyText>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="no" id="other-family-no" />
+              <QuestionnaireCopyText as={Label} kind="options" fieldName="has_other_family" htmlFor="other-family-no" className="text-sm font-normal cursor-pointer">No</QuestionnaireCopyText>
+            </div>
+          </RadioGroup>
+        </div>
+
+        {!removal.isRemoved("members") && hasOtherFamily === "yes" && renderMembersBlock(nonMigratingMembers, null)}
 
         {hasOtherFamily === "no" && (
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm text-gray-600">
             No other family members to declare.
           </div>
+        )}
+
+          </>
         )}
 
         <FormNavigation
@@ -1030,6 +1232,9 @@ export default function NonMigratingMembersPage() {
         editingMember={editingNmf}
         availableCrmNonMigrating={availableCrmNonMigrating}
         isSaving={isNmfSaving}
+        partKey={parts ? (editingNmf ? getPartForRelationship(editingNmf.relationship) : addPartKey) : null}
+        applicantOptions={parts ? familyApplicantOptions : []}
+        applicantQuestion={applicantQuestion}
       />
     </Card>
   );
