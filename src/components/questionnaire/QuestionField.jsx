@@ -92,7 +92,7 @@ function DatePartsField({ question, form }) {
           {question.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
       )}
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <DatePartSelect control={form.control} dayQuestion={question} name={names.day} label={partLabels.day || "Day"} options={[]} placeholder={partPlaceholders.day || "Choose Day"} />
         <DatePartSelect control={form.control} monthQuestion={question} name={names.month} label={partLabels.month || "Month"} options={[]} placeholder={partPlaceholders.month || "Choose Month"} />
@@ -140,7 +140,7 @@ function ObjectGroupField({ question, form, optionSources, repeaterRegistry }) {
   return (
     <div className="space-y-3">
       <Label className="text-sm font-medium">{question.label}{question.required && <span className="ml-1 text-red-600">*</span>}</Label>
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <div className="space-y-5 rounded-lg border border-border p-5">
         <RepeaterQuestions questions={question.metadata.fields} prefix={question.answerKey} values={values} form={form} optionSources={optionSources} repeaterRegistry={repeaterRegistry} />
       </div>
@@ -158,7 +158,7 @@ function InlineRecordsField({ question, form, optionSources, repeaterRegistry })
   const minimumRows = Number(presentation.minimumInlineRows || 0);
   return (
     <div className="space-y-6" data-testid={`inline-records-${String(question.answerKey).split(".").pop().replace(/_/g, "-")}`}>
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       {fields.map((field, index) => (
         <div key={field._questionnaireRowId} className="bg-card border border-border rounded-lg p-6 space-y-6 relative">
           {fields.length > Math.max(1, minimumRows) && (
@@ -235,7 +235,7 @@ function ApplicantIdArrayField({ question, form, optionSources, options: provide
         {question.label}
         {question.required && <span className="ml-1 text-red-600">*</span>}
       </Label>
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       {options.length === 0 ? (
         <p className="rounded-lg border border-dashed p-4 text-sm text-gray-600">
           Add applicants in the application before selecting them here.
@@ -287,7 +287,7 @@ function StringArrayRepeaterField({ question, form }) {
         {question.label}
         {question.required && <span className="ml-1 text-red-600">*</span>}
       </Label>
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <div className="space-y-3">
         {values.map((value, index) => (
           <div key={index} className="flex items-center gap-3">
@@ -356,7 +356,7 @@ function ApplicantAddressesField({ question, form, optionSources, pageQuestions,
     <div className="space-y-5">
       <div>
         <Label className="text-sm font-medium">Addresses for each additional applicant</Label>
-        {question.description && <p className="mt-1 text-sm text-gray-600">{question.description}</p>}
+        {question.description && <p className="mt-1 text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       </div>
       {additionalApplicants.map((applicant) => (
         <SchemaRepeaterField
@@ -461,7 +461,7 @@ function RepeaterField({ answerLayout, question, repeaterRegistry, form, optionS
         {question.label}
         {question.required && <span className="text-red-600 ml-1">*</span>}
       </Label>
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <Button type="button" variant="outline" disabled>
         Add
       </Button>

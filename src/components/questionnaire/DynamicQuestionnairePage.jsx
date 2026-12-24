@@ -89,17 +89,17 @@ function renderIntroBlock(block, index) {
   if (block.type === "list") {
     return (
       <div key={index} className="space-y-2">
-        {block.lead && <p>{block.lead}</p>}
+        {block.lead && <p className="whitespace-pre-line">{block.lead}</p>}
         <ul className="list-disc pl-5 space-y-1">
           {(block.items || []).map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="whitespace-pre-line">{item}</li>
           ))}
         </ul>
       </div>
     );
   }
 
-  return <p key={index}>{block.text}</p>;
+  return <p key={index} className="whitespace-pre-line">{block.text}</p>;
 }
 
 const BIRTH_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

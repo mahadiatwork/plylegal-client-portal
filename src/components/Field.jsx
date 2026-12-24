@@ -41,7 +41,7 @@ export function Field(originalProps) {
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
         {props.description && (
-          <p id={descriptionId} className="text-sm text-gray-600">
+          <p id={descriptionId} className="text-sm text-gray-600 whitespace-pre-line">
             {props.description}
           </p>
         )}
@@ -76,7 +76,7 @@ export function Field(originalProps) {
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
         {props.description && (
-          <p id={descriptionId} className="text-sm text-gray-600">
+          <p id={descriptionId} className="text-sm text-gray-600 whitespace-pre-line">
             {props.description}
           </p>
         )}
@@ -122,7 +122,7 @@ export function Field(originalProps) {
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
         {props.description && (
-          <p id={descriptionId} className="text-sm text-gray-600">
+          <p id={descriptionId} className="text-sm text-gray-600 whitespace-pre-line">
             {props.description}
           </p>
         )}
@@ -182,7 +182,7 @@ export function Field(originalProps) {
             {props.required && <span className="text-red-600 ml-1">*</span>}
           </Label>
           {props.description && (
-            <p id={descriptionId} className="text-sm text-gray-600">
+            <p id={descriptionId} className="text-sm text-gray-600 whitespace-pre-line">
               {props.description}
             </p>
           )}
@@ -204,7 +204,7 @@ export function Field(originalProps) {
         {props.required && <span className="text-red-600 ml-1">*</span>}
       </Label>
       {props.description && (
-        <p id={descriptionId} className="text-sm text-gray-600">
+        <p id={descriptionId} className="text-sm text-gray-600 whitespace-pre-line">
           {props.description}
         </p>
       )}

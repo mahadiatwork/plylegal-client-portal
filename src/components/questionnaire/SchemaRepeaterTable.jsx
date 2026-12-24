@@ -122,7 +122,7 @@ export function SchemaRepeaterTable({ question, form, optionSources, repeaterReg
           {question.required && <span className="text-red-600 ml-1">*</span>}
         </h3>
       )}
-      {question.description && <p className="text-sm text-gray-600">{question.description}</p>}
+      {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <RepeaterTable
         data={rows}
         columns={columns}
