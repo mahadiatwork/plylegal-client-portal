@@ -117,7 +117,7 @@ export function SchemaRepeaterTable({ question, form, optionSources, repeaterReg
   return (
     <div className="space-y-2" data-testid={`repeater-${testIdPrefix}`}>
       {!presentation.hideLabel && (
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        <h3 className="text-lg font-semibold text-gray-900 mb-2 whitespace-pre-line">
           {question.label}
           {question.required && <span className="text-red-600 ml-1">*</span>}
         </h3>

@@ -87,7 +87,7 @@ function DatePartsField({ question, form }) {
   return (
     <div className="space-y-3">
       {!question.metadata?.hideDateHeading && (
-        <Label className="text-sm font-medium">
+        <Label className="text-sm font-medium whitespace-pre-line">
           {displayLabel}
           {question.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
@@ -139,7 +139,7 @@ function ObjectGroupField({ question, form, optionSources, repeaterRegistry }) {
   const values = useWatch({ control: form.control, name: question.answerKey }) || {};
   return (
     <div className="space-y-3">
-      <Label className="text-sm font-medium">{question.label}{question.required && <span className="ml-1 text-red-600">*</span>}</Label>
+      <Label className="text-sm font-medium whitespace-pre-line">{question.label}{question.required && <span className="ml-1 text-red-600">*</span>}</Label>
       {question.description && <p className="text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       <div className="space-y-5 rounded-lg border border-border p-5">
         <RepeaterQuestions questions={question.metadata.fields} prefix={question.answerKey} values={values} form={form} optionSources={optionSources} repeaterRegistry={repeaterRegistry} />
@@ -231,7 +231,7 @@ function ApplicantIdArrayField({ question, form, optionSources, options: provide
 
   return (
     <div className="space-y-3">
-      <Label className="text-sm font-medium">
+      <Label className="text-sm font-medium whitespace-pre-line">
         {question.label}
         {question.required && <span className="ml-1 text-red-600">*</span>}
       </Label>
@@ -283,7 +283,7 @@ function StringArrayRepeaterField({ question, form }) {
 
   return (
     <div className="space-y-3">
-      <Label className="text-sm font-medium">
+      <Label className="text-sm font-medium whitespace-pre-line">
         {question.label}
         {question.required && <span className="ml-1 text-red-600">*</span>}
       </Label>
@@ -355,7 +355,7 @@ function ApplicantAddressesField({ question, form, optionSources, pageQuestions,
   return (
     <div className="space-y-5">
       <div>
-        <Label className="text-sm font-medium">Addresses for each additional applicant</Label>
+        <Label className="text-sm font-medium whitespace-pre-line">Addresses for each additional applicant</Label>
         {question.description && <p className="mt-1 text-sm text-gray-600 whitespace-pre-line">{question.description}</p>}
       </div>
       {additionalApplicants.map((applicant) => (
@@ -457,7 +457,7 @@ function RepeaterField({ answerLayout, question, repeaterRegistry, form, optionS
 
   return (
     <div className="space-y-2 rounded-lg border border-dashed border-gray-300 p-4">
-      <Label className="text-sm font-medium">
+      <Label className="text-sm font-medium whitespace-pre-line">
         {question.label}
         {question.required && <span className="text-red-600 ml-1">*</span>}
       </Label>

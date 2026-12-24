@@ -36,7 +36,7 @@ export function Field(originalProps) {
   if (props.type === "textarea") {
     return (
       <div className={cn("space-y-2", props.className)}>
-        <Label htmlFor={props.name} className="text-sm font-medium">
+        <Label htmlFor={props.name} className="text-sm font-medium whitespace-pre-line">
           {props.label}
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
@@ -71,7 +71,7 @@ export function Field(originalProps) {
   if (props.type === "select") {
     return (
       <div className={cn("space-y-2", props.className)}>
-        <Label htmlFor={props.name} className="text-sm font-medium">
+        <Label htmlFor={props.name} className="text-sm font-medium whitespace-pre-line">
           {props.label}
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
@@ -117,7 +117,7 @@ export function Field(originalProps) {
   if (props.type === "radio") {
     return (
       <div className={cn("space-y-3", props.className)}>
-        <Label className="text-sm font-medium">
+        <Label className="text-sm font-medium whitespace-pre-line">
           {props.label}
           {props.required && <span className="text-red-600 ml-1">*</span>}
         </Label>
@@ -176,7 +176,7 @@ export function Field(originalProps) {
         <div className="space-y-1 leading-none">
           <Label
             htmlFor={props.name}
-            className="text-sm font-medium cursor-pointer"
+            className="text-sm font-medium cursor-pointer whitespace-pre-line"
           >
             {props.label}
             {props.required && <span className="text-red-600 ml-1">*</span>}
@@ -199,7 +199,7 @@ export function Field(originalProps) {
   // Input field (text, email, tel, date, number)
   return (
     <div className={cn("space-y-2", props.className)}>
-      <Label htmlFor={props.name} className="text-sm font-medium">
+      <Label htmlFor={props.name} className="text-sm font-medium whitespace-pre-line">
         {props.label}
         {props.required && <span className="text-red-600 ml-1">*</span>}
       </Label>
